@@ -49,7 +49,7 @@ in `registry.py` / `guard.py` if needed, and add tests.
 ## Development
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/endofmodel
+git clone https://github.com/Agentdrops/endofmodel
 cd endofmodel
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"

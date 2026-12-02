@@ -38,9 +38,9 @@ dev = ["httpx>=0.23", "pytest>=7", "pytest-asyncio>=0.21", "jsonschema>=4", "ruf
 endofmodel = "endofmodel.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/YOUR-USERNAME/endofmodel"
-Issues = "https://github.com/YOUR-USERNAME/endofmodel/issues"
-Changelog = "https://github.com/YOUR-USERNAME/endofmodel/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Agentdrops/endofmodel"
+Issues = "https://github.com/Agentdrops/endofmodel/issues"
+Changelog = "https://github.com/Agentdrops/endofmodel/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/endofmodel/__init__.py"
