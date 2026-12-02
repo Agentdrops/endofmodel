@@ -21,6 +21,8 @@ NEEDS_API = {
     "04_anthropic.py": ("anthropic", "ANTHROPIC_API_KEY"),
     "05_openrouter.py": ("openai", "OPENROUTER_API_KEY"),
     "06_alerts_and_errors.py": ("openai", "OPENAI_API_KEY"),
+    "08_litellm.py": ("litellm", "OPENAI_API_KEY"),
+    "09_langchain.py": ("langchain_openai", "OPENAI_API_KEY"),
 }
 
 

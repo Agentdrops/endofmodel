@@ -137,8 +137,10 @@ def check_served_model(
     """
     if not served:
         return False
-    req, _ = normalize(requested)
-    got, _ = normalize(served)
+    # Compare the last path segment, so routing prefixes don't count as a redirect:
+    # "openrouter/openai/gpt-5" requested, "openai/gpt-5" served.
+    req = normalize(requested)[0].rsplit("/", 1)[-1]
+    got = normalize(served)[0].rsplit("/", 1)[-1]
     if got == req or got.startswith(req) or req.startswith(got) or "latest" in req:
         return False
     _emit(Event("redirected", requested, check(requested, provider), served_model=served), once)

@@ -32,6 +32,8 @@ The same `http_client=` works for `Anthropic(...)`, and for OpenRouter via
 | [`05_openrouter.py`](05_openrouter.py) | OpenRouter IDs (`anthropic/claude-opus-4.5`), LiteLLM `openrouter/...` IDs, guarding requests to openrouter.ai | `pip install "endofmodel[guard]" openai` | `OPENROUTER_API_KEY` |
 | [`06_alerts_and_errors.py`](06_alerts_and_errors.py) | `on_event` callbacks for Slack/Sentry-style alerts; `translate_errors()` turning a vague 404 into `ModelRetiredError` | `pip install "endofmodel[guard]" openai` | `OPENAI_API_KEY` |
 | [`07_scan_codebase.py`](07_scan_codebase.py) | `scan()`: find model IDs in code and config, and decide whether CI should fail | `pip install endofmodel` | no |
+| [`08_litellm.py`](08_litellm.py) | LiteLLM callback: any provider LiteLLM supports, async, Router, OpenRouter routing, proxy config | `pip install "endofmodel[litellm]"` | `OPENAI_API_KEY` |
+| [`09_langchain.py`](09_langchain.py) | LangChain callback handler: on a model, per call, across a chain, async; OpenRouter auto-detection | `pip install "endofmodel[langchain]" langchain-openai` | `OPENAI_API_KEY` |
 
 ```bash
 python examples/01_check_models.py

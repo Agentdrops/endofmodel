@@ -23,6 +23,8 @@ Covers **OpenAI**, **Anthropic (Claude)** and **Google Gemini API** today.
 ```bash
 pip install endofmodel            # check / scan / CLI (zero dependencies)
 pip install "endofmodel[guard]"   # + runtime guard (httpx)
+pip install "endofmodel[litellm]"   # + LiteLLM callback
+pip install "endofmodel[langchain]" # + LangChain callback handler
 ```
 
 ## 30-second tour
@@ -61,6 +63,30 @@ endofmodel.wrap(existing_client)
 ```
 
 Each model is reported **once per process**, so your logs don't flood.
+
+### LiteLLM and LangChain
+
+Frameworks that make the HTTP calls for you get a callback instead of an `http_client`:
+
+```python
+# LiteLLM: covers every provider LiteLLM routes to, sync and async, and the Router
+from endofmodel.integrations.litellm import install
+
+install()
+litellm.completion(model="openrouter/openai/gpt-5", messages=[...])
+# DeprecatedModelWarning: endofmodel: openai/gpt-5 (via OpenRouter) is deprecated and
+# retires on 2026-12-11 (9 days left) -> use gpt-6.2-sol
+
+# LangChain: works with ChatOpenAI, ChatAnthropic, ChatGoogleGenerativeAI, ChatVertexAI, ...
+from endofmodel.integrations.langchain import EndOfModelCallbackHandler
+
+llm = ChatOpenAI(model="gpt-5-mini", callbacks=[EndOfModelCallbackHandler()])
+chain.invoke(inputs, config={"callbacks": [EndOfModelCallbackHandler()]})  # whole chain
+```
+
+Both also flag silent redirects, and both detect OpenRouter so its own retirement dates
+apply. For the LiteLLM proxy, add `callbacks: endofmodel.integrations.litellm.handler` under
+`litellm_settings` in `config.yaml`.
 
 ### Get alerts where you'll see them
 
@@ -202,7 +228,8 @@ at a folder of JSON files in the same format. Entries there override the bundled
 - [x] v0.2: weekly GitHub Action that syncs expiry dates from OpenRouter and opens registry PRs
 - [ ] v0.2: scrape official provider deprecation pages for OpenAI / Anthropic / Gemini
 - [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Groq
-- [ ] v0.4: google-genai SDK adapter, LangChain / LiteLLM callbacks, Slack & OpenTelemetry notifiers
+- [x] v0.2: LangChain and LiteLLM callbacks
+- [ ] v0.4: google-genai SDK adapter, Slack & OpenTelemetry notifiers
 - [ ] v0.5: optional `endofmodel update` to fetch the latest registry (cached)
 
 ## Contributing
