@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Sync model retirement dates from OpenRouter into the bundled registry.
+
+OpenRouter's public model list (``GET /api/v1/models``, no API key needed) carries an
+``expiration_date`` for models that are scheduled to go away. This script turns those into
+registry entries:
+
+* Providers that are **hand-curated** from official deprecation pages (OpenAI, Anthropic,
+  Gemini) are never written to. Disagreements are only listed in the report, for a human to
+  check against the official page.
+* Every other provider gets a generated ``data/<provider>.json``. Entries are added or have
+  their ``retires_on`` updated, but are **never deleted**: a model that vanished from
+  OpenRouter is most likely retired, and ``check()`` must keep saying so. Hand-added fields
+  (``replacement``, ``deprecated_on``, ``redirects_to``, ``notes``, ``notice_url``) are kept.
+* ``data/openrouter.json`` holds **every** OpenRouter model with an expiry date, curated
+  providers included, under its full OpenRouter ID (``openai/gpt-5``). It is what users who
+  call models through OpenRouter get warned from: OpenRouter can stop serving a model on a
+  different day than the provider, or retire variants the provider never had. It follows the
+  same add/update/never-delete rules.
+
+Standard library only, so it runs anywhere without installing anything.
+
+Usage::
+
+    python scripts/sync_openrouter.py                      # fetch + write data files
+    python scripts/sync_openrouter.py --dry-run            # print the report only
+    python scripts/sync_openrouter.py --input models.json  # use a saved API response
+    python scripts/sync_openrouter.py --report report.md   # also write the report (PR body)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.request
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+API_URL = "https://openrouter.ai/api/v1/models"
+SOURCE_URL = "https://openrouter.ai/models"
+DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "endofmodel" / "data"
+
+# OpenRouter author prefix -> registry provider that is curated by hand from official pages.
+CURATED = {"openai": "openai", "anthropic": "anthropic", "google": "gemini"}
+
+# OpenRouter author prefix -> registry provider name, where the prefix isn't a good name.
+RENAME = {
+    "mistralai": "mistral",
+    "meta-llama": "meta",
+    "x-ai": "xai",
+    "z-ai": "zai",
+    "moonshotai": "moonshot",
+    "bytedance-seed": "bytedance",
+}
+
+# Prefixes that are not model authors: OpenRouter's own routers, and "~" floating aliases
+# (e.g. "~openai/gpt-latest") that always point at a live model.
+SKIP_PREFIXES = {"openrouter"}
+
+# Registry provider for "what OpenRouter itself will stop serving".
+OPENROUTER = "openrouter"
+
+# Mirrors endofmodel.registry.derived_aliases (this script stays stdlib-only).
+_SNAPSHOT_ALIAS_PROVIDERS = {"anthropic"}
+_DATED = re.compile(r"^(?P<base>.+)-\d{8}$")
+_VERSION_DASH = re.compile(r"(?<=\d)-(?=\d(?!\d))")
+
+_VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
+
+
+@dataclass
+class Report:
+    added: list = field(default_factory=list)  # (provider, id, date)
+    changed: list = field(default_factory=list)  # (provider, id, old, new)
+    unlisted: list = field(default_factory=list)  # (provider, id, date) gone from OpenRouter
+    unscheduled: list = field(default_factory=list)  # (provider, id, date) listed, no date now
+    curated: list = field(default_factory=list)  # (provider, openrouter_id, or_date, ours)
+    files: list = field(default_factory=list)
+
+    @property
+    def has_changes(self) -> bool:
+        return bool(self.added or self.changed)
+
+    def to_markdown(self, today: date) -> str:
+        out = [
+            f"Weekly sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
+            f"on {today.isoformat()}.",
+            "",
+            "> OpenRouter's `expiration_date` is when **OpenRouter** stops serving a model. "
+            "It usually matches the provider's own retirement date, but please spot-check "
+            "against the provider's deprecation page before merging, and fill in "
+            "`replacement` where you know it.",
+            "",
+        ]
+
+        def table(title: str, head: str, rows: Iterable[tuple]) -> None:
+            rows = list(rows)
+            if not rows:
+                return
+            out.append(f"### {title} ({len(rows)})")
+            out.append("")
+            out.append(head)
+            out.append("|" + "---|" * head.count("|", 1))
+            for r in rows:
+                out.append("| " + " | ".join(f"`{c}`" if c else "—" for c in r) + " |")
+            out.append("")
+
+        table("New retirement dates", "| Provider | Model | Retires on |", self.added)
+        table(
+            "Changed retirement dates",
+            "| Provider | Model | Was | Now |",
+            self.changed,
+        )
+        table(
+            "Need a human: hand-curated providers disagree with OpenRouter",
+            "| Provider | OpenRouter model | OpenRouter date | Registry date |",
+            self.curated,
+        )
+        table(
+            "FYI: no longer listed on OpenRouter (kept in the registry)",
+            "| Provider | Model | Retires on |",
+            self.unlisted,
+        )
+        table(
+            "FYI: still listed but OpenRouter dropped the expiry date (kept; check for a reprieve)",
+            "| Provider | Model | Retires on |",
+            self.unscheduled,
+        )
+        if self.files:
+            out.append("Files updated: " + ", ".join(f"`{f}`" for f in self.files))
+        if not (self.has_changes or self.curated or self.unlisted or self.unscheduled):
+            out.append("No changes.")
+        return "\n".join(out).rstrip() + "\n"
+
+
+# --------------------------------------------------------------------------- helpers
+
+
+def fetch_models(url: str = API_URL) -> list:
+    req = urllib.request.Request(url, headers={"User-Agent": "endofmodel-registry-sync"})
+    with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 (fixed https URL)
+        return json.load(resp)["data"]
+
+
+def provider_for(prefix: str) -> str | None:
+    """Registry provider name for an OpenRouter author prefix, or None to skip it."""
+    prefix = prefix.lower()
+    if prefix.startswith("~") or prefix in SKIP_PREFIXES:
+        return None
+    if prefix in CURATED:
+        return CURATED[prefix]
+    name = RENAME.get(prefix, prefix)
+    name = re.sub(r"[^a-z0-9-]+", "-", name).strip("-")
+    return name if _VALID_PROVIDER.match(name) else None
+
+
+def split_id(openrouter_id: str) -> tuple:
+    """``"openai/gpt-5:batch"`` -> ``("openai", "gpt-5")``. Variants share one schedule."""
+    prefix, _, rest = openrouter_id.partition("/")
+    return prefix, rest.split(":", 1)[0]
+
+
+def collect(models: list) -> dict:
+    """Return ``{(provider, prefix, bare_id): expiration_date | None}`` for every listed model.
+
+    ``None`` means the model is listed with no expiry. When variants disagree, the earliest
+    date wins, so we warn too early rather than too late.
+    """
+    found: dict = {}
+    for m in models:
+        mid = m.get("id") or ""
+        if "/" not in mid:
+            continue
+        prefix, bare = split_id(mid)
+        provider = provider_for(prefix)
+        if not provider or not bare:
+            continue
+        exp = m.get("expiration_date") or None
+        if exp:
+            exp = date.fromisoformat(exp[:10]).isoformat()
+        key = (provider, prefix.lower(), bare.lower())
+        if key not in found:
+            found[key] = exp
+        elif exp and (found[key] is None or exp < found[key]):
+            found[key] = exp
+    return found
+
+
+def load(provider: str, data_dir: Path) -> dict | None:
+    path = data_dir / f"{provider}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def dump(doc: dict) -> str:
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+def _sort_key(entry: dict) -> tuple:
+    return (entry.get("retires_on") or "9999-99-99", entry["ids"][0])
+
+
+# --------------------------------------------------------------------------- sync
+
+
+def _check_curated(found: dict, data_dir: Path, report: Report) -> None:
+    """Report OpenRouter dates that the hand-curated files don't agree with."""
+    indexes: dict = {}
+    for provider in set(CURATED.values()):
+        doc = load(provider, data_dir) or {"models": []}
+        idx = {}
+        for e in doc["models"]:
+            for i in e["ids"]:
+                idx[i.lower()] = e.get("retires_on")
+        for e in doc["models"]:
+            for i in e["ids"]:
+                m = _DATED.match(i.lower())
+                if provider in _SNAPSHOT_ALIAS_PROVIDERS and m:
+                    for alias in (m["base"], _VERSION_DASH.sub(".", m["base"])):
+                        idx.setdefault(alias, e.get("retires_on"))
+        indexes[provider] = idx
+
+    for (provider, prefix, bare), exp in sorted(found.items()):
+        if provider not in indexes or not exp:
+            continue
+        ours = indexes[provider].get(bare)
+        if ours != exp:
+            report.curated.append((provider, f"{prefix}/{bare}", exp, ours))
+
+
+def _ids_for(provider: str, prefix: str, bare: str) -> list:
+    if provider == OPENROUTER:
+        return [f"{prefix}/{bare}"]  # bare IDs would collide across authors
+    return [bare, f"{prefix}/{bare}"]
+
+
+def _sync_provider(
+    provider: str, listed: dict, data_dir: Path, today: date, report: Report, write: bool
+) -> None:
+    """``listed`` maps ``(prefix, bare_id) -> expiration_date | None`` for this provider."""
+    doc = load(provider, data_dir) or {
+        "$schema": "./schema.json",
+        "provider": provider,
+        "snapshot_date": today.isoformat(),
+        "source_url": SOURCE_URL,
+        "models": [],
+    }
+    by_id: dict = {}
+    for e in doc["models"]:
+        for i in e["ids"]:
+            by_id[i.lower()] = e
+
+    listed_ids = set()
+    for prefix, bare in listed:
+        listed_ids.update(_ids_for(provider, prefix, bare))
+
+    for (prefix, bare), exp in sorted(listed.items()):
+        ids = _ids_for(provider, prefix, bare)
+        label = ids[0]
+        entry = next((by_id[i] for i in ids if i in by_id), None)
+        if entry is None:
+            if not exp:
+                continue  # healthy model, nothing to record
+            entry = {
+                "ids": ids,
+                "deprecated_on": None,
+                "retires_on": exp,
+                "replacement": None,
+                "notice_url": f"https://openrouter.ai/{prefix}/{bare}",
+            }
+            doc["models"].append(entry)
+            for i in entry["ids"]:
+                by_id[i] = entry
+            report.added.append((provider, label, exp))
+        elif exp and entry.get("retires_on") != exp:
+            report.changed.append((provider, label, entry.get("retires_on"), exp))
+            entry["retires_on"] = exp
+            if entry.get("deprecated_on") and entry["deprecated_on"] > exp:
+                entry["deprecated_on"] = exp  # keep the schema invariant
+        elif not exp and entry.get("retires_on") and entry["retires_on"] > today.isoformat():
+            report.unscheduled.append((provider, label, entry["retires_on"]))
+
+    for e in doc["models"]:
+        if not any(i.lower() in listed_ids for i in e["ids"]):
+            if e.get("retires_on") and e["retires_on"] > today.isoformat():
+                report.unlisted.append((provider, e["ids"][0], e["retires_on"]))
+
+    if not doc["models"]:
+        return
+    doc["models"].sort(key=_sort_key)
+    path = data_dir / f"{provider}.json"
+    before = path.read_text(encoding="utf-8") if path.exists() else None
+    if (
+        before is not None
+        and dump({**doc, "snapshot_date": json.loads(before)["snapshot_date"]}) == before
+    ):
+        return  # no real change: don't bump snapshot_date, so no weekly churn
+    doc["snapshot_date"] = today.isoformat()
+    report.files.append(path.name)
+    if write:
+        path.write_text(dump(doc), encoding="utf-8")
+
+
+def sync(
+    models: list, data_dir: Path = DATA_DIR, today: date | None = None, write: bool = True
+) -> Report:
+    today = today or date.today()
+    report = Report()
+    found = collect(models)
+    _check_curated(found, data_dir, report)
+
+    curated = set(CURATED.values())
+    per_provider: dict = {OPENROUTER: {}}
+    for (provider, prefix, bare), exp in found.items():
+        per_provider[OPENROUTER][(prefix, bare)] = exp
+        if provider not in curated:
+            per_provider.setdefault(provider, {})[(prefix, bare)] = exp
+
+    # Providers we already have a generated file for but that vanished from OpenRouter
+    # entirely still need their "unlisted" report.
+    for path in data_dir.glob("*.json"):
+        name = path.stem
+        if name == "schema" or name in curated:
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(doc, dict) and doc.get("provider") == name and "models" in doc:
+            per_provider.setdefault(name, {})
+
+    for provider in sorted(per_provider):
+        _sync_provider(provider, per_provider[provider], data_dir, today, report, write)
+    return report
+
+
+def main(argv: list | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--input", type=Path, help="read a saved /api/v1/models response")
+    ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    ap.add_argument("--report", type=Path, help="write the markdown report here")
+    ap.add_argument("--dry-run", action="store_true", help="don't write data files")
+    args = ap.parse_args(argv)
+
+    if args.input:
+        raw = json.loads(args.input.read_text(encoding="utf-8"))
+        models = raw["data"] if isinstance(raw, dict) else raw
+    else:
+        models = fetch_models()
+
+    report = sync(models, args.data_dir, write=not args.dry_run)
+    md = report.to_markdown(date.today())
+    if args.report:
+        args.report.write_text(md, encoding="utf-8")
+    print(md)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

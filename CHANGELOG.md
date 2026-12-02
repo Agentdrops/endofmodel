@@ -11,3 +11,5 @@ First release.
 - `translate_errors()` → `ModelRetiredError`.
 - `on_event()` callbacks for custom alerting.
 - `endofmodel check | scan | list` CLI with `--json` and a CI gate (`--fail-under-days`).
+- Weekly OpenRouter sync (`scripts/sync_openrouter.py`, `sync-models.yml`) that opens registry PRs; adds Microsoft, Mistral, Moonshot, Upstage and Z.ai.
+- OpenRouter schedule (`openrouter.json`): used for requests to `openrouter.ai`, `provider="openrouter"` and `openrouter/...` model IDs.

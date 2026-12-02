@@ -37,7 +37,8 @@ class ModelStatus:
     def describe(self) -> str:
         if self.status is Status.ACTIVE:
             return f"{self.model}: no deprecation announced"
-        parts = [f"{self.model} ({self.provider})"]
+        where = "via OpenRouter" if self.provider == "openrouter" else self.provider
+        parts = [f"{self.model} ({where})"]
         if self.status is Status.DEPRECATED:
             if self.retires_on:
                 parts.append(

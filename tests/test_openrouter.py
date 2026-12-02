@@ -1,0 +1,169 @@
+"""Users who call models through OpenRouter get OpenRouter's own retirement schedule."""
+
+import json
+from datetime import date
+
+import httpx
+import pytest
+
+import endofmodel
+from endofmodel import DeprecatedModelWarning, RetiredModelWarning, Status, check, scan
+
+OR_FIXTURE = {
+    "provider": "openrouter",
+    "snapshot_date": "2026-01-01",
+    "source_url": "https://openrouter.ai/models",
+    "models": [
+        {
+            # OpenRouter drops it earlier than OpenAI's own date (2999-01-01 in conftest)
+            "ids": ["openai/test-deprecated-model"],
+            "deprecated_on": None,
+            "retires_on": "2998-01-01",
+            "replacement": None,
+        },
+        {
+            # a variant only OpenRouter has
+            "ids": ["openai/test-or-only-model"],
+            "deprecated_on": None,
+            "retires_on": "2000-01-01",
+            "replacement": None,
+        },
+    ],
+}
+
+
+ANTHROPIC_FIXTURE = {
+    "provider": "anthropic",
+    "snapshot_date": "2026-01-01",
+    "source_url": "https://example.com/anthropic-deprecations",
+    "models": [
+        {
+            "ids": ["claude-test-4-5-20250101"],
+            "deprecated_on": "2026-01-01",
+            "retires_on": "2999-01-01",
+            "replacement": "claude-test-5",
+        },
+        {
+            "ids": ["claude-test-3-5-haiku-20240101"],
+            "deprecated_on": "1999-01-01",
+            "retires_on": "2000-01-01",
+            "replacement": "claude-test-5",
+        },
+    ],
+}
+
+
+@pytest.fixture(autouse=True)
+def openrouter_registry(fixture_registry, tmp_path):
+    (tmp_path / "zz-openrouter-test.json").write_text(json.dumps(OR_FIXTURE))
+    (tmp_path / "zz-anthropic-test.json").write_text(json.dumps(ANTHROPIC_FIXTURE))
+    endofmodel.reload()
+
+
+@pytest.mark.parametrize(
+    "model, provider",
+    [
+        ("openai/test-deprecated-model", "openrouter"),
+        ("openrouter/openai/test-deprecated-model", None),  # LiteLLM style
+        ("openai/test-deprecated-model:batch", "openrouter"),  # variant suffix
+        ("OpenAI/Test-Deprecated-Model", "OpenRouter"),
+    ],
+)
+def test_openrouter_schedule_wins_when_called_through_openrouter(model, provider):
+    s = check(model, provider)
+    assert s.provider == "openrouter"
+    assert s.retires_on == date(2998, 1, 1)
+    assert s.replacement == "test-new-model"  # borrowed from OpenAI's entry
+    assert "via OpenRouter" in s.describe()
+
+
+def test_direct_callers_still_get_the_provider_schedule():
+    for model in ("test-deprecated-model", "openai/test-deprecated-model"):
+        s = check(model)
+        assert s.provider == "openai"
+        assert s.retires_on == date(2999, 1, 1)
+
+
+def test_falls_back_to_author_schedule_when_openrouter_has_no_date():
+    s = check("openai/test-retired-model", "openrouter")
+    assert s.status is Status.RETIRED
+    assert s.provider == "openai"
+
+
+def test_openrouter_only_model_found_without_provider():
+    s = check("openai/test-or-only-model")
+    assert s.status is Status.RETIRED
+    assert s.provider == "openrouter"
+    assert check("test-or-only-model").status is Status.ACTIVE  # bare ID is ambiguous
+
+
+def test_unknown_model_through_openrouter_is_active():
+    assert check("someone/brand-new-model", "openrouter").is_ok
+
+
+def test_guard_uses_openrouter_schedule_for_openrouter_host(events):
+    def handle(request):
+        return httpx.Response(200, json={"model": json.loads(request.content)["model"]})
+
+    client = endofmodel.http_client(transport=httpx.MockTransport(handle))
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    with pytest.warns(DeprecatedModelWarning, match="via OpenRouter"):
+        client.post(url, json={"model": "openai/test-deprecated-model", "messages": []})
+    with pytest.warns(RetiredModelWarning, match="test-or-only-model"):
+        client.post(url, json={"model": "openai/test-or-only-model", "messages": []})
+    assert [e.status.provider for e in events] == ["openrouter", "openrouter"]
+
+
+def test_scan_finds_openrouter_ids(tmp_path_factory):
+    proj = tmp_path_factory.mktemp("orproj")
+    (proj / "a.py").write_text(
+        'A = "openai/test-or-only-model"\nB = "openrouter/openai/test-deprecated-model"\n'
+    )
+    got = {(f.line, f.status.provider, f.status.retires_on) for f in scan(proj)}
+    assert (1, "openrouter", date(2000, 1, 1)) in got
+    assert (2, "openrouter", date(2998, 1, 1)) in got
+
+
+@pytest.mark.parametrize(
+    "model, provider",
+    [
+        ("anthropic/claude-test-4.5", "openrouter"),  # OpenRouter's spelling, no OR date
+        ("openrouter/anthropic/claude-test-4.5", None),
+        ("anthropic/claude-test-4.5", None),
+        ("claude-test-4-5", None),  # Anthropic's own undated alias
+        ("claude-test-4-5-20250101", None),
+    ],
+)
+def test_anthropic_ids_resolve_from_openrouter_spelling(model, provider):
+    s = check(model, provider)
+    assert s.provider == "anthropic"
+    assert s.retires_on == date(2999, 1, 1)
+    assert s.replacement == "claude-test-5"
+
+
+def test_anthropic_version_in_middle_of_id():
+    assert check("anthropic/claude-test-3.5-haiku", "openrouter").status is Status.RETIRED
+
+
+def test_no_prefix_collisions_between_versions():
+    # "claude-test-4" is a different model from claude-test-4-5-*
+    assert check("anthropic/claude-test-4", "openrouter").is_ok
+    assert check("claude-test-4").is_ok
+
+
+def test_openai_undated_aliases_are_not_derived():
+    # "test-deprecated-model-2025-01-01" style IDs stay explicit-only for OpenAI
+    from endofmodel.registry import derived_aliases
+
+    assert derived_aliases("openai", "gpt-4o-20240513") == ()
+    assert derived_aliases("anthropic", "claude-opus-4-1-20250805") == (
+        "claude-opus-4-1",
+        "claude-opus-4.1",
+    )
+
+
+def test_scan_finds_openrouter_spelled_anthropic_ids(tmp_path_factory):
+    proj = tmp_path_factory.mktemp("orproj2")
+    (proj / "a.py").write_text('MODEL = "anthropic/claude-test-3.5-haiku"\n')
+    findings = scan(proj)
+    assert [(f.line, f.status.provider) for f in findings] == [(1, "anthropic")]

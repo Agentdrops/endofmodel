@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "microsoft",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "phi-4",
+        "microsoft/phi-4"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/microsoft/phi-4"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+name: Sync models from OpenRouter
+
+# Weekly: pull model expiry dates from OpenRouter's public models API and open (or update)
+# a single PR with the registry changes. Nothing is merged automatically.
+#
+# One-time setup:
+#   Settings -> Actions -> General -> Workflow permissions ->
+#     tick "Allow GitHub Actions to create and approve pull requests".
+#   Optional: add a SYNC_PR_TOKEN secret (fine-grained PAT with contents + pull-requests
+#     write). PRs opened with the default GITHUB_TOKEN don't trigger ci.yml; this workflow
+#     runs the tests itself before opening the PR, so that's safe, but a PAT gives you the
+#     normal CI checks on the PR too.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-models
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+
+      - name: Sync from OpenRouter
+        run: python scripts/sync_openrouter.py --report "$RUNNER_TEMP/sync-report.md"
+
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Validate registry
+        run: |
+          ruff check .
+          ruff format --check .
+          pytest -q
+
+      - name: Open or update PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
+          branch: bot/openrouter-sync
+          delete-branch: true
+          add-paths: src/endofmodel/data/*.json
+          commit-message: "chore(registry): sync model expiry dates from OpenRouter"
+          title: "chore(registry): weekly OpenRouter model sync"
+          body-path: ${{ runner.temp }}/sync-report.md
