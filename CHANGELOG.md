@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-02)
+
+- GitHub Action: shorter `description` (under 125 characters) so the action can be listed on the GitHub Marketplace. No code changes.
+
 ## 0.3.0 (2026-12-02)
 
 - GitHub Action (`uses: Agentdrops/endofmodel@v0.3.0`): annotates the exact lines in pull requests, writes a job summary, and can upload SARIF to code scanning (`upload-sarif: true`). Outputs `failed`, `findings`, `sarif-file`.
