@@ -43,6 +43,7 @@ _HOST_PROVIDER = {
     "api.openai.com": "openai",
     "api.anthropic.com": "anthropic",
     "generativelanguage.googleapis.com": "gemini",
+    "openrouter.ai": "openrouter",
 }
 _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
 

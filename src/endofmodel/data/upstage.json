@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "upstage",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "solar-mini4",
+        "upstage/solar-mini4"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-03",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/upstage/solar-mini4"
+    }
+  ]
+}

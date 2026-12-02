@@ -29,6 +29,18 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
 
 **Copy IDs and dates exactly from the official page.** Never use news articles or memory.
 
+## OpenRouter-synced providers
+
+Files other than `openai.json`, `anthropic.json` and `gemini.json` are maintained by
+`scripts/sync_openrouter.py`, which the weekly `sync-models.yml` workflow runs. You can still
+edit them by hand: the sync only adds entries and updates `retires_on`, and it keeps
+`replacement`, `deprecated_on`, `redirects_to`, `notes` and `notice_url`. Filling in
+`replacement` is the most useful review step on a sync PR. Run it locally with:
+
+```bash
+python scripts/sync_openrouter.py --dry-run
+```
+
 ## Add a provider
 
 Create `src/endofmodel/data/<provider>.json` with the same schema, add host and prefix mappings

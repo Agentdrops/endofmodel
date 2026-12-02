@@ -1,0 +1,28 @@
+{
+  "$schema": "./schema.json",
+  "provider": "zai",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "glm-4.5",
+        "z-ai/glm-4.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/z-ai/glm-4.5"
+    },
+    {
+      "ids": [
+        "glm-4.5v",
+        "z-ai/glm-4.5v"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/z-ai/glm-4.5v"
+    }
+  ]
+}

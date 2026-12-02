@@ -94,7 +94,8 @@ def _pattern() -> re.Pattern:
     # "gpt-4" must not match "gpt-4o" or "gpt-4.1", but "gpt-4." at a sentence end is fine.
     # Optional "provider/" or "models/" prefix allowed.
     return re.compile(
-        rf"(?<![\w.\-])(?:(?:models|openai|anthropic|google|gemini|azure)/)?({alternation})"
+        rf"(?<![\w.\-])(?:openrouter/)?(?:(?:models|openai|anthropic|google|gemini|azure)/)?"
+        rf"({alternation})"
         rf"(?![\w\-]|\.\w)",
         re.IGNORECASE,
     )

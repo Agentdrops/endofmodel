@@ -144,7 +144,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     c = sub.add_parser("check", help="look up one or more model IDs")
     c.add_argument("models", nargs="+")
-    c.add_argument("--provider", help="openai | anthropic | gemini")
+    c.add_argument(
+        "--provider",
+        help="openai | anthropic | gemini | openrouter | ... (where you call the model)",
+    )
     c.add_argument("--json", action="store_true")
     c.set_defaults(func=cmd_check)
 

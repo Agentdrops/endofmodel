@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "moonshot",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "kimi-k2-0905",
+        "moonshotai/kimi-k2-0905"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "mistral",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "mistral-medium-3-5",
+        "mistralai/mistral-medium-3-5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
+    }
+  ]
+}

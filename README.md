@@ -148,19 +148,57 @@ validated against [`schema.json`](src/endofmodel/data/schema.json). Each entry r
 model IDs, deprecation date, retirement date, replacement, and (when the provider says so) the
 model requests get redirected to.
 
+OpenAI, Anthropic and Gemini are curated by hand from the official deprecation pages. Other
+providers (Mistral, Z.ai, Moonshot, Microsoft, Upstage, …) are generated from the
+[OpenRouter models API](https://openrouter.ai/api/v1/models): a weekly GitHub Action
+([`sync-models.yml`](.github/workflows/sync-models.yml)) runs
+[`scripts/sync_openrouter.py`](scripts/sync_openrouter.py) and opens a PR with new or changed
+retirement dates. It never edits the hand-curated files; it lists where they disagree with
+OpenRouter in the PR description instead. Generated entries accept both the bare ID
+(`glm-4.5`) and the OpenRouter ID (`z-ai/glm-4.5`).
+
+### Calling models through OpenRouter
+
+OpenRouter can stop serving a model on a different day than its author, and some variants
+(like `openai/gpt-5-image`) only exist there. `openrouter.json` tracks OpenRouter's own
+schedule. You get it when:
+
+- the runtime guard sees a request to `openrouter.ai` (point the OpenAI SDK's `base_url` at
+  OpenRouter and pass `http_client=endofmodel.http_client()` as usual);
+- you pass `provider="openrouter"` (`check("openai/gpt-5", provider="openrouter")`, or
+  `endofmodel check openai/gpt-5 --provider openrouter`);
+- the model uses the LiteLLM form `openrouter/openai/gpt-5`.
+
+```text
+$ endofmodel check openai/gpt-5 --provider openrouter
+openai/gpt-5 (via OpenRouter) is deprecated and retires on 2026-12-11 (9 days left) -> use gpt-6.2-sol [https://openrouter.ai/openai/gpt-5]
+```
+
+If OpenRouter has no date for a model, the author's schedule applies. OpenRouter's IDs don't
+always match the author's: Anthropic IDs are matched through derived aliases
+(`claude-opus-4-5-20251101` also answers to `claude-opus-4-5` and OpenRouter's
+`claude-opus-4.5`), and OpenAI and Gemini IDs match after removing the prefix. Other
+OpenRouter-sourced providers (`mistral.json`, `zai.json`, …) use OpenRouter's spelling for the
+bare ID, which may not equal the provider's native API ID. Replacements come from
+the author's entry, because OpenRouter doesn't publish them. Without a provider hint,
+`openai/gpt-5` means OpenAI's own schedule; IDs only OpenRouter knows are still found.
+
 To use fresher or private data without waiting for a release, point `ENDOFMODEL_REGISTRY_DIR`
 at a folder of JSON files in the same format. Entries there override the bundled ones.
 
 > **Disclaimer:** dates come from the providers' public deprecation pages and can change.
-> Always confirm against the linked notice before migrating. Platforms like Azure OpenAI,
+> Always confirm against the linked notice before migrating. Dates for OpenRouter-sourced
+> providers are when OpenRouter stops serving the model, which can differ from the provider's
+> own API. Platforms like Azure OpenAI,
 > Amazon Bedrock and Vertex AI run their own retirement schedules, which this release does not
 > cover yet.
 
 ## Roadmap
 
 - [x] v0.1: registry (OpenAI, Anthropic, Gemini), `check`, runtime guard, redirect detection, `scan`, CLI
-- [ ] v0.2: daily GitHub Action that scrapes provider pages and opens registry PRs
-- [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Mistral, Groq, OpenRouter
+- [x] v0.2: weekly GitHub Action that syncs expiry dates from OpenRouter and opens registry PRs
+- [ ] v0.2: scrape official provider deprecation pages for OpenAI / Anthropic / Gemini
+- [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Groq
 - [ ] v0.4: google-genai SDK adapter, LangChain / LiteLLM callbacks, Slack & OpenTelemetry notifiers
 - [ ] v0.5: optional `endofmodel update` to fetch the latest registry (cached)
 
