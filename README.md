@@ -2,149 +2,112 @@
 
 **Know before your LLM model dies.**
 
-LLM providers retire models all the time. When it happens, your app either starts
-failing with a confusing `404 model_not_found`, or worse, keeps "working" while the
-provider silently routes your requests to a different model. `endofmodel` tells you
-**before** that happens, and explains it clearly when it does.
+Providers retire LLM models all the time. When it happens, your app either fails with a
+confusing `404 model_not_found`, or keeps "working" while the provider quietly answers with a
+different model. `endofmodel` warns you **before** that happens and tells you what to switch to.
 
-- ⚠️ **Runtime warnings**: every API call to a deprecated model logs a warning with the
-  retirement date, days left, and the recommended replacement.
-- 🔀 **Silent-redirect detection**: flags when the model that answered is not the model you asked for.
-- 💥 **Clear errors**: turns an opaque 404 from a retired model into `ModelRetiredError`.
-- 🔍 **CI gate**: `endofmodel scan` finds model IDs in your code and fails the build
-  if any are retired or retiring soon.
-- 📦 **Offline and free**: the registry ships inside the package. No API key, no network
-  calls, and no dependencies for the core.
+- ⚠️ **Warns on live calls** to deprecated models: retirement date, days left, replacement.
+- 🔀 **Catches silent redirects**: the model that answered isn't the one you asked for.
+- 🔍 **Blocks retired models in CI**, as PR annotations, SARIF, or a pre-commit hook.
+- 📦 **Works offline**: the data ships inside the package. No API key, no network calls.
 
-Covers **OpenAI**, **Anthropic (Claude)** and **Google Gemini API** today.
+Covers **OpenAI, Anthropic, Gemini, OpenRouter**, plus Mistral, Z.ai, Moonshot and others via
+OpenRouter. Works with the official SDKs, **LiteLLM** and **LangChain**.
 
 ## Install
 
 ```bash
-pip install endofmodel            # check / scan / CLI (zero dependencies)
-pip install "endofmodel[guard]"   # + runtime guard (httpx)
-pip install "endofmodel[litellm]"   # + LiteLLM callback
-pip install "endofmodel[langchain]" # + LangChain callback handler
+pip install endofmodel               # check, scan, CLI (no dependencies)
+pip install "endofmodel[guard]"      # + warnings on live OpenAI / Anthropic SDK calls
+pip install "endofmodel[litellm]"    # + LiteLLM callback
+pip install "endofmodel[langchain]"  # + LangChain callback
 ```
 
-## 30-second tour
+## Check a model
 
-> Complete scripts for everything below (install line, imports, usage with the OpenAI,
-> Anthropic and OpenRouter SDKs) are in [`examples/`](examples/).
-
-```bash
+```console
 $ endofmodel check gpt-4o-2024-05-13 claude-opus-4-5-20251101
-gpt-4o-2024-05-13 (openai) was retired on 2026-10-23 and no longer works -> use gpt-5.6-sol [...]
-claude-opus-4-5-20251101 (anthropic) is deprecated and retires on 2027-01-22 (51 days left) -> use claude-opus-5-5 [...]
+gpt-4o-2024-05-13 (openai) was retired on 2026-10-23 and no longer works -> use gpt-5.6-sol
+claude-opus-4-5-20251101 (anthropic) is deprecated and retires on 2027-01-22 (51 days left) -> use claude-opus-5-5
 ```
-
-### Warn on live API calls
 
 ```python
-from openai import OpenAI
+import endofmodel
+
+s = endofmodel.check("gpt-5-mini")
+s.status, s.retires_on, s.days_left, s.replacement
+# (<Status.DEPRECATED: 'deprecated'>, datetime.date(2026, 12, 11), 9, 'gpt-6.1-terra')
+```
+
+`endofmodel list --upcoming 30` shows everything retiring in the next 30 days.
+
+## Warn on live API calls
+
+Pass endofmodel's HTTP client to your SDK. Every call to a deprecated model then logs a
+warning, once per model per process:
+
+```python
+from openai import OpenAI      # same for Anthropic(...); async_http_client() for async clients
 import endofmodel
 
 client = OpenAI(http_client=endofmodel.http_client())
-client.chat.completions.create(model="gpt-4o-2024-08-06", messages=[...])
-# DeprecatedModelWarning: endofmodel: gpt-4o-2024-08-06 (openai) is deprecated and
-# retires on 2027-01-14 (43 days left) -> use gpt-6-luna [https://developers.openai.com/...]
+client.chat.completions.create(model="gpt-5-mini", messages=[...])
+# DeprecatedModelWarning: endofmodel: gpt-5-mini (openai) is deprecated and retires on
+#   2026-12-11 (9 days left) -> use gpt-6.1-terra
 ```
 
-The same works for Anthropic, and for async clients:
+It also warns when a **different model answers** than the one you requested. It only watches
+traffic and never changes or blocks a request.
+
+**LiteLLM and LangChain** make the HTTP calls for you, so use their callbacks instead:
 
 ```python
-from anthropic import Anthropic, AsyncAnthropic
-
-client = Anthropic(http_client=endofmodel.http_client())
-aclient = AsyncAnthropic(http_client=endofmodel.async_http_client())
-
-# or attach to a client you already have:
-endofmodel.wrap(existing_client)
-```
-
-Each model is reported **once per process**, so your logs don't flood.
-
-### LiteLLM and LangChain
-
-Frameworks that make the HTTP calls for you get a callback instead of an `http_client`:
-
-```python
-# LiteLLM: covers every provider LiteLLM routes to, sync and async, and the Router
 from endofmodel.integrations.litellm import install
+install()                                            # every litellm.completion() call is checked
 
-install()
-litellm.completion(model="openrouter/openai/gpt-5", messages=[...])
-# DeprecatedModelWarning: endofmodel: openai/gpt-5 (via OpenRouter) is deprecated and
-# retires on 2026-12-11 (9 days left) -> use gpt-6.2-sol
-
-# LangChain: works with ChatOpenAI, ChatAnthropic, ChatGoogleGenerativeAI, ChatVertexAI, ...
 from endofmodel.integrations.langchain import EndOfModelCallbackHandler
-
 llm = ChatOpenAI(model="gpt-5-mini", callbacks=[EndOfModelCallbackHandler()])
-chain.invoke(inputs, config={"callbacks": [EndOfModelCallbackHandler()]})  # whole chain
 ```
 
-Both also flag silent redirects, and both detect OpenRouter so its own retirement dates
-apply. For the LiteLLM proxy, add `callbacks: endofmodel.integrations.litellm.handler` under
-`litellm_settings` in `config.yaml`.
+**OpenRouter** can retire a model on a different day than its author. Calls to
+`openrouter.ai`, `provider="openrouter"`, or IDs like `openrouter/openai/gpt-5` use
+OpenRouter's own dates.
 
-### Get alerts where you'll see them
+## Alerts, errors and startup checks
 
 ```python
-@endofmodel.on_event
+@endofmodel.on_event                       # send warnings where your team will see them
 def alert(event):
-    # event.kind: "deprecated" | "retired" | "redirected"
     send_to_slack(event.message)
-```
 
-### Clear errors for retired models
-
-```python
-with endofmodel.translate_errors():
+with endofmodel.translate_errors():        # a vague 404 becomes a clear ModelRetiredError
     client.chat.completions.create(model="gpt-4-0613", messages=[...])
-# endofmodel.ModelRetiredError: gpt-4-0613 (openai) was retired on 2026-10-23
-# and no longer works -> use gpt-5.6-sol
-```
 
-### Startup check
-
-Models often live in `.env` files, databases or feature flags where no code scan can see them.
-Check them when your service boots:
-
-```python
-endofmodel.assert_models_ok(
-    [os.environ["CHAT_MODEL"], os.environ["EMBED_MODEL"]],
+endofmodel.assert_models_ok(               # refuse to start if a configured model is
+    [os.environ["CHAT_MODEL"]],            # retired or retires within 14 days
     fail_under_days=14,
-)  # raises ModelExpiringError if any are retired or retire within 14 days
+)
 ```
 
-### CI gate
+## CI gate
 
-```bash
-endofmodel scan ./src --fail-under-days 30
-```
+`endofmodel scan` finds model IDs in your code and fails (exit code 1) if any are retired or
+retire within `--fail-under-days` (default 30). Mentions in docs (`.md`, `.txt`) are reported
+but never fail the build.
 
-```
-✖ app/llm.py:12:15  gpt-4o-2024-05-13  retired 2026-10-23 -> gpt-5.6-sol
-! app/summarize.py:8:20  gpt-5-mini  retires 2026-12-11 (9d) -> gpt-6.1-terra
-· README.md:40:3  gpt-4  retired 2026-10-23 -> gpt-5.6-sol [docs]
+```console
+$ endofmodel scan src
+✖ src/llm.py:12:15  gpt-4o-2024-05-13  retired 2026-10-23 -> gpt-5.6-sol
+! src/summarize.py:8:20  gpt-5-mini  retires 2026-12-11 (9d) -> gpt-6.1-terra
 
-3 finding(s): 1 retired, 1 critical, 1 info
+2 finding(s): 1 retired, 1 critical
 FAILED: retired models or models retiring within 30 days.
 ```
 
-Exit code is `1` when the gate fails, so CI blocks the merge. Mentions in `.md`/`.txt` files are
-reported but never fail the build. `scan` takes several files or folders, and
-`--format json | sarif | github` (with `-o FILE`) for machine-readable output.
-
-#### GitHub Action
-
-Findings show up as annotations on the exact lines of the pull request, plus a summary on
-the run page:
+**GitHub Action**: findings appear as comments on the exact lines of the pull request:
 
 ```yaml
 # .github/workflows/endofmodel.yml
-name: endofmodel
 on: [pull_request]
 jobs:
   scan:
@@ -152,34 +115,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: Agentdrops/endofmodel@v0.3.1
-        with:
-          path: .                 # files or folders, space-separated
-          fail-under-days: 30
 ```
 
-To get the findings as **code scanning alerts** as well (a Security tab, alerts on PRs,
-dismiss/track per alert), upload the SARIF report. This needs code scanning: public repos,
-or GitHub Advanced Security on private ones.
+Add `upload-sarif: true` (and `permissions: security-events: write`) to also get them as code
+scanning alerts in the Security tab. All options are in [`action.yml`](action.yml).
 
-```yaml
-    permissions:
-      contents: read
-      security-events: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.1
-        with:
-          upload-sarif: true
-```
-
-Inputs: `path`, `fail-under-days`, `fail-on-findings` (`false` = report only), `annotations`,
-`sarif-file`, `upload-sarif`, `version`, `python-version`. Outputs: `failed`, `findings`,
-`sarif-file`. The action runs endofmodel in its own virtualenv and doesn't touch your Python.
-Other CI systems: `pipx run endofmodel scan . --format sarif -o endofmodel.sarif`.
-
-#### pre-commit
-
-Stop a retired model from being committed in the first place:
+**pre-commit**: stop a retired model before it's committed:
 
 ```yaml
 # .pre-commit-config.yaml
@@ -188,109 +129,36 @@ repos:
     rev: v0.3.1
     hooks:
       - id: endofmodel
-        # args: [--fail-under-days, "14"]
 ```
 
-Only the staged files are scanned, so it's fast.
+**Other CI**: `endofmodel scan . --format sarif -o endofmodel.sarif` writes
+[SARIF](https://sarifweb.azurewebsites.net/), the standard format most code-review tools read.
+`--format json` is also available.
 
-### List what's retiring soon
+## Where the data comes from
 
-```bash
-endofmodel list --upcoming 60
-endofmodel list --provider anthropic --json
-```
+The registry is a set of JSON files in [`src/endofmodel/data/`](src/endofmodel/data), one per
+provider:
 
-## How it works
+- **OpenAI, Anthropic, Gemini**: copied by hand from the providers' official deprecation pages.
+- **Everything else**: synced every week from OpenRouter's public model list. A bot opens a
+  PR with the changes, and a human reviews it before merging.
 
-```
-registry (JSON, shipped in the package)
-        │
-   check(model) ──► ModelStatus(status, retires_on, days_left, replacement, ...)
-        │
- ┌──────┼───────────────┬──────────────────┐
- runtime guard      scan (CI)         assert_models_ok
- (httpx hooks)     static search       (startup)
-        │
- warnings · logging · on_event callbacks
-```
+New dates reach you when you upgrade the package. To use your own or fresher data, point
+`ENDOFMODEL_REGISTRY_DIR` at a folder of JSON files in the same format.
 
-The runtime guard hooks into **httpx**, the HTTP library the OpenAI and Anthropic SDKs use,
-instead of patching SDK methods. That way it keeps working when the SDKs change. Hooks never
-raise exceptions inside the SDK; they only warn, log and emit events.
+> Dates can change. Confirm against the linked notice before migrating. Azure OpenAI, Amazon
+> Bedrock and Vertex AI run their own schedules, which aren't covered yet.
 
-**Silent redirects.** After a successful non-streaming call, the guard compares the model you
-requested with the model reported in the response (`model` for OpenAI/Anthropic, `modelVersion`
-for Gemini). Dated snapshots (`gpt-4o` → `gpt-4o-2024-08-06`) and `*-latest` aliases are not
-treated as redirects.
+## More
 
-## The registry
+- [`examples/`](examples/): complete scripts for each feature
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): fixing a date or adding a model is a one-line JSON edit
+- [`CHANGELOG.md`](CHANGELOG.md)
 
-Data lives in [`src/endofmodel/data/`](src/endofmodel/data), one JSON file per provider,
-validated against [`schema.json`](src/endofmodel/data/schema.json). Each entry records the
-model IDs, deprecation date, retirement date, replacement, and (when the provider says so) the
-model requests get redirected to.
-
-OpenAI, Anthropic and Gemini are curated by hand from the official deprecation pages. Other
-providers (Mistral, Z.ai, Moonshot, Microsoft, Upstage, …) are generated from the
-[OpenRouter models API](https://openrouter.ai/api/v1/models): a weekly GitHub Action
-([`sync-models.yml`](.github/workflows/sync-models.yml)) runs
-[`scripts/sync_openrouter.py`](scripts/sync_openrouter.py) and opens a PR with new or changed
-retirement dates. It never edits the hand-curated files; it lists where they disagree with
-OpenRouter in the PR description instead. Generated entries accept both the bare ID
-(`glm-4.5`) and the OpenRouter ID (`z-ai/glm-4.5`).
-
-### Calling models through OpenRouter
-
-OpenRouter can stop serving a model on a different day than its author, and some variants
-(like `openai/gpt-5-image`) only exist there. `openrouter.json` tracks OpenRouter's own
-schedule. You get it when:
-
-- the runtime guard sees a request to `openrouter.ai` (point the OpenAI SDK's `base_url` at
-  OpenRouter and pass `http_client=endofmodel.http_client()` as usual);
-- you pass `provider="openrouter"` (`check("openai/gpt-5", provider="openrouter")`, or
-  `endofmodel check openai/gpt-5 --provider openrouter`);
-- the model uses the LiteLLM form `openrouter/openai/gpt-5`.
-
-```text
-$ endofmodel check openai/gpt-5 --provider openrouter
-openai/gpt-5 (via OpenRouter) is deprecated and retires on 2026-12-11 (9 days left) -> use gpt-6.2-sol [https://openrouter.ai/openai/gpt-5]
-```
-
-If OpenRouter has no date for a model, the author's schedule applies. OpenRouter's IDs don't
-always match the author's: Anthropic IDs are matched through derived aliases
-(`claude-opus-4-5-20251101` also answers to `claude-opus-4-5` and OpenRouter's
-`claude-opus-4.5`), and OpenAI and Gemini IDs match after removing the prefix. Other
-OpenRouter-sourced providers (`mistral.json`, `zai.json`, …) use OpenRouter's spelling for the
-bare ID, which may not equal the provider's native API ID. Replacements come from
-the author's entry, because OpenRouter doesn't publish them. Without a provider hint,
-`openai/gpt-5` means OpenAI's own schedule; IDs only OpenRouter knows are still found.
-
-To use fresher or private data without waiting for a release, point `ENDOFMODEL_REGISTRY_DIR`
-at a folder of JSON files in the same format. Entries there override the bundled ones.
-
-> **Disclaimer:** dates come from the providers' public deprecation pages and can change.
-> Always confirm against the linked notice before migrating. Dates for OpenRouter-sourced
-> providers are when OpenRouter stops serving the model, which can differ from the provider's
-> own API. Platforms like Azure OpenAI,
-> Amazon Bedrock and Vertex AI run their own retirement schedules, which this release does not
-> cover yet.
-
-## Roadmap
-
-- [x] v0.1: registry (OpenAI, Anthropic, Gemini), `check`, runtime guard, redirect detection, `scan`, CLI
-- [x] v0.2: weekly GitHub Action that syncs expiry dates from OpenRouter and opens registry PRs
-- [ ] v0.2: scrape official provider deprecation pages for OpenAI / Anthropic / Gemini
-- [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Groq
-- [x] v0.2: LangChain and LiteLLM callbacks
-- [x] v0.3: GitHub Action (PR annotations, SARIF / code scanning) and pre-commit hook
-- [ ] v0.4: google-genai SDK adapter, Slack & OpenTelemetry notifiers
-- [ ] v0.5: optional `endofmodel update` to fetch the latest registry (cached)
-
-## Contributing
-
-Updating a date or adding a model is the most valuable contribution, and it only takes a
-JSON edit. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Next up:** Azure OpenAI, Bedrock and Vertex AI schedules; automatic scraping of the
+official deprecation pages; `endofmodel update` to fetch new data without upgrading.
 
 ## License
 
-[Apache-2.0](LICENSE). Free for personal and commercial use.
+[Apache-2.0](LICENSE)
