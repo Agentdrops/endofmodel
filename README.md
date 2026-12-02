@@ -27,6 +27,9 @@ pip install "endofmodel[guard]"   # + runtime guard (httpx)
 
 ## 30-second tour
 
+> Complete scripts for everything below (install line, imports, usage with the OpenAI,
+> Anthropic and OpenRouter SDKs) are in [`examples/`](examples/).
+
 ```bash
 $ endofmodel check gpt-4o-2024-05-13 claude-opus-4-5-20251101
 gpt-4o-2024-05-13 (openai) was retired on 2026-10-23 and no longer works -> use gpt-5.6-sol [...]

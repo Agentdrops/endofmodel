@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (unreleased)
+
+- Fix: the runtime guard now works with current OpenAI (3.x) and Anthropic (2.x) SDKs, which use `httpx2`. `http_client()` / `async_http_client()` build an `httpx2` client when it is installed (Anthropic rejected plain `httpx` clients), and `wrap()` accepts clients from either library.
+- `examples/`: seven usage scripts (check, startup check, OpenAI, Anthropic, OpenRouter, alerts and errors, scan), each with its install line, imports and expected output.
+- Tests against the real OpenAI and Anthropic SDKs.
+
+## 0.1.0 (tagged, not published)
 
 First release.
 

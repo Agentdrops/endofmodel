@@ -1,9 +1,9 @@
 """Runtime guard: watch real API traffic and warn about deprecated / retired /
 silently-redirected models.
 
-It hooks in at the HTTP layer (``httpx`` event hooks) instead of monkeypatching
-SDK methods, so it keeps working across SDK releases. The OpenAI and Anthropic
-Python SDKs both accept a custom ``http_client``::
+It hooks in at the HTTP layer (``httpx`` / ``httpx2`` event hooks) instead of
+monkeypatching SDK methods, so it keeps working across SDK releases. The OpenAI and
+Anthropic Python SDKs both accept a custom ``http_client``::
 
     from openai import OpenAI
     import endofmodel
@@ -231,12 +231,33 @@ async def _on_response_async(response: Any) -> None:
         logger.debug("endofmodel: response hook failed", exc_info=True)
 
 
-def _httpx():
-    try:
-        import httpx
-    except ImportError as exc:  # pragma: no cover
-        raise ImportError("The runtime guard needs httpx: pip install 'endofmodel[guard]'") from exc
-    return httpx
+def _http_modules() -> list:
+    """The installed HTTP libraries, preferred first.
+
+    Current OpenAI (3.x) and Anthropic (2.x) SDKs use ``httpx2`` and Anthropic rejects
+    plain ``httpx`` clients, so ``httpx2`` wins when it is installed. Older SDKs use ``httpx``.
+    """
+    modules = []
+    for name in ("httpx2", "httpx"):
+        try:
+            modules.append(__import__(name))
+        except ImportError:
+            pass
+    if not modules:  # pragma: no cover
+        raise ImportError("The runtime guard needs httpx: pip install 'endofmodel[guard]'")
+    return modules
+
+
+def _http_module(kwargs: dict):
+    """Pick the library for a new client: the one the given transport belongs to, if any."""
+    modules = _http_modules()
+    transport = kwargs.get("transport")
+    if transport is not None:
+        root = type(transport).__module__.split(".")[0]
+        for mod in modules:
+            if mod.__name__ == root:
+                return mod
+    return modules[0]
 
 
 def _merge_hooks(existing: dict | None, req: Callable, resp: Callable) -> dict:
@@ -247,40 +268,44 @@ def _merge_hooks(existing: dict | None, req: Callable, resp: Callable) -> dict:
 
 
 def http_client(**kwargs: Any):
-    """An ``httpx.Client`` with endofmodel hooks. Extra kwargs go to ``httpx.Client``."""
-    httpx = _httpx()
+    """An HTTP client with endofmodel hooks, for ``OpenAI(http_client=...)`` and friends.
+
+    Returns an ``httpx2.Client`` when ``httpx2`` is installed (current OpenAI and Anthropic
+    SDKs), otherwise an ``httpx.Client``. Extra kwargs go to the client.
+    """
+    mod = _http_module(kwargs)
     kwargs["event_hooks"] = _merge_hooks(kwargs.get("event_hooks"), _on_request, _on_response)
-    return httpx.Client(**kwargs)
+    return mod.Client(**kwargs)
 
 
 def async_http_client(**kwargs: Any):
-    """An ``httpx.AsyncClient`` with endofmodel hooks (for ``AsyncOpenAI`` etc.)."""
-    httpx = _httpx()
+    """Async version of :func:`http_client` (for ``AsyncOpenAI``, ``AsyncAnthropic``...)."""
+    mod = _http_module(kwargs)
     kwargs["event_hooks"] = _merge_hooks(
         kwargs.get("event_hooks"), _on_request_async, _on_response_async
     )
-    return httpx.AsyncClient(**kwargs)
+    return mod.AsyncClient(**kwargs)
 
 
 def wrap(client: Any) -> Any:
     """Attach the guard to an existing OpenAI / Anthropic SDK client in place.
 
-    Works with SDKs that keep their ``httpx`` client on ``client._client``
+    Works with SDKs that keep their ``httpx`` / ``httpx2`` client on ``client._client``
     (OpenAI, Anthropic and other Stainless-generated SDKs). Prefer passing
     ``http_client=endofmodel.http_client()`` when you create the client.
     """
-    httpx = _httpx()
     http = getattr(client, "_client", None)
-    if isinstance(http, httpx.AsyncClient):
-        http.event_hooks = _merge_hooks(http.event_hooks, _on_request_async, _on_response_async)
-    elif isinstance(http, httpx.Client):
-        http.event_hooks = _merge_hooks(http.event_hooks, _on_request, _on_response)
-    else:
-        raise TypeError(
-            f"Don't know how to wrap {type(client).__name__}; "
-            "pass http_client=endofmodel.http_client() instead."
-        )
-    return client
+    for mod in _http_modules():
+        if isinstance(http, mod.AsyncClient):
+            http.event_hooks = _merge_hooks(http.event_hooks, _on_request_async, _on_response_async)
+            return client
+        if isinstance(http, mod.Client):
+            http.event_hooks = _merge_hooks(http.event_hooks, _on_request, _on_response)
+            return client
+    raise TypeError(
+        f"Don't know how to wrap {type(client).__name__}; "
+        "pass http_client=endofmodel.http_client() instead."
+    )
 
 
 # --------------------------------------------------------------------------- error translation
