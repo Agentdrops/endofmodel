@@ -151,7 +151,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.0
+      - uses: Agentdrops/endofmodel@v0.3.1
         with:
           path: .                 # files or folders, space-separated
           fail-under-days: 30
@@ -167,7 +167,7 @@ or GitHub Advanced Security on private ones.
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.0
+      - uses: Agentdrops/endofmodel@v0.3.1
         with:
           upload-sarif: true
 ```
@@ -185,7 +185,7 @@ Stop a retired model from being committed in the first place:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Agentdrops/endofmodel
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: endofmodel
         # args: [--fail-under-days, "14"]

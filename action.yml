@@ -1,5 +1,5 @@
 name: endofmodel scan
-description: Find deprecated and retired LLM model IDs in your code. Annotates the exact lines in pull requests and can upload SARIF to code scanning.
+description: Find deprecated and retired LLM model IDs in your code and flag them on the exact lines of a pull request.
 author: Agentdrops
 branding:
   icon: alert-triangle
