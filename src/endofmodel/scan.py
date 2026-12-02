@@ -143,15 +143,17 @@ def scan(
     return findings
 
 
+def fails(finding: Finding, fail_under_days: int) -> bool:
+    """True if this finding should fail the build: a retired model, or one retiring within
+    ``fail_under_days``. Documentation-only mentions never fail."""
+    if finding.is_doc:
+        return False
+    s = finding.status
+    if s.status in (Status.RETIRED, Status.REDIRECTED):
+        return True
+    return s.days_left is not None and s.days_left <= fail_under_days
+
+
 def gate(findings: list[Finding], fail_under_days: int) -> bool:
-    """True if the build should fail: a retired model, or one retiring within the window.
-    Documentation-only mentions never fail the gate."""
-    for f in findings:
-        if f.is_doc:
-            continue
-        s = f.status
-        if s.status in (Status.RETIRED, Status.REDIRECTED):
-            return True
-        if s.days_left is not None and s.days_left <= fail_under_days:
-            return True
-    return False
+    """True if the build should fail (see :func:`fails`)."""
+    return any(fails(f, fail_under_days) for f in findings)

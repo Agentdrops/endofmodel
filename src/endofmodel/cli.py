@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import date
 
 from . import __version__
 from .core import Status, check
 from .registry import get_registry
-from .scan import gate, scan
+from .report import to_github_annotations, to_sarif
+from .scan import Finding, gate, scan
 
 _ICON = {"retired": "✖", "critical": "!", "warn": "~", "info": "·"}
 
@@ -41,11 +44,58 @@ def cmd_check(args) -> int:
     return 1 if bad else 0
 
 
+def _display_path(root: str, finding_path: str) -> str:
+    """Path relative to the current directory when possible, so editors, CI annotations and
+    SARIF can find the file (``scan src`` reports ``src/app.py``, not ``app.py``)."""
+    full = os.path.join(root, finding_path) if os.path.isdir(root) else finding_path
+    full = os.path.normpath(full)
+    try:
+        rel = os.path.relpath(full)
+    except ValueError:  # different drive on Windows
+        return full
+    return full if rel.startswith("..") else rel.replace(os.sep, "/")
+
+
+def _scan_paths(paths: list) -> list[Finding]:
+    findings: list[Finding] = []
+    seen = set()
+    for root in paths:
+        for f in scan(root):
+            f = replace(f, path=_display_path(root, f.path))
+            key = (f.path, f.line, f.column)
+            if key not in seen:
+                seen.add(key)
+                findings.append(f)
+    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
+    return findings
+
+
 def cmd_scan(args) -> int:
-    findings = scan(args.path)
+    findings = _scan_paths(args.paths or ["."])
     failed = gate(findings, args.fail_under_days)
-    if args.json:
-        print(
+    fmt = "json" if args.json else args.format
+    out = open(args.output, "w", encoding="utf-8") if args.output else sys.stdout
+    try:
+        _print_scan(fmt, findings, failed, args.fail_under_days, out)
+    finally:
+        if args.output:
+            out.close()
+    return 1 if failed else 0
+
+
+def _print_scan(fmt: str, findings: list, failed: bool, days: int, out) -> None:
+    def emit(text: str = "") -> None:
+        print(text, file=out)
+
+    if fmt == "sarif":
+        emit(json.dumps(to_sarif(findings, days, __version__), indent=2))
+    elif fmt == "github":
+        for line in to_github_annotations(findings, days):
+            emit(line)
+        _print_text(findings, failed, days, emit)
+    elif fmt == "json":
+        emit(
             json.dumps(
                 {
                     "failed": failed,
@@ -64,29 +114,30 @@ def cmd_scan(args) -> int:
             )
         )
     else:
-        if not findings:
-            print("No deprecated or retired model IDs found.")
-        for f in findings:
-            s = f.status
-            when = (
-                f"retires {s.retires_on} ({s.days_left}d)"
-                if s.status is Status.DEPRECATED
-                else f"{s.status.value} {s.retires_on or ''}".strip()
-            )
-            repl = f" -> {s.replacement}" if s.replacement else ""
-            doc = " [docs]" if f.is_doc else ""
-            print(f"{_icon(f)} {f.path}:{f.line}:{f.column}  {f.model}  {when}{repl}{doc}")
-        if findings:
-            counts: dict = {}
-            for f in findings:
-                counts[f.severity] = counts.get(f.severity, 0) + 1
-            summary = ", ".join(f"{v} {k}" for k, v in counts.items())
-            print(f"\n{len(findings)} finding(s): {summary}")
-            if failed:
-                print(
-                    f"FAILED: retired models or models retiring within {args.fail_under_days} days."
-                )
-    return 1 if failed else 0
+        _print_text(findings, failed, days, emit)
+
+
+def _print_text(findings: list, failed: bool, days: int, emit) -> None:
+    if not findings:
+        emit("No deprecated or retired model IDs found.")
+        return
+    for f in findings:
+        s = f.status
+        when = (
+            f"retires {s.retires_on} ({s.days_left}d)"
+            if s.status is Status.DEPRECATED
+            else f"{s.status.value} {s.retires_on or ''}".strip()
+        )
+        repl = f" -> {s.replacement}" if s.replacement else ""
+        doc = " [docs]" if f.is_doc else ""
+        emit(f"{_icon(f)} {f.path}:{f.line}:{f.column}  {f.model}  {when}{repl}{doc}")
+    counts: dict = {}
+    for f in findings:
+        counts[f.severity] = counts.get(f.severity, 0) + 1
+    summary = ", ".join(f"{v} {k}" for k, v in counts.items())
+    emit(f"\n{len(findings)} finding(s): {summary}")
+    if failed:
+        emit(f"FAILED: retired models or models retiring within {days} days.")
 
 
 def _icon(f) -> str:
@@ -151,15 +202,23 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--json", action="store_true")
     c.set_defaults(func=cmd_check)
 
-    s = sub.add_parser("scan", help="scan a folder for deprecated/retired model IDs (CI gate)")
-    s.add_argument("path", nargs="?", default=".")
+    s = sub.add_parser("scan", help="scan files/folders for deprecated/retired model IDs (CI gate)")
+    s.add_argument("paths", nargs="*", metavar="PATH", help="files or folders (default: .)")
     s.add_argument(
         "--fail-under-days",
         type=int,
         default=30,
         help="fail if a model retires within N days (default 30)",
     )
-    s.add_argument("--json", action="store_true")
+    s.add_argument(
+        "--format",
+        choices=["text", "json", "sarif", "github"],
+        default="text",
+        help="text (default), json, sarif (GitHub code scanning etc.), "
+        "github (workflow annotations on the PR diff, plus the text report)",
+    )
+    s.add_argument("--json", action="store_true", help="same as --format json")
+    s.add_argument("-o", "--output", metavar="FILE", help="write the report to FILE")
     s.set_defaults(func=cmd_scan)
 
     ls = sub.add_parser("list", help="list registry entries")

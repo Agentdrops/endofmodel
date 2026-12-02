@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- GitHub Action (`uses: Agentdrops/endofmodel@v0.3.0`): annotates the exact lines in pull requests, writes a job summary, and can upload SARIF to code scanning (`upload-sarif: true`). Outputs `failed`, `findings`, `sarif-file`.
+- pre-commit hook (`id: endofmodel`): scans staged files.
+- `endofmodel scan`: `--format sarif` (SARIF 2.1.0, validated against the official schema) and `--format github` (workflow annotations), `-o/--output FILE`, several paths at once. Paths are reported relative to the current directory (`scan src` reports `src/app.py`).
+- `endofmodel.scan.fails()`: whether a single finding fails the gate.
+
 ## 0.2.0 (2026-12-02)
 
 - LiteLLM callback (`endofmodel.integrations.litellm`): `install()`, or `handler` for the LiteLLM proxy. Warns before each call and flags silent redirects, for every provider LiteLLM routes to; OpenRouter routing gets OpenRouter's schedule. Extra: `endofmodel[litellm]`.

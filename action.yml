@@ -1,0 +1,127 @@
+name: endofmodel scan
+description: Find deprecated and retired LLM model IDs in your code. Annotates the exact lines in pull requests and can upload SARIF to code scanning.
+author: Agentdrops
+branding:
+  icon: alert-triangle
+  color: orange
+
+inputs:
+  path:
+    description: Files or folders to scan, separated by spaces.
+    default: "."
+  fail-under-days:
+    description: Fail if a model is retired or retires within this many days.
+    default: "30"
+  fail-on-findings:
+    description: Fail the step when the gate fails. Set to "false" to only report.
+    default: "true"
+  annotations:
+    description: Show findings as annotations on the PR diff (works on every repo, no setup).
+    default: "true"
+  sarif-file:
+    description: Where to write the SARIF report. Empty to skip.
+    default: endofmodel.sarif
+  upload-sarif:
+    description: >-
+      Upload the SARIF report to GitHub code scanning, so findings become alerts on the PR.
+      Needs `permissions: security-events: write`, and code scanning must be available
+      (public repos, or GitHub Advanced Security).
+    default: "false"
+  version:
+    description: endofmodel version from PyPI (e.g. "0.3.0"). Default is the version of this action's ref.
+    default: ""
+  python-version:
+    description: Python used to run endofmodel (doesn't change the Python on your PATH).
+    default: "3.12"
+
+outputs:
+  failed:
+    description: '"true" if a retired model, or one retiring within fail-under-days, was found.'
+    value: ${{ steps.scan.outputs.failed }}
+  findings:
+    description: Number of findings (including documentation mentions).
+    value: ${{ steps.scan.outputs.findings }}
+  sarif-file:
+    description: Path of the SARIF report, if one was written.
+    value: ${{ steps.scan.outputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python for endofmodel
+      id: python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        update-environment: false
+
+    - name: Install endofmodel
+      shell: bash
+      env:
+        PYTHON: ${{ steps.python.outputs.python-path }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        venv="$RUNNER_TEMP/endofmodel-venv"
+        "$PYTHON" -m venv "$venv"
+        if [ -x "$venv/bin/python" ]; then py="$venv/bin/python"; else py="$venv/Scripts/python.exe"; fi
+        if [ -n "$VERSION" ]; then
+          "$py" -m pip install --quiet --disable-pip-version-check "endofmodel==$VERSION"
+        else
+          "$py" -m pip install --quiet --disable-pip-version-check "$GITHUB_ACTION_PATH"
+        fi
+        echo "ENDOFMODEL_PY=$py" >> "$GITHUB_ENV"
+        "$py" -m endofmodel --version
+
+    - name: Scan for deprecated models
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATHS: ${{ inputs.path }}
+        DAYS: ${{ inputs.fail-under-days }}
+        ANNOTATIONS: ${{ inputs.annotations }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        read -r -a paths <<< "$SCAN_PATHS"
+        fmt=text
+        if [ "$ANNOTATIONS" = "true" ]; then fmt=github; fi
+
+        set +e
+        "$ENDOFMODEL_PY" -m endofmodel scan "${paths[@]}" --fail-under-days "$DAYS" --format "$fmt"
+        code=$?
+        set -e
+        if [ "$code" -gt 1 ]; then exit "$code"; fi  # 2 = usage error, not a finding
+
+        report="$("$ENDOFMODEL_PY" -m endofmodel scan "${paths[@]}" --fail-under-days "$DAYS" --json || true)"
+        findings="$(printf '%s' "$report" | "$ENDOFMODEL_PY" -c 'import json,sys; print(len(json.load(sys.stdin)["findings"]))')"
+
+        if [ -n "$SARIF_FILE" ]; then
+          "$ENDOFMODEL_PY" -m endofmodel scan "${paths[@]}" --fail-under-days "$DAYS" --format sarif --output "$SARIF_FILE" || true
+          echo "sarif-file=$SARIF_FILE" >> "$GITHUB_OUTPUT"
+        fi
+
+        {
+          echo "### endofmodel scan"
+          echo
+          echo '```'
+          "$ENDOFMODEL_PY" -m endofmodel scan "${paths[@]}" --fail-under-days "$DAYS" || true
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        echo "findings=$findings" >> "$GITHUB_OUTPUT"
+        if [ "$code" -eq 1 ]; then echo "failed=true" >> "$GITHUB_OUTPUT"; else echo "failed=false" >> "$GITHUB_OUTPUT"; fi
+
+    - name: Upload SARIF to code scanning
+      if: ${{ inputs.upload-sarif == 'true' && inputs.sarif-file != '' && !cancelled() }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: endofmodel
+
+    - name: Fail on retired or expiring models
+      if: ${{ inputs.fail-on-findings == 'true' && steps.scan.outputs.failed == 'true' }}
+      shell: bash
+      env:
+        DAYS: ${{ inputs.fail-under-days }}
+      run: |
+        echo "::error title=endofmodel::Retired models, or models retiring within $DAYS days, were found. See the annotations or the job summary."
+        exit 1
