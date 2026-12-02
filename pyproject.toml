@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endofmodel"
+dynamic = ["version"]
+description = "Know before your LLM model dies: warnings, CI checks and silent-redirect detection for deprecated OpenAI, Anthropic and Gemini models."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "endofmodel contributors" }]
+keywords = ["llm", "deprecation", "openai", "anthropic", "gemini", "claude", "model-retirement", "mlops", "llmops"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+# Core (check / scan / CLI) has zero dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+guard = ["httpx>=0.23"]
+dev = ["httpx>=0.23", "pytest>=7", "pytest-asyncio>=0.21", "jsonschema>=4", "ruff>=0.5", "openai>=1.0"]
+
+[project.scripts]
+endofmodel = "endofmodel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR-USERNAME/endofmodel"
+Issues = "https://github.com/YOUR-USERNAME/endofmodel/issues"
+Changelog = "https://github.com/YOUR-USERNAME/endofmodel/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/endofmodel/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endofmodel"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::endofmodel.EndOfModelWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP007", "UP045"]

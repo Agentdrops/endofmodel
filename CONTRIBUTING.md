@@ -1,0 +1,54 @@
+# Contributing to endofmodel
+
+Thanks for helping! The registry is only as good as its data, so data fixes matter as much as code.
+
+## Update or add a model (most common)
+
+1. Open the provider's official deprecation page:
+   - OpenAI: https://developers.openai.com/api/docs/deprecations
+   - Anthropic: https://platform.claude.com/docs/en/about-claude/model-deprecations
+   - Gemini API: https://ai.google.dev/gemini-api/docs/deprecations
+2. Edit `src/endofmodel/data/<provider>.json`. Each entry looks like this:
+
+   ```json
+   {
+     "ids": ["gpt-4o-2024-08-06", "gpt-4o-2024-11-20"],
+     "deprecated_on": "2026-10-14",
+     "retires_on": "2027-01-14",
+     "replacement": "gpt-6-luna"
+   }
+   ```
+
+   - `ids`: every model ID or alias that shares this schedule.
+   - `retires_on`: the day calls stop working. Use `null` if not announced yet.
+   - `redirects_to`: add **only** if the provider says requests are automatically routed to another model.
+   - `notice_url` (optional): a link to the specific announcement, if it isn't the page in `source_url`.
+3. Update `snapshot_date` at the top of the file.
+4. Run `pytest`. The schema test catches typos and duplicate IDs.
+5. Open a PR and link the source in the description.
+
+**Copy IDs and dates exactly from the official page.** Never use news articles or memory.
+
+## Add a provider
+
+Create `src/endofmodel/data/<provider>.json` with the same schema, add host and prefix mappings
+in `registry.py` / `guard.py` if needed, and add tests.
+
+## Development
+
+```bash
+git clone https://github.com/YOUR-USERNAME/endofmodel
+cd endofmodel
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+ruff check .
+```
+
+Tests never call real APIs: they use `httpx.MockTransport`.
+
+## Ground rules
+
+- The core stays dependency-free. Optional features go behind extras (`endofmodel[guard]`).
+- Hooks must never raise exceptions into the user's SDK call (warnings only).
+- Be kind. We follow the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).

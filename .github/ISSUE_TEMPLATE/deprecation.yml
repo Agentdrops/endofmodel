@@ -1,0 +1,34 @@
+name: Report a deprecation / wrong date
+description: A model is missing from the registry, or a date/replacement is wrong.
+labels: ["registry"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model ID(s)
+      placeholder: gpt-4o-2024-08-06
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options: [OpenAI, Anthropic, Google Gemini API, Other]
+    validations:
+      required: true
+  - type: input
+    id: retires
+    attributes:
+      label: Retirement / shutdown date
+      placeholder: "2027-01-14"
+  - type: input
+    id: replacement
+    attributes:
+      label: Recommended replacement
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: Link to the provider's own deprecation page or announcement.
+    validations:
+      required: true

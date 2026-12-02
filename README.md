@@ -1,1 +1,174 @@
 # endofmodel
+
+**Know before your LLM model dies.**
+
+LLM providers retire models all the time. When it happens, your app either starts
+failing with a confusing `404 model_not_found`, or worse, keeps "working" while the
+provider silently routes your requests to a different model. `endofmodel` tells you
+**before** that happens, and explains it clearly when it does.
+
+- ⚠️ **Runtime warnings**: every API call to a deprecated model logs a warning with the
+  retirement date, days left, and the recommended replacement.
+- 🔀 **Silent-redirect detection**: flags when the model that answered is not the model you asked for.
+- 💥 **Clear errors**: turns an opaque 404 from a retired model into `ModelRetiredError`.
+- 🔍 **CI gate**: `endofmodel scan` finds model IDs in your code and fails the build
+  if any are retired or retiring soon.
+- 📦 **Offline and free**: the registry ships inside the package. No API key, no network
+  calls, and no dependencies for the core.
+
+Covers **OpenAI**, **Anthropic (Claude)** and **Google Gemini API** today.
+
+## Install
+
+```bash
+pip install endofmodel            # check / scan / CLI (zero dependencies)
+pip install "endofmodel[guard]"   # + runtime guard (httpx)
+```
+
+## 30-second tour
+
+```bash
+$ endofmodel check gpt-4o-2024-05-13 claude-opus-4-5-20251101
+gpt-4o-2024-05-13 (openai) was retired on 2026-10-23 and no longer works -> use gpt-5.6-sol [...]
+claude-opus-4-5-20251101 (anthropic) is deprecated and retires on 2027-01-22 (51 days left) -> use claude-opus-5-5 [...]
+```
+
+### Warn on live API calls
+
+```python
+from openai import OpenAI
+import endofmodel
+
+client = OpenAI(http_client=endofmodel.http_client())
+client.chat.completions.create(model="gpt-4o-2024-08-06", messages=[...])
+# DeprecatedModelWarning: endofmodel: gpt-4o-2024-08-06 (openai) is deprecated and
+# retires on 2027-01-14 (43 days left) -> use gpt-6-luna [https://developers.openai.com/...]
+```
+
+The same works for Anthropic, and for async clients:
+
+```python
+from anthropic import Anthropic, AsyncAnthropic
+
+client = Anthropic(http_client=endofmodel.http_client())
+aclient = AsyncAnthropic(http_client=endofmodel.async_http_client())
+
+# or attach to a client you already have:
+endofmodel.wrap(existing_client)
+```
+
+Each model is reported **once per process**, so your logs don't flood.
+
+### Get alerts where you'll see them
+
+```python
+@endofmodel.on_event
+def alert(event):
+    # event.kind: "deprecated" | "retired" | "redirected"
+    send_to_slack(event.message)
+```
+
+### Clear errors for retired models
+
+```python
+with endofmodel.translate_errors():
+    client.chat.completions.create(model="gpt-4-0613", messages=[...])
+# endofmodel.ModelRetiredError: gpt-4-0613 (openai) was retired on 2026-10-23
+# and no longer works -> use gpt-5.6-sol
+```
+
+### Startup check
+
+Models often live in `.env` files, databases or feature flags where no code scan can see them.
+Check them when your service boots:
+
+```python
+endofmodel.assert_models_ok(
+    [os.environ["CHAT_MODEL"], os.environ["EMBED_MODEL"]],
+    fail_under_days=14,
+)  # raises ModelExpiringError if any are retired or retire within 14 days
+```
+
+### CI gate
+
+```bash
+endofmodel scan ./src --fail-under-days 30
+```
+
+```
+✖ app/llm.py:12:15  gpt-4o-2024-05-13  retired 2026-10-23 -> gpt-5.6-sol
+! app/summarize.py:8:20  gpt-5-mini  retires 2026-12-11 (9d) -> gpt-6.1-terra
+· README.md:40:3  gpt-4  retired 2026-10-23 -> gpt-5.6-sol [docs]
+
+3 finding(s): 1 retired, 1 critical, 1 info
+FAILED: retired models or models retiring within 30 days.
+```
+
+Exit code is `1` when the gate fails, so CI blocks the merge. Mentions in `.md`/`.txt` files are
+reported but never fail the build. GitHub Actions:
+
+```yaml
+- run: pipx run endofmodel scan . --fail-under-days 30
+```
+
+### List what's retiring soon
+
+```bash
+endofmodel list --upcoming 60
+endofmodel list --provider anthropic --json
+```
+
+## How it works
+
+```
+registry (JSON, shipped in the package)
+        │
+   check(model) ──► ModelStatus(status, retires_on, days_left, replacement, ...)
+        │
+ ┌──────┼───────────────┬──────────────────┐
+ runtime guard      scan (CI)         assert_models_ok
+ (httpx hooks)     static search       (startup)
+        │
+ warnings · logging · on_event callbacks
+```
+
+The runtime guard hooks into **httpx**, the HTTP library the OpenAI and Anthropic SDKs use,
+instead of patching SDK methods. That way it keeps working when the SDKs change. Hooks never
+raise exceptions inside the SDK; they only warn, log and emit events.
+
+**Silent redirects.** After a successful non-streaming call, the guard compares the model you
+requested with the model reported in the response (`model` for OpenAI/Anthropic, `modelVersion`
+for Gemini). Dated snapshots (`gpt-4o` → `gpt-4o-2024-08-06`) and `*-latest` aliases are not
+treated as redirects.
+
+## The registry
+
+Data lives in [`src/endofmodel/data/`](src/endofmodel/data), one JSON file per provider,
+validated against [`schema.json`](src/endofmodel/data/schema.json). Each entry records the
+model IDs, deprecation date, retirement date, replacement, and (when the provider says so) the
+model requests get redirected to.
+
+To use fresher or private data without waiting for a release, point `ENDOFMODEL_REGISTRY_DIR`
+at a folder of JSON files in the same format. Entries there override the bundled ones.
+
+> **Disclaimer:** dates come from the providers' public deprecation pages and can change.
+> Always confirm against the linked notice before migrating. Platforms like Azure OpenAI,
+> Amazon Bedrock and Vertex AI run their own retirement schedules, which this release does not
+> cover yet.
+
+## Roadmap
+
+- [x] v0.1: registry (OpenAI, Anthropic, Gemini), `check`, runtime guard, redirect detection, `scan`, CLI
+- [ ] v0.2: daily GitHub Action that scrapes provider pages and opens registry PRs
+- [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Mistral, Groq, OpenRouter
+- [ ] v0.4: google-genai SDK adapter, LangChain / LiteLLM callbacks, Slack & OpenTelemetry notifiers
+- [ ] v0.5: optional `endofmodel update` to fetch the latest registry (cached)
+
+## Contributing
+
+Updating a date or adding a model is the most valuable contribution, and it only takes a
+JSON edit. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[Apache-2.0](LICENSE). Free for personal and commercial use.

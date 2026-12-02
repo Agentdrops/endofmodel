@@ -1,0 +1,412 @@
+{
+  "$schema": "./schema.json",
+  "provider": "gemini",
+  "snapshot_date": "2026-12-02",
+  "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+  "models": [
+    {
+      "ids": [
+        "gemini-3.1-flash-lite"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-05-07",
+      "replacement": "gemini-3.5-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-tts-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-18",
+      "replacement": "gemini-3.8-flash-tts"
+    },
+    {
+      "ids": [
+        "gemini-3-pro-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-09",
+      "replacement": "gemini-3.1-pro-preview"
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-lite-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-01",
+      "replacement": "gemini-3.8-flash",
+      "redirects_to": "gemini-3.8-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-01",
+      "replacement": "gemini-3.5-flash-lite",
+      "redirects_to": "gemini-3.5-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.5-computer-use-preview-10-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-28",
+      "replacement": "gemini-3.8-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro-preview-03-25"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-02",
+      "replacement": "gemini-3.8-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro-preview-05-06"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-02",
+      "replacement": "gemini-3.8-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro-preview-06-05"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-02",
+      "replacement": "gemini-3.8-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-lite-preview-09-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-31",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-preview-05-20"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-18",
+      "replacement": "gemini-3.6-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-preview-09-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-17",
+      "replacement": "gemini-3.5-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-01",
+      "replacement": "gemini-3.6-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-01",
+      "replacement": "gemini-3.6-flash"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-lite"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-01",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-lite-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-01",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-lite-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-09",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-lite-preview-02-05"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-09",
+      "replacement": "gemini-3.1-flash-lite"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-native-audio-preview-12-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-03-31",
+      "replacement": "gemini-3.8-live"
+    },
+    {
+      "ids": [
+        "gemini-live-2.5-flash-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-09",
+      "replacement": "gemini-3.8-live"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-live-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-09",
+      "replacement": "gemini-3.8-live"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-preview-tts"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-18",
+      "replacement": "gemini-3.8-flash-tts"
+    },
+    {
+      "ids": [
+        "gemini-2.5-pro-preview-tts"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-18",
+      "replacement": "gemini-3.8-flash-tts"
+    },
+    {
+      "ids": [
+        "gemini-embedding-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2028-05-14",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "gemini-embedding-2-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-06",
+      "replacement": "gemini-embedding-2",
+      "redirects_to": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "text-embedding-004"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-01-14",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "embedding-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-30",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "embedding-gecko-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-30",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "gemini-embedding-exp"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-30",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "gemini-embedding-exp-03-07"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-30",
+      "replacement": "gemini-embedding-2"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-image"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-03-15",
+      "replacement": "gemini-3.1-flash-lite-image"
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-image-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-25",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "gemini-3-pro-image-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-25",
+      "replacement": "gemini-3-pro-image"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-image-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-01-15",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-preview-image-generation"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-14",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "imagen-4.0-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-17",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "imagen-4.0-ultra-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-17",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "imagen-4.0-fast-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-17",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "imagen-3.0-generate-002"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-10",
+      "replacement": "gemini-nano-banana-2.1"
+    },
+    {
+      "ids": [
+        "veo-3.1-generate-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "veo-3.1-fast-generate-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "veo-3.1-lite-generate-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "veo-3.0-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "veo-3.0-fast-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "veo-2.0-generate-001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "gemini-omni-1.1-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-03",
+      "replacement": "gemini-omni-1.2-flash",
+      "redirects_to": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "gemini-omni-flash-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": "gemini-omni-1.2-flash"
+    },
+    {
+      "ids": [
+        "gemini-robotics-er-1.6-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "gemini-robotics-er-2-preview"
+    },
+    {
+      "ids": [
+        "gemini-robotics-er-1.5-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-30",
+      "replacement": "gemini-robotics-er-2-preview"
+    }
+  ]
+}

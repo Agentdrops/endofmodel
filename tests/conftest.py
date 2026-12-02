@@ -1,0 +1,75 @@
+import json
+
+import pytest
+
+import endofmodel
+from endofmodel import guard
+
+# Fixture entries with far-past / far-future dates so tests never go stale.
+FIXTURE = {
+    "provider": "openai",
+    "snapshot_date": "2026-01-01",
+    "source_url": "https://example.com/openai-deprecations",
+    "models": [
+        {
+            "ids": ["test-deprecated-model", "test-deprecated-model-2025-01-01"],
+            "deprecated_on": "2026-01-01",
+            "retires_on": "2999-01-01",
+            "replacement": "test-new-model",
+        },
+        {
+            "ids": ["test-retired-model"],
+            "deprecated_on": "1999-01-01",
+            "retires_on": "2000-01-01",
+            "replacement": "test-new-model",
+        },
+        {
+            "ids": ["test-tba-model"],
+            "deprecated_on": "2026-01-01",
+            "retires_on": None,
+            "replacement": None,
+        },
+    ],
+}
+GEMINI_FIXTURE = {
+    "provider": "gemini",
+    "snapshot_date": "2026-01-01",
+    "source_url": "https://example.com/gemini-deprecations",
+    "models": [
+        {
+            "ids": ["test-gemini-old"],
+            "deprecated_on": None,
+            "retires_on": "2000-01-01",
+            "replacement": "test-gemini-new",
+            "redirects_to": "test-gemini-new",
+        },
+        {
+            "ids": ["test-gemini-soon"],
+            "deprecated_on": None,
+            "retires_on": "2999-01-01",
+            "replacement": "test-gemini-new",
+        },
+    ],
+}
+
+
+@pytest.fixture(autouse=True)
+def fixture_registry(tmp_path, monkeypatch):
+    (tmp_path / "zz-openai-test.json").write_text(json.dumps(FIXTURE))
+    (tmp_path / "zz-gemini-test.json").write_text(json.dumps(GEMINI_FIXTURE))
+    monkeypatch.setenv("ENDOFMODEL_REGISTRY_DIR", str(tmp_path))
+    endofmodel.reload()
+    guard.reset_seen()
+    guard.clear_listeners()
+    yield
+    monkeypatch.delenv("ENDOFMODEL_REGISTRY_DIR")
+    endofmodel.reload()
+    guard.reset_seen()
+    guard.clear_listeners()
+
+
+@pytest.fixture
+def events():
+    seen = []
+    endofmodel.on_event(seen.append)
+    return seen

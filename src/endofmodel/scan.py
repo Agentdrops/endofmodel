@@ -1,0 +1,156 @@
+"""Static scan: find deprecated / retired model IDs written in a codebase."""
+
+from __future__ import annotations
+
+import os
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from .core import ModelStatus, Status, check
+from .registry import get_registry
+
+DEFAULT_EXTENSIONS = {
+    ".py",
+    ".ipynb",
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".tsx",
+    ".jsx",
+    ".go",
+    ".rb",
+    ".java",
+    ".kt",
+    ".rs",
+    ".cs",
+    ".php",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".env",
+    ".md",
+    ".txt",
+    ".sh",
+}
+SKIP_DIRS = {
+    ".git",
+    ".hg",
+    ".svn",
+    "node_modules",
+    ".venv",
+    "venv",
+    "env",
+    "__pycache__",
+    "dist",
+    "build",
+    ".tox",
+    ".nox",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "site-packages",
+    ".next",
+    ".idea",
+    ".vscode",
+}
+DOC_EXTENSIONS = {".md", ".txt"}
+MAX_FILE_BYTES = 2_000_000
+
+
+@dataclass(frozen=True)
+class Finding:
+    path: str
+    line: int
+    column: int
+    model: str
+    status: ModelStatus
+    is_doc: bool
+
+    @property
+    def severity(self) -> str:
+        s = self.status
+        if self.is_doc:
+            return "info"
+        if s.status in (Status.RETIRED, Status.REDIRECTED):
+            return "retired"
+        if s.days_left is not None and s.days_left <= 30:
+            return "critical"
+        if s.days_left is not None and s.days_left <= 90:
+            return "warn"
+        return "info"
+
+
+def _pattern() -> re.Pattern:
+    ids = sorted(get_registry().all_ids(), key=len, reverse=True)
+    alternation = "|".join(re.escape(i) for i in ids)
+    # a model ID must not be glued to other ID characters: "o1" must not match "o1-mini",
+    # "gpt-4" must not match "gpt-4o" or "gpt-4.1", but "gpt-4." at a sentence end is fine.
+    # Optional "provider/" or "models/" prefix allowed.
+    return re.compile(
+        rf"(?<![\w.\-])(?:(?:models|openai|anthropic|google|gemini|azure)/)?({alternation})"
+        rf"(?![\w\-]|\.\w)",
+        re.IGNORECASE,
+    )
+
+
+def iter_files(root: Path, extensions: set) -> Iterator[Path]:
+    if root.is_file():
+        yield root
+        return
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.endswith(".egg-info")]
+        for name in filenames:
+            p = Path(dirpath) / name
+            if p.suffix.lower() in extensions or name.startswith(".env"):
+                yield p
+
+
+def scan(
+    path: str | os.PathLike, *, extensions: set | None = None, today: date | None = None
+) -> list[Finding]:
+    """Scan a file or folder. Returns findings for deprecated/retired models only."""
+    root = Path(path)
+    exts = extensions or DEFAULT_EXTENSIONS
+    pattern = _pattern()
+    today = today or date.today()
+    findings: list[Finding] = []
+    for file in iter_files(root, exts):
+        try:
+            if file.stat().st_size > MAX_FILE_BYTES:
+                continue
+            text = file.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        is_doc = file.suffix.lower() in DOC_EXTENSIONS
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            for m in pattern.finditer(line):
+                model = m.group(1)
+                status = check(m.group(0), today=today)
+                if status.status is Status.ACTIVE:
+                    continue
+                rel = str(file.relative_to(root)) if root.is_dir() else str(file)
+                findings.append(Finding(rel, lineno, m.start(1) + 1, model, status, is_doc))
+    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
+    return findings
+
+
+def gate(findings: list[Finding], fail_under_days: int) -> bool:
+    """True if the build should fail: a retired model, or one retiring within the window.
+    Documentation-only mentions never fail the gate."""
+    for f in findings:
+        if f.is_doc:
+            continue
+        s = f.status
+        if s.status in (Status.RETIRED, Status.REDIRECTED):
+            return True
+        if s.days_left is not None and s.days_left <= fail_under_days:
+            return True
+    return False
