@@ -134,11 +134,64 @@ FAILED: retired models or models retiring within 30 days.
 ```
 
 Exit code is `1` when the gate fails, so CI blocks the merge. Mentions in `.md`/`.txt` files are
-reported but never fail the build. GitHub Actions:
+reported but never fail the build. `scan` takes several files or folders, and
+`--format json | sarif | github` (with `-o FILE`) for machine-readable output.
+
+#### GitHub Action
+
+Findings show up as annotations on the exact lines of the pull request, plus a summary on
+the run page:
 
 ```yaml
-- run: pipx run endofmodel scan . --fail-under-days 30
+# .github/workflows/endofmodel.yml
+name: endofmodel
+on: [pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Agentdrops/endofmodel@v0.3.0
+        with:
+          path: .                 # files or folders, space-separated
+          fail-under-days: 30
 ```
+
+To get the findings as **code scanning alerts** as well (a Security tab, alerts on PRs,
+dismiss/track per alert), upload the SARIF report. This needs code scanning: public repos,
+or GitHub Advanced Security on private ones.
+
+```yaml
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Agentdrops/endofmodel@v0.3.0
+        with:
+          upload-sarif: true
+```
+
+Inputs: `path`, `fail-under-days`, `fail-on-findings` (`false` = report only), `annotations`,
+`sarif-file`, `upload-sarif`, `version`, `python-version`. Outputs: `failed`, `findings`,
+`sarif-file`. The action runs endofmodel in its own virtualenv and doesn't touch your Python.
+Other CI systems: `pipx run endofmodel scan . --format sarif -o endofmodel.sarif`.
+
+#### pre-commit
+
+Stop a retired model from being committed in the first place:
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/Agentdrops/endofmodel
+    rev: v0.3.0
+    hooks:
+      - id: endofmodel
+        # args: [--fail-under-days, "14"]
+```
+
+Only the staged files are scanned, so it's fast.
 
 ### List what's retiring soon
 
@@ -229,6 +282,7 @@ at a folder of JSON files in the same format. Entries there override the bundled
 - [ ] v0.2: scrape official provider deprecation pages for OpenAI / Anthropic / Gemini
 - [ ] v0.3: Azure OpenAI, Amazon Bedrock, Vertex AI, Groq
 - [x] v0.2: LangChain and LiteLLM callbacks
+- [x] v0.3: GitHub Action (PR annotations, SARIF / code scanning) and pre-commit hook
 - [ ] v0.4: google-genai SDK adapter, Slack & OpenTelemetry notifiers
 - [ ] v0.5: optional `endofmodel update` to fetch the latest registry (cached)
 

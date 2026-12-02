@@ -1,0 +1,15 @@
+# pre-commit hook: block commits that add a retired LLM model, or one retiring soon.
+# Usage in your .pre-commit-config.yaml:
+#
+#   - repo: https://github.com/Agentdrops/endofmodel
+#     rev: v0.3.0
+#     hooks:
+#       - id: endofmodel
+#         # args: [--fail-under-days, "14"]
+- id: endofmodel
+  name: endofmodel (deprecated LLM models)
+  description: Fail if a staged file uses a retired LLM model ID, or one retiring within 30 days.
+  entry: endofmodel scan
+  language: python
+  types: [text]
+  require_serial: true

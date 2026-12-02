@@ -1,0 +1,65 @@
+name: Action self-test
+
+# Runs the repo's own action.yml against a fixture project, so changes to the action,
+# the SARIF output or the annotations can't break users silently.
+
+on:
+  pull_request:
+    paths: ["action.yml", "src/**", "tests/fixtures/**", ".github/workflows/action-selftest.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  findings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        uses: ./
+        with:
+          path: tests/fixtures/scan-project
+          fail-on-findings: "false"
+          sarif-file: endofmodel.sarif
+      - name: Check outputs and SARIF
+        env:
+          FAILED: ${{ steps.scan.outputs.failed }}
+          FINDINGS: ${{ steps.scan.outputs.findings }}
+        run: |
+          test "$FAILED" = "true"
+          test "$FINDINGS" = "3"
+          python3 - <<'PY'
+          import json
+          run = json.load(open("endofmodel.sarif"))["runs"][0]
+          got = {(r["ruleId"], r["level"], r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]) for r in run["results"]}
+          assert ("retired-model", "error", "tests/fixtures/scan-project/app.py") in got, got
+          assert ("deprecated-model", "warning", "tests/fixtures/scan-project/app.py") in got, got
+          assert ("retired-model", "note", "tests/fixtures/scan-project/NOTES.md") in got, got
+          print("SARIF OK:", sorted(got))
+          PY
+
+  gate-fails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        uses: ./
+        continue-on-error: true
+        with:
+          path: tests/fixtures/scan-project
+      - name: The action must fail when the gate fails
+        run: test "${{ steps.scan.outcome }}" = "failure"
+
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir clean && echo 'MODEL = "some-current-model"' > clean/app.py
+      - id: scan
+        uses: ./
+        with:
+          path: clean
+      - run: test "${{ steps.scan.outputs.failed }}" = "false" && test "${{ steps.scan.outputs.findings }}" = "0"
