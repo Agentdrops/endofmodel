@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- LiteLLM callback (`endofmodel.integrations.litellm`): `install()`, or `handler` for the LiteLLM proxy. Warns before each call and flags silent redirects, for every provider LiteLLM routes to; OpenRouter routing gets OpenRouter's schedule. Extra: `endofmodel[litellm]`.
+- LangChain callback handler (`endofmodel.integrations.langchain.EndOfModelCallbackHandler`): uses LangChain's standard `ls_model_name` / `ls_provider` metadata, sync and async; detects a `ChatOpenAI` pointed at OpenRouter. Extra: `endofmodel[langchain]`.
+- Fix: a routing prefix (`openrouter/openai/gpt-5` requested, `openai/gpt-5` served) is no longer reported as a silent redirect.
+- Examples `08_litellm.py` and `09_langchain.py`.
+
 ## 0.1.1 (unreleased)
 
 - Fix: the runtime guard now works with current OpenAI (3.x) and Anthropic (2.x) SDKs, which use `httpx2`. `http_client()` / `async_http_client()` build an `httpx2` client when it is installed (Anthropic rejected plain `httpx` clients), and `wrap()` accepts clients from either library.
