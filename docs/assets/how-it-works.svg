@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="endofmodel catches old model IDs at four points: on commit, in pull requests, at startup, and on every live API call. All checks read one registry that ships inside the package.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6e7681"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" rx="16" fill="#0d1117"/>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="40" y="52" font-size="24" font-weight="700" fill="#e6edf3">Catch a dying model at every stage</text>
+    <text x="40" y="80" font-size="16" fill="#8b949e">Same data, same answer, from your laptop to production.</text>
+
+    <!-- stages -->
+    <g font-size="15">
+      <!-- 1 -->
+      <rect x="40" y="110" width="255" height="130" rx="12" fill="#161b22" stroke="#30363d"/>
+      <text x="60" y="142" font-size="13" font-weight="700" fill="#8b949e" letter-spacing="1">1 · COMMIT</text>
+      <text x="60" y="172" font-size="19" font-weight="700" fill="#e6edf3">pre-commit hook</text>
+      <text x="60" y="198" fill="#8b949e">Blocks the commit that</text>
+      <text x="60" y="218" fill="#8b949e">adds a retired model ID.</text>
+
+      <!-- 2 -->
+      <rect x="325" y="110" width="255" height="130" rx="12" fill="#161b22" stroke="#30363d"/>
+      <text x="345" y="142" font-size="13" font-weight="700" fill="#8b949e" letter-spacing="1">2 · PULL REQUEST</text>
+      <text x="345" y="172" font-size="19" font-weight="700" fill="#e6edf3">GitHub Action</text>
+      <text x="345" y="198" fill="#8b949e">Comments on the exact line,</text>
+      <text x="345" y="218" fill="#8b949e">fails the check, SARIF.</text>
+
+      <!-- 3 -->
+      <rect x="610" y="110" width="255" height="130" rx="12" fill="#161b22" stroke="#30363d"/>
+      <text x="630" y="142" font-size="13" font-weight="700" fill="#8b949e" letter-spacing="1">3 · DEPLOY</text>
+      <text x="630" y="172" font-size="19" font-weight="700" fill="#e6edf3">startup check</text>
+      <text x="630" y="198" fill="#8b949e">Refuses to boot with a model</text>
+      <text x="630" y="218" fill="#8b949e">that retires within N days.</text>
+
+      <!-- 4 -->
+      <rect x="895" y="110" width="265" height="130" rx="12" fill="#161b22" stroke="#d29922"/>
+      <text x="915" y="142" font-size="13" font-weight="700" fill="#d29922" letter-spacing="1">4 · PRODUCTION</text>
+      <text x="915" y="172" font-size="19" font-weight="700" fill="#e6edf3">live call guard</text>
+      <text x="915" y="198" fill="#8b949e">Warns on deprecated models</text>
+      <text x="915" y="218" fill="#8b949e">and silent redirects.</text>
+    </g>
+
+    <g stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)">
+      <line x1="298" y1="175" x2="320" y2="175"/>
+      <line x1="583" y1="175" x2="605" y2="175"/>
+      <line x1="868" y1="175" x2="890" y2="175"/>
+    </g>
+
+    <!-- registry -->
+    <g stroke="#30363d" stroke-width="2" stroke-dasharray="4 5">
+      <line x1="167" y1="242" x2="167" y2="282"/>
+      <line x1="452" y1="242" x2="452" y2="282"/>
+      <line x1="737" y1="242" x2="737" y2="282"/>
+      <line x1="1027" y1="242" x2="1027" y2="282"/>
+    </g>
+    <rect x="40" y="282" width="1120" height="52" rx="12" fill="#161b22" stroke="#3fb950"/>
+    <text x="600" y="314" text-anchor="middle" font-size="16" fill="#e6edf3"><tspan font-weight="700" fill="#3fb950">Built-in registry</tspan>  ·  OpenAI · Anthropic · Gemini · OpenRouter + more  ·  ships in the package, no API key, no network</text>
+  </g>
+</svg>
