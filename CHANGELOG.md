@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-12-03)
+
+- README rewritten as a usage guide: quickstart, a section per feature, GitHub Action inputs and outputs, CLI and Python API reference, FAQ, and images (banner, how-it-works diagram, terminal screenshots from real output). Links and images are absolute, so they also show on PyPI.
+- `scripts/readme/render_images.py` regenerates the terminal screenshots.
+- No code changes.
+
 ## 0.3.1 (2026-12-02)
 
 - GitHub Action: shorter `description` (under 125 characters) so the action can be listed on the GitHub Marketplace. No code changes.
