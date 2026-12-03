@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="endofmodel: know before your LLM model dies">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="1120" y2="0">
+      <stop offset="0" stop-color="#3fb950"/>
+      <stop offset="0.55" stop-color="#d29922"/>
+      <stop offset="1" stop-color="#ff7b72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="70" y="112" font-size="72" font-weight="800" fill="#e6edf3" letter-spacing="-1.5">end<tspan fill="#ff7b72">of</tspan>model</text>
+    <text x="72" y="154" font-size="26" fill="#8b949e">Know before your LLM model dies.</text>
+  </g>
+
+  <!-- lifecycle timeline -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <line x1="80" y1="232" x2="1120" y2="232" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+
+    <circle cx="140" cy="232" r="10" fill="#3fb950"/>
+    <text x="140" y="268" text-anchor="middle" fill="#3fb950">active</text>
+
+    <circle cx="560" cy="232" r="10" fill="#d29922"/>
+    <text x="560" y="268" text-anchor="middle" fill="#d29922">deprecated</text>
+    <g transform="translate(560 206)">
+      <rect x="-118" y="-22" width="236" height="32" rx="8" fill="#21262d" stroke="#d29922"/>
+      <text x="0" y="0" text-anchor="middle" fill="#e6edf3">⚠ endofmodel warns here</text>
+    </g>
+
+    <circle cx="1060" cy="232" r="10" fill="#ff7b72"/>
+    <text x="1060" y="268" text-anchor="middle" fill="#ff7b72">retired · 404</text>
+  </g>
+
+  <!-- logo mark: hourglass running out -->
+  <g transform="translate(1010 64)" fill="none" stroke-width="5" stroke-linejoin="round">
+    <path d="M0 0 H80 M0 112 H80" stroke="#8b949e" stroke-linecap="round"/>
+    <path d="M8 0 C8 38 72 46 72 112 M72 0 C72 38 8 46 8 112" stroke="#e6edf3" transform="translate(0 0)"/>
+    <path d="M24 98 Q40 82 56 98 L60 108 H20 Z" fill="#ff7b72" stroke="none"/>
+    <path d="M30 22 H50 Q46 34 40 38 Q34 34 30 22 Z" fill="#d29922" stroke="none"/>
+  </g>
+</svg>
