@@ -4,6 +4,7 @@
 
 - `endofmodel scan` reports fewer false positives. In source code (Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, notebooks), a model ID only counts inside quotes, so a variable named `o1` or a comment mentioning an old model no longer fails the build. Config files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), shell scripts and docs are scanned as before.
 - `# endofmodel: ignore` (any comment style, any case) on a line silences findings on that line.
+- Anthropic data: added the older Claude models from the deprecation history on Anthropic's model deprecations page. These are Claude 3.5 Sonnet (`20240620`, `20241022`), Claude 3 Opus, Claude 3 Sonnet, Claude 2.0 and 2.1, and Claude 1.x and Instant 1.x. All are retired, and each has Anthropic's recommended replacement.
 
 ## 0.3.2 (2026-12-03)
 
