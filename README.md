@@ -44,6 +44,7 @@ different model. **endofmodel** warns you *before* that happens and tells you wh
 - [Reference](#reference)
 - [Where the data comes from](#where-the-data-comes-from)
 - [FAQ](#faq)
+- [Releasing](#releasing) (for maintainers)
 
 ## Quickstart
 
@@ -431,6 +432,63 @@ Vertex request URLs.
 Not yet. Azure calls models by deployment names you choose, which say nothing about the model.
 
 > Dates can change. Confirm against the linked notice before you migrate.
+
+## Releasing
+
+For maintainers. There are two kinds of release: a **data update** (new or changed model
+dates), which needs no PyPI release, and a **package release** (code changes).
+
+### Data update (no PyPI release)
+
+Installed copies from 0.4.0 on download the data from `registry/v1/` on `main`, so merging is
+the release.
+
+1. Edit `src/endofmodel/data/<provider>.json` and update its `snapshot_date`
+   (see [`CONTRIBUTING.md`](https://github.com/Agentdrops/endofmodel/blob/main/CONTRIBUTING.md)).
+2. Rebuild the published copy:
+   ```bash
+   python scripts/build_registry.py
+   ```
+   This writes `registry/v1/registry.json` and `registry/v1/manifest.json`.
+3. Run `pytest`. A test fails if `registry/v1/` doesn't match `src/endofmodel/data/`.
+4. Open a PR and merge it into `main`.
+5. Check that it is live:
+   ```bash
+   curl -s https://raw.githubusercontent.com/Agentdrops/endofmodel/main/registry/v1/manifest.json
+   ```
+   The `data_version` should match the one `build_registry.py` printed. GitHub can take a
+   few minutes to serve the new file.
+
+Users get it the next time they run endofmodel, within a day (`endofmodel update` gets it
+right away). The weekly OpenRouter sync PR already includes step 2.
+
+### Package release (PyPI)
+
+1. Bump `__version__` in `src/endofmodel/__init__.py`.
+2. Move the `Unreleased` notes in `CHANGELOG.md` under a new `## X.Y.Z (YYYY-MM-DD)` heading.
+3. Update the `@vX.Y.Z` / `rev: vX.Y.Z` examples in this README and in
+   `.pre-commit-hooks.yaml`.
+4. If the data changed, run `python scripts/build_registry.py`, so the data bundled in the
+   package matches `registry/v1/`.
+5. Run the checks:
+   ```bash
+   ruff check . && ruff format --check . && pytest -q
+   ```
+6. Merge the PR into `main`.
+7. Tag the merge commit and push the tag:
+   ```bash
+   git checkout main && git pull
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+   The tag starts the [`release.yml`](https://github.com/Agentdrops/endofmodel/blob/main/.github/workflows/release.yml)
+   workflow, which builds the package and publishes it to PyPI. The same tag is what
+   `uses: Agentdrops/endofmodel@vX.Y.Z` (GitHub Action) and `rev: vX.Y.Z` (pre-commit) point to.
+8. Check it: `pip install -U endofmodel && endofmodel --version`.
+
+Change `registry/v1/` only in a backward-compatible way (adding fields is fine). A breaking
+format change goes in a new `registry/v2/`, and `registry/v1/` keeps being updated, so older
+installed versions keep working.
 
 ## More
 
