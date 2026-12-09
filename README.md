@@ -261,7 +261,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.2
+      - uses: Agentdrops/endofmodel@v0.4.0
         with:
           fail-under-days: 30
 ```
@@ -275,7 +275,7 @@ To also get them as alerts in the **Security → Code scanning** tab, upload the
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.2
+      - uses: Agentdrops/endofmodel@v0.4.0
         with:
           upload-sarif: true
 ```
@@ -302,7 +302,7 @@ Stop a retired model before it's committed:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Agentdrops/endofmodel
-    rev: v0.3.2
+    rev: v0.4.0
     hooks:
       - id: endofmodel
         # args: [--fail-under-days, "14"]
@@ -332,7 +332,10 @@ and review tools read.
 | `endofmodel check MODEL [MODEL...]` | Look up model IDs. `--provider`, `--json` |
 | `endofmodel list` | List the registry. `--provider`, `--upcoming DAYS`, `--json` |
 | `endofmodel scan [PATH...]` | Scan files/folders. `--fail-under-days N`, `--format text\|json\|sarif\|github`, `-o FILE` |
-| `endofmodel --version` | Print the installed version |
+| `endofmodel update` | Download the latest deprecation data now |
+| `endofmodel --version` | Print the installed version and the data version in use |
+
+`check`, `scan` and `list` look for new data at most once a day; add `--offline` to skip that.
 
 Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 
@@ -347,12 +350,18 @@ Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 | `on_event(fn)` | Run `fn(event)` on every new warning |
 | `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError`, and "model not found" for an unrecorded model into `ModelNotFoundError` |
 | `scan(path)` | Scan a file or folder from Python; returns findings |
+| `refresh(force=False)` | Download new deprecation data if due (never raises) |
+| `data_info()` | Which data is in use: bundled or downloaded, its version and age |
 
 ### Configuration
 
 | Environment variable | Effect |
 |---|---|
-| `ENDOFMODEL_REGISTRY_DIR` | Use a folder of registry JSON files instead of the built-in data |
+| `ENDOFMODEL_REGISTRY_DIR` | Add or override entries with a folder of registry JSON files |
+| `ENDOFMODEL_OFFLINE=1` | Never download new data |
+| `ENDOFMODEL_AUTO_UPDATE=1` | Let the library (not only the CLI) download new data, once a day |
+| `ENDOFMODEL_REFRESH_HOURS` | How often to check for new data (default `24`) |
+| `ENDOFMODEL_CACHE_DIR` | Where to save downloaded data (default `~/.cache/endofmodel`) |
 
 ## Where the data comes from
 
@@ -366,14 +375,31 @@ provider:
 
 Each entry links to the official notice, so you can always check the source.
 
+### Getting new data without upgrading
+
+Every merged data change is also published at a fixed URL
+([`registry/v1/`](https://github.com/Agentdrops/endofmodel/tree/main/registry/v1)).
+From 0.4.0, endofmodel downloads it and uses it instead of the data in the package:
+
+- **CLI, GitHub Action, pre-commit:** checks at most once a day, when you run it. Nothing
+  runs in the background.
+- **Library and runtime guard:** no network calls unless you set `ENDOFMODEL_AUTO_UPDATE=1`
+  or call `endofmodel.refresh()`.
+- **Offline or blocked:** uses the last saved copy, then the data in the package. It never
+  fails because of the network.
+- **Docker / locked-down production:** run `endofmodel update` at build time, then set
+  `ENDOFMODEL_OFFLINE=1`.
+
 ## FAQ
 
 **Does it send my prompts or model names anywhere?**
-No. The data ships inside the package and every check runs locally. endofmodel makes no
-network calls of its own.
+No. Every check runs locally. The only network call endofmodel makes is downloading the
+public deprecation data (two JSON files from GitHub, a plain GET with nothing about you or
+your code), from the CLI at most once a day. `ENDOFMODEL_OFFLINE=1` turns it off.
 
 **How do I get new deprecation dates?**
-Upgrade the package: `pip install -U endofmodel`. To use your own or fresher data, point
+Automatically, from 0.4.0: the CLI downloads new data at most once a day, and
+`endofmodel update` gets it right away. No upgrade needed. To add your own data, point
 `ENDOFMODEL_REGISTRY_DIR` at a folder of JSON files in the same format.
 
 **Will it slow down my API calls?**
@@ -395,7 +421,7 @@ Not yet. They run their own retirement schedules, which are on the roadmap.
 - [`CHANGELOG.md`](https://github.com/Agentdrops/endofmodel/blob/main/CHANGELOG.md): what changed in each release
 
 **Next up:** Azure OpenAI, Bedrock and Vertex AI schedules; automatic scraping of the
-official deprecation pages; `endofmodel update` to fetch new data without upgrading.
+official deprecation pages.
 
 ## License
 

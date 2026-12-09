@@ -38,6 +38,9 @@ jobs:
       - name: Sync from OpenRouter
         run: python scripts/sync_openrouter.py --report "$RUNNER_TEMP/sync-report.md"
 
+      - name: Rebuild the published registry (what installed copies download)
+        run: python scripts/build_registry.py
+
       - name: Job summary
         if: always()
         run: cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY" || true
@@ -54,7 +57,9 @@ jobs:
           token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
           branch: bot/openrouter-sync
           delete-branch: true
-          add-paths: src/endofmodel/data/*.json
+          add-paths: |
+            src/endofmodel/data/*.json
+            registry/v1/*.json
           commit-message: "chore(registry): sync model expiry dates from OpenRouter"
           title: "chore(registry): weekly OpenRouter model sync"
           body-path: ${{ runner.temp }}/sync-report.md

@@ -3,7 +3,7 @@ import json
 import pytest
 
 import endofmodel
-from endofmodel import guard
+from endofmodel import guard, remote
 
 # Fixture entries with far-past / far-future dates so tests never go stale.
 FIXTURE = {
@@ -76,11 +76,17 @@ def fixture_registry(tmp_path, monkeypatch):
     (tmp_path / "zz-gemini-test.json").write_text(json.dumps(GEMINI_FIXTURE))
     (tmp_path / "zz-testco-test.json").write_text(json.dumps(TESTCO_FIXTURE))
     monkeypatch.setenv("ENDOFMODEL_REGISTRY_DIR", str(tmp_path))
+    # Never touch the network or the real cache folder from tests.
+    monkeypatch.setenv("ENDOFMODEL_OFFLINE", "1")
+    monkeypatch.setenv("ENDOFMODEL_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.delenv("ENDOFMODEL_AUTO_UPDATE", raising=False)
+    remote.clear_memory()
     endofmodel.reload()
     guard.reset_seen()
     guard.clear_listeners()
     yield
     monkeypatch.delenv("ENDOFMODEL_REGISTRY_DIR")
+    remote.clear_memory()
     endofmodel.reload()
     guard.reset_seen()
     guard.clear_listeners()

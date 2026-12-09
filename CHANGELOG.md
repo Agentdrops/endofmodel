@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-09)
+
+- **New deprecation data without a new release.** The registry is now also published at a fixed URL (`registry/v1/` on the `main` branch), rebuilt with every merged data change. endofmodel downloads it, saves a copy, and uses it in place of the data bundled in the package. Upgrading to 0.4.0 is the last upgrade needed just to get new dates.
+  - CLI (`check`, `scan`, `list`) and so the GitHub Action and pre-commit hook: checks for new data at most once every 24 hours (`ENDOFMODEL_REFRESH_HOURS`). `--offline` or `ENDOFMODEL_OFFLINE=1` turns this off.
+  - Library and runtime guard: no network calls unless you opt in with `ENDOFMODEL_AUTO_UPDATE=1`, or call `endofmodel.refresh()`.
+  - `endofmodel update` downloads the latest data now.
+  - Never breaks: a 2-second timeout, and on any failure (offline, firewall, bad file, checksum mismatch) it uses the last saved copy, then the bundled data.
+  - The copy is saved in `ENDOFMODEL_CACHE_DIR`, else `~/.cache/endofmodel` (`%LOCALAPPDATA%\endofmodel` on Windows), else the temp folder, else kept in memory. The installed package is never modified.
+  - Bundled data is used when it is newer than the downloaded copy (for example right after upgrading).
+  - `endofmodel --version` shows the data version and where it came from; `endofmodel.data_info()` returns the same. The CLI warns when the data in use is more than 30 days old.
+  - Maintainers: `scripts/build_registry.py` writes `registry/v1/`; a test fails if it is out of date. The weekly OpenRouter sync rebuilds it.
 
 - `endofmodel scan` reports fewer false positives. In source code (Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, notebooks), a model ID only counts inside quotes, so a variable named `o1` or a comment mentioning an old model no longer fails the build. Config files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), shell scripts and docs are scanned as before.
 - `# endofmodel: ignore` (any comment style, any case) on a line silences findings on that line.

@@ -1,9 +1,10 @@
 """Loading and indexing the deprecation registry.
 
 The registry ships inside the package (``endofmodel/data/*.json``) so it works
-offline with zero network calls. Set ``ENDOFMODEL_REGISTRY_DIR`` to a folder of
-JSON files in the same format to add or override entries (for example a fresher
-snapshot, or models from an internal gateway).
+offline. A newer copy downloaded by :mod:`endofmodel.remote` (``endofmodel update``, the
+CLI, or ``ENDOFMODEL_AUTO_UPDATE=1``) is used instead when there is one. Set
+``ENDOFMODEL_REGISTRY_DIR`` to a folder of JSON files in the same format to add or override
+entries on top (for example models from an internal gateway).
 """
 
 from __future__ import annotations
@@ -17,6 +18,8 @@ from datetime import date
 from functools import lru_cache
 from importlib import resources
 from pathlib import Path
+
+from . import remote
 
 ENV_DIR = "ENDOFMODEL_REGISTRY_DIR"
 
@@ -115,7 +118,8 @@ def _override_docs() -> Iterable[dict]:
 class Registry:
     """In-memory index of model ID -> :class:`Entry`."""
 
-    def __init__(self, docs: Iterable[dict]):
+    def __init__(self, docs: Iterable[dict], info: remote.DataInfo | None = None):
+        self.info = info  # where the data came from (bundled or downloaded)
         self._by_id: dict[tuple, Entry] = {}
         self.entries: list[Entry] = []
         # Providers that list their active models too: provider -> (ID shape, active IDs).
@@ -231,12 +235,31 @@ def _openrouter_id(model: str) -> str:
     return name.split(":", 1)[0]
 
 
+_auto_checked = False
+
+
 @lru_cache(maxsize=1)
+def _build() -> Registry:
+    docs, info = remote.choose(list(_bundled_docs()))
+    return Registry([*docs, *_override_docs()], info)
+
+
 def get_registry() -> Registry:
-    return Registry([*_bundled_docs(), *_override_docs()])
+    """The registry in use. With ``ENDOFMODEL_AUTO_UPDATE=1``, the first call in a process
+    also downloads fresh data if the saved copy is due for a check."""
+    global _auto_checked
+    if not _auto_checked and remote.auto_update_enabled():
+        _auto_checked = True
+        remote.refresh()
+    return _build()
+
+
+def data_info() -> remote.DataInfo | None:
+    """Which data is in use: bundled or downloaded, its version, and how old it is."""
+    return get_registry().info
 
 
 def reload() -> Registry:
     """Drop the cached registry (e.g. after changing ENDOFMODEL_REGISTRY_DIR)."""
-    get_registry.cache_clear()
+    _build.cache_clear()
     return get_registry()
