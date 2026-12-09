@@ -3,12 +3,25 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from enum import Enum
 
 from .exceptions import ModelExpiringError
+from .platforms import BEDROCK, VERTEX, bedrock_author, bedrock_id, vertex_id
 from .registry import Entry, get_registry
+
+BEDROCK_LIFECYCLE_URL = (
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+)
+VERTEX_LIFECYCLE_URL = (
+    "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models"
+)
+# name, lifecycle page
+_PLATFORM_INFO = {
+    BEDROCK: ("Amazon Bedrock", BEDROCK_LIFECYCLE_URL),
+    VERTEX: ("Google Vertex AI", VERTEX_LIFECYCLE_URL),
+}
 
 
 class Status(str, Enum):
@@ -30,6 +43,7 @@ class ModelStatus:
     redirects_to: str | None = None
     notice_url: str | None = None
     days_left: int | None = None
+    note: str | None = None  # why an UNKNOWN status is unknown, when there is more to say
 
     @property
     def is_ok(self) -> bool:
@@ -38,6 +52,9 @@ class ModelStatus:
     def describe(self) -> str:
         if self.status is Status.ACTIVE:
             return f"{self.model}: no deprecation announced"
+        if self.status is Status.UNKNOWN and self.note:
+            url = f" [{self.notice_url}]" if self.notice_url else ""
+            return f"{self.model} ({self.provider}) is an unknown model ID: {self.note}.{url}"
         if self.status is Status.UNKNOWN:
             return (
                 f"{self.model} ({self.provider}) is an unknown model ID: it is not on "
@@ -97,6 +114,14 @@ def check(model: str, provider: str | None = None, *, today: date | None = None)
     ``Status.UNKNOWN``: possibly a typo, or a retirement missing from the data. Any other
     ID returns ``Status.ACTIVE`` (nothing announced), never ``None``.
     """
+    today = today or date.today()
+    base = bedrock_id(model)
+    if base is not None:
+        author_provider, author_model = bedrock_author(base)
+        return _check_platform(model, BEDROCK, base, author_provider, author_model, today)
+    vertex = vertex_id(model, provider)
+    if vertex is not None:
+        return _check_platform(model, VERTEX, *vertex, today)
     registry = get_registry()
     entry = registry.lookup(model, provider)
     if entry is None:
@@ -104,7 +129,54 @@ def check(model: str, provider: str | None = None, *, today: date | None = None)
         if unknown_in:
             return ModelStatus(model=model, status=Status.UNKNOWN, provider=unknown_in)
         return ModelStatus(model=model, status=Status.ACTIVE, provider=provider)
-    return _status_from_entry(model, entry, today or date.today())
+    return _status_from_entry(model, entry, today)
+
+
+def _check_platform(
+    model: str,
+    platform: str,
+    base: str,
+    author_provider: str | None,
+    author_model: str | None,
+    today: date,
+) -> ModelStatus:
+    """Amazon Bedrock and Google Vertex AI set their own retirement dates, which can differ
+    from the model author's (Claude Sonnet 4.5: Anthropic 2026-11-30, Bedrock 2027-04-08;
+    Claude 3 Haiku: Anthropic 2026-04-20, Vertex 2026-08-23). So the platform's schedule
+    decides. With no platform record, the author's schedule is only used to say "active" or
+    to explain an UNKNOWN: it never makes a platform model retired on its own."""
+    platform_name, lifecycle_url = _PLATFORM_INFO[platform]
+    author = check(author_model, author_provider, today=today) if author_provider else None
+    entry = get_registry().platform_entry(platform, base)
+    if entry is not None:
+        status = _status_from_entry(model, entry, today)
+        if not status.replacement and author and author.replacement:
+            status = replace(status, replacement=author.replacement)
+        return status
+    if author is None or author.status is Status.ACTIVE:
+        return ModelStatus(model=model, status=Status.ACTIVE, provider=platform)
+    if author.status is Status.UNKNOWN:
+        note = (
+            f"it looks like {author_provider}'s {author_model}, which is not on "
+            f"{author_provider}'s list of active or deprecated models; check it for a typo"
+        )
+    else:
+        when = "retired" if author.status in (Status.RETIRED, Status.REDIRECTED) else "deprecated"
+        date_ = author.retires_on or author.deprecated_on
+        note = (
+            f"{author_provider} {when} {author_model}"
+            + (f" (retirement {date_})" if date_ else "")
+            + f", but {platform_name} sets its own dates and endofmodel has no "
+            f"{platform_name} record for this ID"
+        )
+    return ModelStatus(
+        model=model,
+        status=Status.UNKNOWN,
+        provider=platform,
+        replacement=author.replacement,
+        notice_url=lifecycle_url,
+        note=note,
+    )
 
 
 def assert_models_ok(

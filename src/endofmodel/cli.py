@@ -125,6 +125,8 @@ def _print_text(findings: list, failed: bool, days: int, emit) -> None:
         s = f.status
         if s.status is Status.DEPRECATED:
             when = f"retires {s.retires_on} ({s.days_left}d)"
+        elif s.status is Status.UNKNOWN and s.note:
+            when = f"unknown: {s.note}"
         elif s.status is Status.UNKNOWN:
             when = f"unknown: not on {s.provider}'s model lists (typo, or missing from our data?)"
         else:

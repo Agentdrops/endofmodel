@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from .core import ModelStatus, Status, check
+from .platforms import SCAN_ID_PATTERNS, SCAN_PREFIX
 from .registry import get_registry
 
 DEFAULT_EXTENSIONS = {
@@ -115,13 +116,18 @@ def _pattern() -> re.Pattern:
     ids = sorted(registry.all_ids(), key=len, reverse=True)
     # Exact IDs first, then the ID shapes of providers whose active models are tracked, so an
     # ID on none of their lists is still found (and reported as unknown).
-    alternation = "|".join([*(re.escape(i) for i in ids), *registry.id_patterns()])
+    alternation = "|".join(
+        [*(re.escape(i) for i in ids), *registry.id_patterns(), *SCAN_ID_PATTERNS]
+    )
     # a model ID must not be glued to other ID characters: "o1" must not match "o1-mini",
     # "gpt-4" must not match "gpt-4o" or "gpt-4.1", but "gpt-4." at a sentence end is fine.
-    # Optional "provider/" or "models/" prefix allowed.
+    # Allowed around it: a "provider/" or "models/" prefix, a Bedrock ARN and/or inference
+    # profile prefix ("us.", "global."...), a Vertex version ("@20250929") and a Bedrock
+    # context-window variant (":200k").
     return re.compile(
         rf"(?<![\w.\-])(?:openrouter/)?(?:(?:models|openai|anthropic|google|gemini|azure)/)?"
-        rf"({alternation})"
+        rf"{SCAN_PREFIX}"
+        rf"((?:{alternation})(?:@[a-z0-9.]+)?)(?::\d+k)?"
         rf"(?![\w\-]|\.\w)",
         re.IGNORECASE,
     )

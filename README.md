@@ -372,6 +372,8 @@ provider:
 |---|---|
 | OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page. For Anthropic, the list of active models too. |
 | OpenRouter, Mistral, Z.ai, Moonshot, Microsoft, Upstage | Synced every week from OpenRouter's public model list. A bot opens a PR and a human reviews it before merging. |
+| Amazon Bedrock | Copied by hand from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
+| Google Vertex AI (partner models) | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) page. Google sets its own dates for Claude on Vertex. |
 
 Each entry links to the official notice, so you can always check the source.
 
@@ -409,8 +411,24 @@ dictionary. It never retries, delays or blocks a call.
 **A date is wrong, or a model is missing.**
 Please open a PR: it's a one-line JSON edit. See [`CONTRIBUTING.md`](https://github.com/Agentdrops/endofmodel/blob/main/CONTRIBUTING.md).
 
-**Azure OpenAI, Amazon Bedrock, Vertex AI?**
-Not yet. They run their own retirement schedules, which are on the roadmap.
+**Amazon Bedrock and Vertex AI model IDs?**
+Yes. Bedrock IDs work in every form AWS uses: base IDs (`anthropic.claude-3-5-sonnet-20241022-v2:0`,
+`meta.llama3-1-70b-instruct-v1:0`), context-window variants (`...-v1:0:200k`), cross-region
+inference profiles (`us.`, `eu.`, `apac.`, `jp.`, `au.`, `ca.`, `in.`, `us-gov.`, `global.`), ARNs
+(`arn:aws:bedrock:...:foundation-model/...` and `...:inference-profile/...`) and LiteLLM's
+`bedrock/converse/...`. They are checked against **Bedrock's own** retirement dates: Claude
+Sonnet 4.5, for example, retired on Anthropic's API on 2026-11-30 but runs on Bedrock until
+2027-04-08. A Bedrock ID with no Bedrock record whose model the author has retired (such as
+`anthropic.claude-v2:1`) is reported as unknown, never as healthy. Vertex AI IDs
+(`claude-sonnet-4-5@20250929`, `publishers/anthropic/models/...`, `vertex_ai/...`) work the same
+way against **Google's own** schedule: Claude 3 Haiku retired on Anthropic's API on 2026-04-20
+but ran on Vertex until 2026-08-23, and Google still serves Claude Opus 4.1 after Anthropic's
+API retired it. Plain IDs such as `claude-opus-4-1-20250805` always mean Anthropic's API. The
+runtime guard also reads the model from Bedrock (including FIPS, dual-stack and China hosts) and
+Vertex request URLs.
+
+**Azure OpenAI?**
+Not yet. Azure calls models by deployment names you choose, which say nothing about the model.
 
 > Dates can change. Confirm against the linked notice before you migrate.
 
@@ -420,7 +438,7 @@ Not yet. They run their own retirement schedules, which are on the roadmap.
 - [`CONTRIBUTING.md`](https://github.com/Agentdrops/endofmodel/blob/main/CONTRIBUTING.md): how to fix a date or add a model
 - [`CHANGELOG.md`](https://github.com/Agentdrops/endofmodel/blob/main/CHANGELOG.md): what changed in each release
 
-**Next up:** Azure OpenAI, Bedrock and Vertex AI schedules; automatic scraping of the
+**Next up:** Azure OpenAI and Gemini-on-Vertex schedules; automatic scraping of the
 official deprecation pages.
 
 ## License

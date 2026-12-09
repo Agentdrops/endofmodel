@@ -20,6 +20,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import remote
+from .platforms import PLATFORMS, vertex_model
 
 ENV_DIR = "ENDOFMODEL_REGISTRY_DIR"
 
@@ -31,9 +32,13 @@ _PROVIDER_ALIASES = {
     "claude": "anthropic",
     "google": "gemini",
     "gemini": "gemini",
-    "vertex_ai": "gemini",
     "google-genai": "gemini",
     "openrouter": "openrouter",
+    "bedrock": "bedrock",
+    "bedrock_mantle": "bedrock",
+    # Vertex AI serves several authors' models: the model ID says whose it is.
+    "vertex_ai": None,
+    "vertex": None,
 }
 OPENROUTER = "openrouter"
 
@@ -149,6 +154,10 @@ class Registry:
     def providers(self) -> list[str]:
         return sorted({e.provider for e in self.entries})
 
+    def platform_entry(self, platform: str, model_id: str) -> Entry | None:
+        """A cloud platform's own record for ``model_id`` (already in the platform's form)."""
+        return self._by_id.get((platform, model_id))
+
     def all_ids(self) -> list[str]:
         return sorted({mid for (_, mid) in self._by_id})
 
@@ -189,6 +198,8 @@ class Registry:
             if hit:
                 return hit
         for p in self.providers:
+            if p in PLATFORMS and p != provider:
+                continue  # platform data only for IDs written the platform's way
             hit = self._by_id.get((p, name))
             if hit:
                 return hit
@@ -211,20 +222,28 @@ def normalize(model: str) -> tuple:
     """Return ``(bare_model_id, provider_hint)``.
 
     Handles ``models/gemini-2.5-pro`` (Gemini REST), ``openai/gpt-4o``
-    (OpenRouter / LiteLLM style), ``openrouter/openai/gpt-4o`` (LiteLLM via OpenRouter)
-    and stray whitespace/case.
+    (OpenRouter / LiteLLM style), ``openrouter/openai/gpt-4o`` (LiteLLM via OpenRouter),
+    Vertex AI IDs (``claude-sonnet-4-5@20250929``, ``vertex_ai/...``,
+    ``projects/.../publishers/anthropic/models/...``) and stray whitespace/case. Amazon Bedrock
+    IDs are handled by :func:`endofmodel.platforms.bedrock_id`.
     """
     name = model.strip().lower()
     hint = None
     if name.startswith("openrouter/"):
         return name[len("openrouter/") :], OPENROUTER
+    if name.startswith(("vertex_ai/", "vertex/")):
+        name = name.split("/", 1)[1]
+        hint = "gemini" if name.startswith("gemini") else None
+    name, vertex_hint = vertex_model(name)
+    hint = vertex_hint or hint
     if name.startswith("models/"):
         name, hint = name[len("models/") :], "gemini"
     if "/" in name:
         prefix, rest = name.split("/", 1)
         if prefix in _PROVIDER_ALIASES:
-            name, hint = rest, prefix
-    return name, hint
+            name, hint = rest, (prefix if _PROVIDER_ALIASES[prefix] else hint)
+    name, vertex_hint = vertex_model(name)  # "anthropic/claude-x@20250101"
+    return name, vertex_hint or hint
 
 
 def _openrouter_id(model: str) -> str:

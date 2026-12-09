@@ -27,6 +27,7 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import unquote
 
 from .core import ModelStatus, Status, check
 from .exceptions import (
@@ -38,6 +39,7 @@ from .exceptions import (
     RetiredModelWarning,
     UnknownModelWarning,
 )
+from .platforms import BEDROCK, PLATFORMS, VERTEX
 from .registry import normalize
 
 logger = logging.getLogger("endofmodel")
@@ -45,10 +47,23 @@ logger = logging.getLogger("endofmodel")
 _HOST_PROVIDER = {
     "api.openai.com": "openai",
     "api.anthropic.com": "anthropic",
+    "claude.googleapis.com": "anthropic",  # Claude on Google Cloud (Anthropic managed)
     "generativelanguage.googleapis.com": "gemini",
     "openrouter.ai": "openrouter",
 }
 _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
+# Amazon Bedrock runtime: the model ID (URL-encoded, may be an ARN) is in the path.
+# Hosts per AWS's endpoint rules: commercial and GovCloud (*.amazonaws.com), dual-stack
+# (*.api.aws), China (*.amazonaws.com.cn, *.api.amazonwebservices.com.cn), FIPS variants.
+_BEDROCK_HOST = re.compile(
+    r"bedrock-(?:runtime|mantle)(?:-fips)?\.[a-z0-9-]+\."
+    r"(?:amazonaws\.com(?:\.cn)?|api\.aws|api\.amazonwebservices\.com\.cn)"
+)
+_BEDROCK_PATH = re.compile(
+    r"/model/(?P<model>[^/]+)/(?P<op>invoke|invoke-with-response-stream|converse|converse-stream)"
+)
+# Vertex AI: .../publishers/anthropic/models/claude-3-opus@20240229:rawPredict
+_VERTEX_PATH = re.compile(r"/publishers/(?P<publisher>[^/]+)/models/(?P<model>[^/:]+):(?P<op>\w+)")
 REPORT_URL = "https://github.com/Agentdrops/endofmodel/issues/new?template=deprecation.yml"
 # How providers word "this model doesn't exist" (Anthropic: not_found_error, OpenAI:
 # model_not_found / "does not exist", Gemini: "is not found", Mistral: invalid_model).
@@ -194,8 +209,18 @@ def check_served_model(
 
 def model_from_request(request: Any) -> tuple:
     """Return ``(model, provider_hint, is_streaming)`` for an ``httpx.Request``."""
-    provider = _HOST_PROVIDER.get(request.url.host)
-    m = _GEMINI_PATH.search(request.url.path)
+    host, path = request.url.host, request.url.path
+    provider = _HOST_PROVIDER.get(host)
+    if _BEDROCK_HOST.fullmatch(host):
+        provider = BEDROCK
+        m = _BEDROCK_PATH.search(request.url.raw_path.decode("ascii", "replace"))
+        if m:
+            return unquote(m["model"]), BEDROCK, m["op"].endswith("stream")
+    m = _VERTEX_PATH.search(path)
+    if m:
+        model = f"publishers/{m['publisher']}/models/{m['model']}"
+        return model, VERTEX, m["op"].lower().startswith("stream")
+    m = _GEMINI_PATH.search(path)
     if m:
         return m.group(1), "gemini", m.group(2).lower().startswith("stream")
     try:
@@ -243,7 +268,10 @@ def _after_response(response: Any) -> None:
     if not model:
         return
     if response.status_code < 400:
-        check_served_model(model, _served_model(response), provider)
+        # Bedrock and Vertex answer with the author's own ID ("claude-3-haiku-20240307" for
+        # "us.anthropic.claude-3-haiku-20240307-v1:0"): not a redirect.
+        if provider not in PLATFORMS:
+            check_served_model(model, _served_model(response), provider)
     elif response.status_code in _NOT_FOUND_CODES and is_model_not_found(response.text):
         report_not_found(model, provider)
 

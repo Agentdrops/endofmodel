@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-09.5203224e",
+ "data_version": "2026-12-09.559f08d6",
  "snapshot_date": "2026-12-09",
  "providers": [
   {
@@ -146,6 +146,446 @@
      "deprecated_on": "2024-09-04",
      "retires_on": "2024-11-06",
      "replacement": "claude-haiku-4-5-20251001"
+    }
+   ]
+  },
+  {
+   "provider": "bedrock",
+   "snapshot_date": "2026-12-09",
+   "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+   "models": [
+    {
+     "ids": [
+      "ai21.jamba-1-5-large-v1:0"
+     ],
+     "deprecated_on": "2026-05-26",
+     "retires_on": "2026-11-26",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "ai21.jamba-1-5-mini-v1:0"
+     ],
+     "deprecated_on": "2026-05-26",
+     "retires_on": "2026-11-26",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "anthropic.claude-3-haiku-20240307-v1:0"
+     ],
+     "deprecated_on": "2026-03-10",
+     "retires_on": "2026-09-10",
+     "replacement": null,
+     "notes": "Bedrock EOL by Region: 2026-09-10 (ap-northeast-1, ap-southeast-2, eu-central-1, eu-west-1, eu-west-2, eu-west-3, us-east-1, us-east-2, us-west-2, us-gov-east-1, us-gov-west-1); 2026-11-13 (ap-northeast-2, ap-south-1, ap-southeast-1, eu-central-2, sa-east-1); 2026-11-27 (ca-central-1)."
+    },
+    {
+     "ids": [
+      "anthropic.claude-3-sonnet-20240229-v1:0"
+     ],
+     "deprecated_on": "2026-10-10",
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notes": "Bedrock EOL by Region: 2026-11-13 (ap-south-1, ap-southeast-1, eu-west-2, sa-east-1); 2026-11-27 (ca-central-1)."
+    },
+    {
+     "ids": [
+      "anthropic.claude-3-5-sonnet-20240620-v1:0"
+     ],
+     "deprecated_on": "2026-10-10",
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notes": "Regions: ap-northeast-2, ap-south-1, ap-southeast-1."
+    },
+    {
+     "ids": [
+      "anthropic.claude-3-5-sonnet-20241022-v2:0"
+     ],
+     "deprecated_on": "2026-10-10",
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notes": "Regions: ap-northeast-2, ap-south-1, ap-southeast-1."
+    },
+    {
+     "ids": [
+      "anthropic.claude-3-7-sonnet-20250219-v1:0"
+     ],
+     "deprecated_on": "2026-10-10",
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notes": "Regions: ap-south-1, eu-west-2."
+    },
+    {
+     "ids": [
+      "anthropic.claude-sonnet-4-5-20250929-v1:0"
+     ],
+     "deprecated_on": "2026-10-08",
+     "retires_on": "2027-04-08",
+     "replacement": null,
+     "notes": "Bedrock EOL 2027-04-08 in commercial Regions, 2027-04-27 in us-gov-east-1 and us-gov-west-1. Public extended access (higher pricing) from 2027-01-08."
+    },
+    {
+     "ids": [
+      "anthropic.claude-opus-4-1-20250805-v1:0"
+     ],
+     "deprecated_on": "2026-07-08",
+     "retires_on": "2027-01-08",
+     "replacement": null,
+     "notes": "Regions: us-east-1, us-east-2, us-west-2. Public extended access from 2026-10-08."
+    },
+    {
+     "ids": [
+      "anthropic.claude-opus-4-5-20251101-v1:0"
+     ],
+     "deprecated_on": "2026-11-23",
+     "retires_on": "2027-05-23",
+     "replacement": null,
+     "notes": "Public extended access from 2027-02-23."
+    },
+    {
+     "ids": [
+      "deepseek.r1-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "deepseek.v3-v1:0",
+      "deepseek.v3.1"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null,
+     "notes": "deepseek.v3-v1:0 on bedrock-runtime, deepseek.v3.1 on bedrock-mantle."
+    },
+    {
+     "ids": [
+      "google.gemma-3-12b-it"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "google.gemma-3-27b-it"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "google.gemma-3-4b-it"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-70b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null,
+     "notes": "EOL 2027-05-09 in us-gov-west-1."
+    },
+    {
+     "ids": [
+      "meta.llama3-8b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null,
+     "notes": "EOL 2027-05-09 in us-gov-west-1."
+    },
+    {
+     "ids": [
+      "meta.llama3-1-70b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-1-8b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-3-70b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama4-maverick-17b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama4-scout-17b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "minimax.minimax-m2"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "minimax.minimax-m2.1"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "mistral.devstral-2-123b"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "mistral.mistral-7b-instruct-v0:2"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "mistral.mixtral-8x7b-instruct-v0:1"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "mistral.voxtral-mini-3b-2507"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "mistral.voxtral-small-24b-2507"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "moonshot.kimi-k2-thinking",
+      "moonshotai.kimi-k2-thinking"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null,
+     "notes": "moonshot.* on bedrock-runtime, moonshotai.* on bedrock-mantle."
+    },
+    {
+     "ids": [
+      "nvidia.nemotron-nano-12b-v2"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "nvidia.nemotron-nano-9b-v2"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "qwen.qwen3-coder-30b-a3b-v1:0",
+      "qwen.qwen3-coder-30b-a3b-instruct"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "qwen.qwen3-coder-480b-a35b-v1:0",
+      "qwen.qwen3-coder-480b-a35b-instruct"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "twelvelabs.marengo-embed-2-7-v1:0"
+     ],
+     "deprecated_on": "2026-05-29",
+     "retires_on": "2026-11-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "twelvelabs.marengo-embed-3-0-v1:0"
+     ],
+     "deprecated_on": "2026-09-22",
+     "retires_on": "2027-03-22",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "twelvelabs.pegasus-1-2-v1:0"
+     ],
+     "deprecated_on": "2026-09-22",
+     "retires_on": "2027-03-22",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "writer.palmyra-x4-v1:0"
+     ],
+     "deprecated_on": "2026-09-09",
+     "retires_on": "2027-03-09",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "writer.palmyra-x5-v1:0"
+     ],
+     "deprecated_on": "2026-09-21",
+     "retires_on": "2027-03-21",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "zai.glm-4.7"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "zai.glm-4.7-flash"
+     ],
+     "deprecated_on": "2026-09-30",
+     "retires_on": "2027-03-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "amazon.nova-canvas-v1:0"
+     ],
+     "deprecated_on": "2026-03-30",
+     "retires_on": "2026-09-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "amazon.nova-reel-v1:0",
+      "amazon.nova-reel-v1:1"
+     ],
+     "deprecated_on": "2026-03-30",
+     "retires_on": "2026-09-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "amazon.nova-sonic-v1:0"
+     ],
+     "deprecated_on": "2026-03-13",
+     "retires_on": "2026-09-14",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "anthropic.claude-sonnet-4-20250514-v1:0"
+     ],
+     "deprecated_on": "2026-04-14",
+     "retires_on": "2026-10-14",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "cohere.command-r-v1:0"
+     ],
+     "deprecated_on": "2026-02-19",
+     "retires_on": "2026-08-19",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "cohere.command-r-plus-v1:0"
+     ],
+     "deprecated_on": "2026-02-19",
+     "retires_on": "2026-08-19",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-1-405b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-01-07",
+     "retires_on": "2026-07-07",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-2-11b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-01-07",
+     "retires_on": "2026-07-07",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-2-1b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-01-07",
+     "retires_on": "2026-07-07",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-2-3b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-01-07",
+     "retires_on": "2026-07-07",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "meta.llama3-2-90b-instruct-v1:0"
+     ],
+     "deprecated_on": "2026-01-07",
+     "retires_on": "2026-07-07",
+     "replacement": null
     }
    ]
   },
@@ -1511,6 +1951,107 @@
      "retires_on": "2026-12-03",
      "replacement": null,
      "notice_url": "https://openrouter.ai/upstage/solar-mini4"
+    }
+   ]
+  },
+  {
+   "provider": "vertex",
+   "snapshot_date": "2026-12-09",
+   "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models",
+   "models": [
+    {
+     "ids": [
+      "claude-opus-4-5-20251101",
+      "claude-opus-4-5"
+     ],
+     "deprecated_on": "2026-11-23",
+     "retires_on": "2027-01-22",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "claude-sonnet-4-5-20250929",
+      "claude-sonnet-4-5"
+     ],
+     "deprecated_on": "2026-09-29",
+     "retires_on": "2026-11-30",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "claude-3-haiku-20240307",
+      "claude-3-haiku"
+     ],
+     "deprecated_on": "2026-02-23",
+     "retires_on": "2026-08-23",
+     "replacement": null,
+     "notes": "Anthropic's API retired it on 2026-04-20; Vertex kept it until 2026-08-23."
+    },
+    {
+     "ids": [
+      "claude-3-5-haiku-20241022",
+      "claude-3-5-haiku"
+     ],
+     "deprecated_on": "2026-01-05",
+     "retires_on": "2026-07-05",
+     "replacement": null,
+     "notes": "Anthropic's API retired it on 2026-02-19."
+    },
+    {
+     "ids": [
+      "claude-3-7-sonnet-20250219",
+      "claude-3-7-sonnet"
+     ],
+     "deprecated_on": "2025-11-11",
+     "retires_on": "2026-05-11",
+     "replacement": null,
+     "notes": "Anthropic's API retired it on 2026-02-19."
+    },
+    {
+     "ids": [
+      "claude-3-5-sonnet-v2-20241022",
+      "claude-3-5-sonnet-v2"
+     ],
+     "deprecated_on": "2025-08-20",
+     "retires_on": "2026-02-19",
+     "replacement": null,
+     "notes": "Claude 3.5 Sonnet v2 (claude-3-5-sonnet-20241022 on Anthropic's API, retired there 2025-10-28)."
+    },
+    {
+     "ids": [
+      "claude-3-5-sonnet-20240620",
+      "claude-3-5-sonnet"
+     ],
+     "deprecated_on": "2025-08-20",
+     "retires_on": "2026-02-19",
+     "replacement": null,
+     "notes": "Anthropic's API retired it on 2025-10-28."
+    },
+    {
+     "ids": [
+      "claude-3-opus-20240229",
+      "claude-3-opus"
+     ],
+     "deprecated_on": "2025-06-30",
+     "retires_on": "2025-08-01",
+     "replacement": null,
+     "notes": "Google's page gives 2025-08-01; an earlier version of it gave 2026-01-05, Anthropic's date."
+    },
+    {
+     "ids": [
+      "jamba-1.5-large"
+     ],
+     "deprecated_on": "2025-08-27",
+     "retires_on": "2026-02-27",
+     "replacement": null
+    },
+    {
+     "ids": [
+      "jamba-1.5-mini"
+     ],
+     "deprecated_on": "2025-08-27",
+     "retires_on": "2026-02-27",
+     "replacement": null
     }
    ]
   },
