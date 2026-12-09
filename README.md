@@ -261,7 +261,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.4.0
+      - uses: Agentdrops/endofmodel@v0.4.1
         with:
           fail-under-days: 30
 ```
@@ -275,7 +275,7 @@ To also get them as alerts in the **Security → Code scanning** tab, upload the
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.4.0
+      - uses: Agentdrops/endofmodel@v0.4.1
         with:
           upload-sarif: true
 ```
@@ -302,7 +302,7 @@ Stop a retired model before it's committed:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Agentdrops/endofmodel
-    rev: v0.4.0
+    rev: v0.4.1
     hooks:
       - id: endofmodel
         # args: [--fail-under-days, "14"]
