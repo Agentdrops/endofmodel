@@ -99,6 +99,8 @@ class Finding:
         s = self.status
         if self.is_doc:
             return "info"
+        if s.status is Status.UNKNOWN:
+            return "unknown"
         if s.status in (Status.RETIRED, Status.REDIRECTED):
             return "retired"
         if s.days_left is not None and s.days_left <= 30:
@@ -109,8 +111,11 @@ class Finding:
 
 
 def _pattern() -> re.Pattern:
-    ids = sorted(get_registry().all_ids(), key=len, reverse=True)
-    alternation = "|".join(re.escape(i) for i in ids)
+    registry = get_registry()
+    ids = sorted(registry.all_ids(), key=len, reverse=True)
+    # Exact IDs first, then the ID shapes of providers whose active models are tracked, so an
+    # ID on none of their lists is still found (and reported as unknown).
+    alternation = "|".join([*(re.escape(i) for i in ids), *registry.id_patterns()])
     # a model ID must not be glued to other ID characters: "o1" must not match "o1-mini",
     # "gpt-4" must not match "gpt-4o" or "gpt-4.1", but "gpt-4." at a sentence end is fine.
     # Optional "provider/" or "models/" prefix allowed.
@@ -179,7 +184,7 @@ def scan(
                     continue
                 rel = str(file.relative_to(root)) if root.is_dir() else str(file)
                 findings.append(Finding(rel, lineno, m.start(1) + 1, model, status, is_doc))
-    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
     findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
     return findings
 

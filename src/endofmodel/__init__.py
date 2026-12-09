@@ -20,9 +20,12 @@ from .exceptions import (
     DeprecatedModelWarning,
     EndOfModelWarning,
     ModelExpiringError,
+    ModelNotFoundError,
+    ModelNotFoundWarning,
     ModelRedirectedWarning,
     ModelRetiredError,
     RetiredModelWarning,
+    UnknownModelWarning,
 )
 from .guard import (
     Event,
@@ -60,4 +63,7 @@ __all__ = [
     "ModelRedirectedWarning",
     "ModelRetiredError",
     "ModelExpiringError",
+    "UnknownModelWarning",
+    "ModelNotFoundWarning",
+    "ModelNotFoundError",
 ]

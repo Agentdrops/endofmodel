@@ -16,7 +16,7 @@ from .registry import get_registry
 from .report import to_github_annotations, to_sarif
 from .scan import Finding, gate, scan
 
-_ICON = {"retired": "✖", "critical": "!", "warn": "~", "info": "·"}
+_ICON = {"retired": "✖", "critical": "!", "warn": "~", "unknown": "?", "info": "·"}
 
 
 def _status_dict(s) -> dict:
@@ -66,7 +66,7 @@ def _scan_paths(paths: list) -> list[Finding]:
             if key not in seen:
                 seen.add(key)
                 findings.append(f)
-    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
     findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
     return findings
 
@@ -123,11 +123,12 @@ def _print_text(findings: list, failed: bool, days: int, emit) -> None:
         return
     for f in findings:
         s = f.status
-        when = (
-            f"retires {s.retires_on} ({s.days_left}d)"
-            if s.status is Status.DEPRECATED
-            else f"{s.status.value} {s.retires_on or ''}".strip()
-        )
+        if s.status is Status.DEPRECATED:
+            when = f"retires {s.retires_on} ({s.days_left}d)"
+        elif s.status is Status.UNKNOWN:
+            when = f"unknown: not on {s.provider}'s model lists (typo, or missing from our data?)"
+        else:
+            when = f"{s.status.value} {s.retires_on or ''}".strip()
         repl = f" -> {s.replacement}" if s.replacement else ""
         doc = " [docs]" if f.is_doc else ""
         emit(f"{_icon(f)} {f.path}:{f.line}:{f.column}  {f.model}  {when}{repl}{doc}")

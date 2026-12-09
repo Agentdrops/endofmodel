@@ -9,6 +9,15 @@
     "provider": {"type": "string", "pattern": "^[a-z0-9-]+$"},
     "snapshot_date": {"type": "string", "format": "date"},
     "source_url": {"type": "string", "format": "uri"},
+    "id_pattern": {
+      "type": "string",
+      "description": "Regex (no anchors) matching this provider's model IDs. With active, IDs that match it but are on neither list are reported as unknown."
+    },
+    "active": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Model IDs the provider lists as active (not deprecated). Used with id_pattern."
+    },
     "models": {
       "type": "array",
       "items": {

@@ -55,6 +55,15 @@ def derived_aliases(provider: str, model_id: str) -> tuple:
     return tuple(dict.fromkeys((base, _VERSION_DASH.sub(".", base))))
 
 
+def _active_aliases(provider: str, model_id: str) -> tuple:
+    """Other spellings of an active ID: its undated alias, and OpenRouter's dotted version
+    (``claude-opus-4-6`` -> ``claude-opus-4.6``)."""
+    ids = (model_id, *derived_aliases(provider, model_id))
+    if provider in _SNAPSHOT_ALIAS_PROVIDERS:
+        ids += tuple(_VERSION_DASH.sub(".", i) for i in ids)
+    return tuple(dict.fromkeys(ids))
+
+
 @dataclass(frozen=True)
 class Entry:
     provider: str
@@ -109,7 +118,18 @@ class Registry:
     def __init__(self, docs: Iterable[dict]):
         self._by_id: dict[tuple, Entry] = {}
         self.entries: list[Entry] = []
+        # Providers that list their active models too: provider -> (ID shape, active IDs).
+        self._tracked: dict[str, tuple] = {}
         for doc in docs:
+            if doc.get("id_pattern") and "active" in doc:
+                provider = doc["provider"]
+                active = set()
+                for model_id in doc["active"]:
+                    model_id = model_id.lower()
+                    active.add(model_id)
+                    active.update(_active_aliases(provider, model_id))
+                pattern = re.compile(doc["id_pattern"], re.IGNORECASE)
+                self._tracked[provider] = (pattern, active)
             for e in _parse(doc):
                 self.entries.append(e)
                 for model_id in e.ids:
@@ -127,6 +147,26 @@ class Registry:
 
     def all_ids(self) -> list[str]:
         return sorted({mid for (_, mid) in self._by_id})
+
+    def id_patterns(self) -> list[str]:
+        """Regexes for the ID shapes of providers that also list their active models."""
+        return [p.pattern for p, _ in self._tracked.values()]
+
+    def unlisted_provider(self, model: str, provider: str | None = None) -> str | None:
+        """For an ID with no deprecation entry: the tracked provider whose ID shape it has
+        but whose active list doesn't include it, i.e. an *unknown* model. ``None`` if it is
+        on an active list, or isn't shaped like any tracked provider's IDs."""
+        name, hint = normalize(model)
+        provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
+        if provider == OPENROUTER:
+            name, hint = normalize(_openrouter_id(model))
+            provider = _PROVIDER_ALIASES.get(hint or "", hint)
+        for p, (pattern, active) in self._tracked.items():
+            if provider and provider != p:
+                continue
+            if pattern.fullmatch(name):
+                return None if name in active else p
+        return None
 
     def lookup(self, model: str, provider: str | None = None) -> Entry | None:
         name, hint = normalize(model)

@@ -106,7 +106,7 @@ endofmodel list --provider anthropic --json      # machine-readable
 import endofmodel
 
 s = endofmodel.check("gpt-5-mini")
-s.status  # Status.DEPRECATED  (also ACTIVE, RETIRED, REDIRECTED)
+s.status  # Status.DEPRECATED  (also ACTIVE, RETIRED, REDIRECTED, UNKNOWN)
 s.retires_on  # datetime.date(2026, 12, 11)
 s.days_left  # 8
 s.replacement  # 'gpt-6.1-terra'
@@ -114,7 +114,15 @@ s.notice_url  # the provider's official deprecation notice
 s.describe()  # one human-readable sentence, as printed by the CLI
 ```
 
-A model that isn't in the registry comes back as `ACTIVE`: nothing has been announced for it.
+For Anthropic, endofmodel also keeps the list of **active** models, so a Claude ID on neither
+list comes back as `UNKNOWN` instead of looking healthy:
+
+```python
+endofmodel.check("claude-sonet-5-5").status  # Status.UNKNOWN: a typo, or missing from our data
+```
+
+Other models that aren't in the registry come back as `ACTIVE`: nothing has been announced for
+them.
 
 ### 2. Warn on live API calls
 
@@ -193,7 +201,7 @@ endofmodel.assert_models_ok(
 
 ```python
 @endofmodel.on_event
-def alert(event):  # event.kind: "deprecated" | "retired" | "redirected"
+def alert(event):  # "deprecated" | "retired" | "redirected" | "unknown" | "not_found"
     send_to_slack(event.message)
 ```
 
@@ -206,6 +214,11 @@ with endofmodel.translate_errors():
 # ModelRetiredError: gpt-4-0613 (openai) was retired on ... -> use gpt-5.6-sol
 ```
 
+**Models endofmodel doesn't know about.** If the provider answers "model not found" for a model
+with no retirement record, the runtime guard warns (`ModelNotFoundWarning`) and
+`translate_errors()` raises `ModelNotFoundError`. Both say to check for a typo and link to a
+form for reporting the model as retired, so it can be added to the data.
+
 ## CI gate
 
 `endofmodel scan` finds model IDs in your code and config, and exits with code **1** if any are
@@ -217,6 +230,7 @@ retired or retire within `--fail-under-days` (default **30**).
 |---|---|---|
 | `✖` | Retired, or retires within `--fail-under-days` | yes |
 | `~` | Deprecated, retires later | no |
+| `?` | Unknown: looks like a Claude model but is on none of Anthropic's lists (typo, or missing from our data) | no |
 | `·` | Mentioned in docs (`.md`, `.txt`) | never |
 
 It scans Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, shell, notebooks, and config
@@ -331,7 +345,7 @@ Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 | `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls |
 | `wrap(client)` | Attach the same warnings to an existing OpenAI/Anthropic client |
 | `on_event(fn)` | Run `fn(event)` on every new warning |
-| `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError` |
+| `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError`, and "model not found" for an unrecorded model into `ModelNotFoundError` |
 | `scan(path)` | Scan a file or folder from Python; returns findings |
 
 ### Configuration
@@ -347,7 +361,7 @@ provider:
 
 | Provider | Source |
 |---|---|
-| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page |
+| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page. For Anthropic, the list of active models too. |
 | OpenRouter, Mistral, Z.ai, Moonshot, Microsoft, Upstage | Synced every week from OpenRouter's public model list. A bot opens a PR and a human reviews it before merging. |
 
 Each entry links to the official notice, so you can always check the source.

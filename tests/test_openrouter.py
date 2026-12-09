@@ -146,9 +146,10 @@ def test_anthropic_version_in_middle_of_id():
 
 
 def test_no_prefix_collisions_between_versions():
-    # "claude-test-4" is a different model from claude-test-4-5-*
-    assert check("anthropic/claude-test-4", "openrouter").is_ok
-    assert check("claude-test-4").is_ok
+    # "claude-test-4" is a different model from claude-test-4-5-*: it must not pick up that
+    # schedule. (It is on no Anthropic list either, so it is unknown rather than active.)
+    assert check("anthropic/claude-test-4", "openrouter").status is Status.UNKNOWN
+    assert check("claude-test-4").status is Status.UNKNOWN
 
 
 def test_openai_undated_aliases_are_not_derived():

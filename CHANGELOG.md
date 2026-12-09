@@ -5,6 +5,9 @@
 - `endofmodel scan` reports fewer false positives. In source code (Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, notebooks), a model ID only counts inside quotes, so a variable named `o1` or a comment mentioning an old model no longer fails the build. Config files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), shell scripts and docs are scanned as before.
 - `# endofmodel: ignore` (any comment style, any case) on a line silences findings on that line.
 - Anthropic data: added the older Claude models from the deprecation history on Anthropic's model deprecations page. These are Claude 3.5 Sonnet (`20240620`, `20241022`), Claude 3 Opus, Claude 3 Sonnet, Claude 2.0 and 2.1, and Claude 1.x and Instant 1.x. All are retired, and each has Anthropic's recommended replacement.
+- New `Status.UNKNOWN`. For Anthropic, endofmodel now also keeps the list of active models, from the "Model status" table on Anthropic's deprecations page. A Claude ID that is on neither the active nor the deprecated list, such as a typo like `claude-sonet-5-5` or a retired model missing from the data, is reported as unknown instead of active. `check()` returns it, `scan` shows it as `?` (a warning that never fails the build; SARIF rule `unknown-model`), and the runtime guard emits `UnknownModelWarning`. `assert_models_ok()` does not raise for it. Registry files can declare this with the new optional `id_pattern` and `active` fields.
+- "Model not found" from the provider for a model endofmodel has no retirement record for: the runtime guard emits `ModelNotFoundWarning` (event kind `not_found`), and `translate_errors()` raises the new `ModelNotFoundError`. Both suggest checking for a typo and link to the form for reporting a retired model.
+- `translate_errors()` now also recognises errors that carry the status code only on their `response` (for example `httpx.HTTPStatusError`).
 
 ## 0.3.2 (2026-12-03)
 

@@ -16,6 +16,7 @@ class Status(str, Enum):
     DEPRECATED = "deprecated"  # announced, still works
     RETIRED = "retired"  # past retirement: calls fail
     REDIRECTED = "redirected"  # past retirement: calls silently go to another model
+    UNKNOWN = "unknown"  # shaped like a tracked provider's model, but on none of its lists
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,12 @@ class ModelStatus:
     def describe(self) -> str:
         if self.status is Status.ACTIVE:
             return f"{self.model}: no deprecation announced"
+        if self.status is Status.UNKNOWN:
+            return (
+                f"{self.model} ({self.provider}) is an unknown model ID: it is not on "
+                f"{self.provider}'s list of active or deprecated models. Check it for a typo; "
+                f"if it was retired, endofmodel's data is missing it."
+            )
         where = "via OpenRouter" if self.provider == "openrouter" else self.provider
         parts = [f"{self.model} ({where})"]
         if self.status is Status.DEPRECATED:
@@ -85,10 +92,17 @@ def check(model: str, provider: str | None = None, *, today: date | None = None)
     >>> check("gpt-4o-2024-05-13").status
     <Status.RETIRED: 'retired'>
 
-    Unknown models return ``Status.ACTIVE`` (nothing announced), never ``None``.
+    An ID that looks like a model of a provider whose active models endofmodel tracks
+    (Anthropic), but is on neither its active nor its deprecated list, returns
+    ``Status.UNKNOWN``: possibly a typo, or a retirement missing from the data. Any other
+    ID returns ``Status.ACTIVE`` (nothing announced), never ``None``.
     """
-    entry = get_registry().lookup(model, provider)
+    registry = get_registry()
+    entry = registry.lookup(model, provider)
     if entry is None:
+        unknown_in = registry.unlisted_provider(model, provider)
+        if unknown_in:
+            return ModelStatus(model=model, status=Status.UNKNOWN, provider=unknown_in)
         return ModelStatus(model=model, status=Status.ACTIVE, provider=provider)
     return _status_from_entry(model, entry, today or date.today())
 

@@ -51,12 +51,30 @@ GEMINI_FIXTURE = {
         },
     ],
 }
+# A provider that also lists its active models and the shape of its IDs, so IDs on neither
+# list come back as Status.UNKNOWN.
+TESTCO_FIXTURE = {
+    "provider": "testco",
+    "snapshot_date": "2026-01-01",
+    "source_url": "https://example.com/testco-deprecations",
+    "id_pattern": "testco-(?:alpha|beta)(?:[-.][a-z0-9]+)*",
+    "active": ["testco-alpha-2", "testco-beta-1-20260101"],
+    "models": [
+        {
+            "ids": ["testco-alpha-1"],
+            "deprecated_on": "1999-01-01",
+            "retires_on": "2000-01-01",
+            "replacement": "testco-alpha-2",
+        },
+    ],
+}
 
 
 @pytest.fixture(autouse=True)
 def fixture_registry(tmp_path, monkeypatch):
     (tmp_path / "zz-openai-test.json").write_text(json.dumps(FIXTURE))
     (tmp_path / "zz-gemini-test.json").write_text(json.dumps(GEMINI_FIXTURE))
+    (tmp_path / "zz-testco-test.json").write_text(json.dumps(TESTCO_FIXTURE))
     monkeypatch.setenv("ENDOFMODEL_REGISTRY_DIR", str(tmp_path))
     endofmodel.reload()
     guard.reset_seen()
