@@ -24,8 +24,12 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
    - `redirects_to`: add **only** if the provider says requests are automatically routed to another model.
    - `notice_url` (optional): a link to the specific announcement, if it isn't the page in `source_url`.
 3. Update `snapshot_date` at the top of the file.
-4. Run `pytest`. The schema test catches typos and duplicate IDs.
-5. Open a PR and link the source in the description.
+4. Run `python scripts/build_registry.py`. It rebuilds `registry/v1/`, the copy that installed
+   versions of endofmodel download, so users get your change as soon as it is merged, without
+   a release.
+5. Run `pytest`. The schema test catches typos and duplicate IDs, and a test fails if
+   `registry/v1/` is out of date.
+6. Open a PR and link the source in the description.
 
 **Copy IDs and dates exactly from the official page.** Never use news articles or memory.
 

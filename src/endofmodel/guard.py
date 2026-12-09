@@ -27,14 +27,19 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import unquote
 
 from .core import ModelStatus, Status, check
 from .exceptions import (
     DeprecatedModelWarning,
+    ModelNotFoundError,
+    ModelNotFoundWarning,
     ModelRedirectedWarning,
     ModelRetiredError,
     RetiredModelWarning,
+    UnknownModelWarning,
 )
+from .platforms import BEDROCK, PLATFORMS, VERTEX
 from .registry import normalize
 
 logger = logging.getLogger("endofmodel")
@@ -42,10 +47,30 @@ logger = logging.getLogger("endofmodel")
 _HOST_PROVIDER = {
     "api.openai.com": "openai",
     "api.anthropic.com": "anthropic",
+    "claude.googleapis.com": "anthropic",  # Claude on Google Cloud (Anthropic managed)
     "generativelanguage.googleapis.com": "gemini",
     "openrouter.ai": "openrouter",
 }
 _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
+# Amazon Bedrock runtime: the model ID (URL-encoded, may be an ARN) is in the path.
+# Hosts per AWS's endpoint rules: commercial and GovCloud (*.amazonaws.com), dual-stack
+# (*.api.aws), China (*.amazonaws.com.cn, *.api.amazonwebservices.com.cn), FIPS variants.
+_BEDROCK_HOST = re.compile(
+    r"bedrock-(?:runtime|mantle)(?:-fips)?\.[a-z0-9-]+\."
+    r"(?:amazonaws\.com(?:\.cn)?|api\.aws|api\.amazonwebservices\.com\.cn)"
+)
+_BEDROCK_PATH = re.compile(
+    r"/model/(?P<model>[^/]+)/(?P<op>invoke|invoke-with-response-stream|converse|converse-stream)"
+)
+# Vertex AI: .../publishers/anthropic/models/claude-3-opus@20240229:rawPredict
+_VERTEX_PATH = re.compile(r"/publishers/(?P<publisher>[^/]+)/models/(?P<model>[^/:]+):(?P<op>\w+)")
+REPORT_URL = "https://github.com/Agentdrops/endofmodel/issues/new?template=deprecation.yml"
+# How providers word "this model doesn't exist" (Anthropic: not_found_error, OpenAI:
+# model_not_found / "does not exist", Gemini: "is not found", Mistral: invalid_model).
+_NOT_FOUND = re.compile(
+    r"not[_ ]found|does not exist|no such model|unknown model|invalid[_ ]model", re.IGNORECASE
+)
+_NOT_FOUND_CODES = (400, 404, 410)
 
 
 # --------------------------------------------------------------------------- events
@@ -53,7 +78,7 @@ _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
 
 @dataclass(frozen=True)
 class Event:
-    kind: str  # "deprecated" | "retired" | "redirected"
+    kind: str  # "deprecated" | "retired" | "redirected" | "unknown" | "not_found"
     model: str  # model the code asked for
     status: ModelStatus
     served_model: str | None = None  # model that actually answered (redirects only)
@@ -66,7 +91,22 @@ class Event:
                 f"{self.served_model!r}. The model may have been retired and silently "
                 f"redirected; outputs can differ."
             )
+        if self.kind == "not_found":
+            return f"endofmodel: {_not_found_message(self.model)}"
         return f"endofmodel: {self.status.describe()}"
+
+
+def _not_found_message(model: str) -> str:
+    return (
+        f"the provider says model {model!r} does not exist, and endofmodel has no retirement "
+        f"record for it. Check it for a typo. If the model was retired, please report it so "
+        f"everyone gets warned: {REPORT_URL}"
+    )
+
+
+def is_model_not_found(text: str) -> bool:
+    """True if an error body / message reads like the provider's "model not found"."""
+    return "model" in text.lower() and bool(_NOT_FOUND.search(text))
 
 
 _listeners: list = []
@@ -97,6 +137,8 @@ _WARNING_CLASS = {
     "deprecated": DeprecatedModelWarning,
     "retired": RetiredModelWarning,
     "redirected": ModelRedirectedWarning,
+    "unknown": UnknownModelWarning,
+    "not_found": ModelNotFoundWarning,
 }
 
 
@@ -124,6 +166,21 @@ def warn_if_deprecated(
         _emit(Event("deprecated", model, status), once)
     elif status.status in (Status.RETIRED, Status.REDIRECTED):
         _emit(Event("retired", model, status), once)
+    elif status.status is Status.UNKNOWN:
+        _emit(Event("unknown", model, status), once)
+    return status
+
+
+def report_not_found(
+    model: str, provider: str | None = None, *, once: bool = True
+) -> ModelStatus | None:
+    """The provider answered "model not found" for ``model``. Emit a ``not_found`` event,
+    unless endofmodel already knows the model is retired (that was reported on the request).
+    Returns the status if an event was emitted."""
+    status = check(model, provider)
+    if status.status in (Status.RETIRED, Status.REDIRECTED):
+        return None
+    _emit(Event("not_found", model, status), once)
     return status
 
 
@@ -152,8 +209,18 @@ def check_served_model(
 
 def model_from_request(request: Any) -> tuple:
     """Return ``(model, provider_hint, is_streaming)`` for an ``httpx.Request``."""
-    provider = _HOST_PROVIDER.get(request.url.host)
-    m = _GEMINI_PATH.search(request.url.path)
+    host, path = request.url.host, request.url.path
+    provider = _HOST_PROVIDER.get(host)
+    if _BEDROCK_HOST.fullmatch(host):
+        provider = BEDROCK
+        m = _BEDROCK_PATH.search(request.url.raw_path.decode("ascii", "replace"))
+        if m:
+            return unquote(m["model"]), BEDROCK, m["op"].endswith("stream")
+    m = _VERTEX_PATH.search(path)
+    if m:
+        model = f"publishers/{m['publisher']}/models/{m['model']}"
+        return model, VERTEX, m["op"].lower().startswith("stream")
+    m = _GEMINI_PATH.search(path)
     if m:
         return m.group(1), "gemini", m.group(2).lower().startswith("stream")
     try:
@@ -198,13 +265,21 @@ def _on_request(request: Any) -> None:
 
 def _after_response(response: Any) -> None:
     model, provider, _ = model_from_request(response.request)
-    if model and response.status_code < 400:
-        check_served_model(model, _served_model(response), provider)
+    if not model:
+        return
+    if response.status_code < 400:
+        # Bedrock and Vertex answer with the author's own ID ("claude-3-haiku-20240307" for
+        # "us.anthropic.claude-3-haiku-20240307-v1:0"): not a redirect.
+        if provider not in PLATFORMS:
+            check_served_model(model, _served_model(response), provider)
+    elif response.status_code in _NOT_FOUND_CODES and is_model_not_found(response.text):
+        report_not_found(model, provider)
 
 
 def _should_read(response: Any) -> bool:
     model, _, streaming = model_from_request(response.request)
-    return bool(model) and not streaming and response.status_code < 400
+    code = response.status_code
+    return bool(model) and not streaming and (code < 400 or code in _NOT_FOUND_CODES)
 
 
 def _on_response(response: Any) -> None:
@@ -313,24 +388,37 @@ def wrap(client: Any) -> Any:
 # --------------------------------------------------------------------------- error translation
 
 
-def _retired_status_from_exc(exc: BaseException, model: str | None) -> ModelStatus | None:
-    code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
-    if code not in (400, 404, 410):
-        return None
+def _failed_model(exc: BaseException, model: str | None) -> tuple:
+    """``(model, provider)`` for a provider error that can mean "no such model", else
+    ``(None, None)``."""
+    response = getattr(exc, "response", None)
+    code = getattr(exc, "status_code", None) or getattr(response, "status_code", None)
+    if code not in _NOT_FOUND_CODES:
+        code = getattr(exc, "code", None)
+    if code not in _NOT_FOUND_CODES:
+        return None, None
     provider = None
     if model is None:
-        request = getattr(getattr(exc, "response", None), "request", None)
+        request = getattr(response, "request", None)
         if request is not None:
             model, provider, _ = model_from_request(request)
-    if not model:
-        return None
-    status = check(model, provider)
-    return status if status.status is Status.RETIRED else None
+    return model, provider
+
+
+def _error_text(exc: BaseException) -> str:
+    text = str(exc)
+    try:
+        text += " " + exc.response.text  # type: ignore[attr-defined]
+    except Exception:
+        pass
+    return text
 
 
 @contextmanager
 def translate_errors(model: str | None = None) -> Iterator[None]:
-    """Turn an opaque 400/404 from a retired model into :class:`ModelRetiredError`.
+    """Turn an opaque 400/404 from a retired model into :class:`ModelRetiredError`, and a
+    "model not found" for a model endofmodel has no record of into
+    :class:`ModelNotFoundError` (with a link to report it).
 
     ::
 
@@ -345,8 +433,15 @@ def translate_errors(model: str | None = None) -> Iterator[None]:
         yield
     except ModelRetiredError:
         raise
+    except ModelNotFoundError:
+        raise
     except Exception as exc:
-        status = _retired_status_from_exc(exc, model)
-        if status is not None:
+        failed, provider = _failed_model(exc, model)
+        if not failed:
+            raise
+        status = check(failed, provider)
+        if status.status is Status.RETIRED:
             raise ModelRetiredError(status) from exc
+        if status.status is not Status.REDIRECTED and is_model_not_found(_error_text(exc)):
+            raise ModelNotFoundError(failed, status, _not_found_message(failed)) from exc
         raise

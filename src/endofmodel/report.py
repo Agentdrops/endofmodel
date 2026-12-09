@@ -28,10 +28,22 @@ RULES = {
         "Migrate to the replacement before it stops working.",
         "level": "warning",
     },
+    "unknown-model": {
+        "name": "UnknownModel",
+        "short": "Unknown LLM model",
+        "full": "This ID looks like a model from a provider whose models endofmodel tracks, "
+        "but it is on none of that provider's lists. It may be a typo, or a retired model "
+        "missing from endofmodel's data.",
+        "level": "warning",
+    },
 }
+
+_TITLE = {"retired-model": "Retired", "deprecated-model": "Deprecated", "unknown-model": "Unknown"}
 
 
 def rule_id(f: Finding) -> str:
+    if f.status.status is Status.UNKNOWN:
+        return "unknown-model"
     retired = f.status.status in (Status.RETIRED, Status.REDIRECTED)
     return "retired-model" if retired else "deprecated-model"
 
@@ -125,7 +137,7 @@ def to_github_annotations(findings: list[Finding], fail_under_days: int) -> list
     lines = []
     for f in findings:
         s = f.status
-        title = f"{'Retired' if rule_id(f) == 'retired-model' else 'Deprecated'} model: {f.model}"
+        title = f"{_TITLE[rule_id(f)]} model: {f.model}"
         props = ",".join(
             f"{k}={_escape_property(str(v))}"
             for k, v in (

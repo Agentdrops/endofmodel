@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from .core import ModelStatus, Status, check
+from .platforms import SCAN_ID_PATTERNS, SCAN_PREFIX
 from .registry import get_registry
 
 DEFAULT_EXTENSIONS = {
@@ -61,6 +62,27 @@ SKIP_DIRS = {
     ".vscode",
 }
 DOC_EXTENSIONS = {".md", ".txt"}
+# In source code a model ID is only reported inside a string literal ("gpt-4o", 'o1', `o1`),
+# so variable names and comments that look like model IDs are not. Config files, shell
+# scripts and docs often hold IDs unquoted, so every match counts there.
+QUOTED_ONLY_EXTENSIONS = (
+    DEFAULT_EXTENSIONS
+    - DOC_EXTENSIONS
+    - {
+        ".json",
+        ".yaml",
+        ".yml",
+        ".toml",
+        ".ini",
+        ".cfg",
+        ".env",
+        ".sh",
+    }
+)
+QUOTES = "\"'`"
+# A line holding this marker (any case, space after the colon optional) is not reported.
+IGNORE_MARKER = re.compile(r"endofmodel:\s*ignore\b", re.IGNORECASE)
+_PROVIDER_COLON = re.compile(r"[\w.\-]+:$")
 MAX_FILE_BYTES = 2_000_000
 
 
@@ -78,6 +100,8 @@ class Finding:
         s = self.status
         if self.is_doc:
             return "info"
+        if s.status is Status.UNKNOWN:
+            return "unknown"
         if s.status in (Status.RETIRED, Status.REDIRECTED):
             return "retired"
         if s.days_left is not None and s.days_left <= 30:
@@ -88,17 +112,39 @@ class Finding:
 
 
 def _pattern() -> re.Pattern:
-    ids = sorted(get_registry().all_ids(), key=len, reverse=True)
-    alternation = "|".join(re.escape(i) for i in ids)
+    registry = get_registry()
+    ids = sorted(registry.all_ids(), key=len, reverse=True)
+    # Exact IDs first, then the ID shapes of providers whose active models are tracked, so an
+    # ID on none of their lists is still found (and reported as unknown).
+    alternation = "|".join(
+        [*(re.escape(i) for i in ids), *registry.id_patterns(), *SCAN_ID_PATTERNS]
+    )
     # a model ID must not be glued to other ID characters: "o1" must not match "o1-mini",
     # "gpt-4" must not match "gpt-4o" or "gpt-4.1", but "gpt-4." at a sentence end is fine.
-    # Optional "provider/" or "models/" prefix allowed.
+    # Allowed around it: a "provider/" or "models/" prefix, a Bedrock ARN and/or inference
+    # profile prefix ("us.", "global."...), a Vertex version ("@20250929") and a Bedrock
+    # context-window variant (":200k").
     return re.compile(
         rf"(?<![\w.\-])(?:openrouter/)?(?:(?:models|openai|anthropic|google|gemini|azure)/)?"
-        rf"({alternation})"
+        rf"{SCAN_PREFIX}"
+        rf"((?:{alternation})(?:@[a-z0-9.]+)?)(?::\d+k)?"
         rf"(?![\w\-]|\.\w)",
         re.IGNORECASE,
     )
+
+
+def _is_quoted(line: str, start: int, end: int) -> bool:
+    """True if ``line[start:end]`` sits right inside quotes. A ``provider:`` prefix inside the
+    quotes is allowed (``"openai:gpt-4o"``, as in pydantic-ai). A closing quote may be escaped
+    (``\\"``), as in Python source stored inside a notebook's JSON."""
+    prefix = _PROVIDER_COLON.search(line, 0, start)
+    if prefix:
+        start = prefix.start()
+    if start == 0 or line[start - 1] not in QUOTES:
+        return False
+    if line[end : end + 1] == "\\":
+        end += 1
+    return end < len(line) and line[end] in QUOTES
 
 
 def iter_files(root: Path, extensions: set) -> Iterator[Path]:
@@ -129,16 +175,22 @@ def scan(
             text = file.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        is_doc = file.suffix.lower() in DOC_EXTENSIONS
+        suffix = file.suffix.lower()
+        is_doc = suffix in DOC_EXTENSIONS
+        quoted_only = suffix in QUOTED_ONLY_EXTENSIONS and not file.name.startswith(".env")
         for lineno, line in enumerate(text.splitlines(), start=1):
+            if IGNORE_MARKER.search(line):
+                continue
             for m in pattern.finditer(line):
+                if quoted_only and not _is_quoted(line, m.start(), m.end()):
+                    continue
                 model = m.group(1)
                 status = check(m.group(0), today=today)
                 if status.status is Status.ACTIVE:
                     continue
                 rel = str(file.relative_to(root)) if root.is_dir() else str(file)
                 findings.append(Finding(rel, lineno, m.start(1) + 1, model, status, is_doc))
-    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
     findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
     return findings
 

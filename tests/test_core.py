@@ -92,3 +92,23 @@ def test_real_registry_smoke():
     s = check("claude-opus-4-5-20251101", today=date(2026, 12, 2))
     assert s.status is Status.DEPRECATED and s.replacement == "claude-opus-5-5"
     assert check("gemini-2.5-pro", today=date(2026, 12, 2)).status is Status.REDIRECTED
+
+
+@pytest.mark.parametrize(
+    "model, replacement",
+    [
+        ("claude-3-5-sonnet-20240620", "claude-sonnet-5-5"),
+        ("claude-3-5-sonnet-20241022", "claude-sonnet-5-5"),
+        ("claude-3-opus-20240229", "claude-opus-4-8"),
+        ("claude-3-sonnet-20240229", "claude-sonnet-5-5"),
+        ("claude-2.1", "claude-opus-4-8"),
+        ("claude-2.0", "claude-opus-4-8"),
+        ("claude-instant-1.2", "claude-haiku-4-5-20251001"),
+        ("claude-1.3", "claude-haiku-4-5-20251001"),
+    ],
+)
+def test_legacy_claude_models_are_retired(model, replacement):
+    # from the "Deprecation history" section of Anthropic's model deprecations page
+    s = check(model, today=date(2026, 12, 9))
+    assert s.status is Status.RETIRED and s.provider == "anthropic"
+    assert s.replacement == replacement

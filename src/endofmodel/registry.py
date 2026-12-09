@@ -1,9 +1,10 @@
 """Loading and indexing the deprecation registry.
 
 The registry ships inside the package (``endofmodel/data/*.json``) so it works
-offline with zero network calls. Set ``ENDOFMODEL_REGISTRY_DIR`` to a folder of
-JSON files in the same format to add or override entries (for example a fresher
-snapshot, or models from an internal gateway).
+offline. A newer copy downloaded by :mod:`endofmodel.remote` (``endofmodel update``, the
+CLI, or ``ENDOFMODEL_AUTO_UPDATE=1``) is used instead when there is one. Set
+``ENDOFMODEL_REGISTRY_DIR`` to a folder of JSON files in the same format to add or override
+entries on top (for example models from an internal gateway).
 """
 
 from __future__ import annotations
@@ -18,6 +19,9 @@ from functools import lru_cache
 from importlib import resources
 from pathlib import Path
 
+from . import remote
+from .platforms import PLATFORMS, vertex_model
+
 ENV_DIR = "ENDOFMODEL_REGISTRY_DIR"
 
 # Prefixes used by gateways / SDKs in front of the bare model ID.
@@ -28,9 +32,13 @@ _PROVIDER_ALIASES = {
     "claude": "anthropic",
     "google": "gemini",
     "gemini": "gemini",
-    "vertex_ai": "gemini",
     "google-genai": "gemini",
     "openrouter": "openrouter",
+    "bedrock": "bedrock",
+    "bedrock_mantle": "bedrock",
+    # Vertex AI serves several authors' models: the model ID says whose it is.
+    "vertex_ai": None,
+    "vertex": None,
 }
 OPENROUTER = "openrouter"
 
@@ -53,6 +61,15 @@ def derived_aliases(provider: str, model_id: str) -> tuple:
         return ()
     base = m["base"]
     return tuple(dict.fromkeys((base, _VERSION_DASH.sub(".", base))))
+
+
+def _active_aliases(provider: str, model_id: str) -> tuple:
+    """Other spellings of an active ID: its undated alias, and OpenRouter's dotted version
+    (``claude-opus-4-6`` -> ``claude-opus-4.6``)."""
+    ids = (model_id, *derived_aliases(provider, model_id))
+    if provider in _SNAPSHOT_ALIAS_PROVIDERS:
+        ids += tuple(_VERSION_DASH.sub(".", i) for i in ids)
+    return tuple(dict.fromkeys(ids))
 
 
 @dataclass(frozen=True)
@@ -106,10 +123,22 @@ def _override_docs() -> Iterable[dict]:
 class Registry:
     """In-memory index of model ID -> :class:`Entry`."""
 
-    def __init__(self, docs: Iterable[dict]):
+    def __init__(self, docs: Iterable[dict], info: remote.DataInfo | None = None):
+        self.info = info  # where the data came from (bundled or downloaded)
         self._by_id: dict[tuple, Entry] = {}
         self.entries: list[Entry] = []
+        # Providers that list their active models too: provider -> (ID shape, active IDs).
+        self._tracked: dict[str, tuple] = {}
         for doc in docs:
+            if doc.get("id_pattern") and "active" in doc:
+                provider = doc["provider"]
+                active = set()
+                for model_id in doc["active"]:
+                    model_id = model_id.lower()
+                    active.add(model_id)
+                    active.update(_active_aliases(provider, model_id))
+                pattern = re.compile(doc["id_pattern"], re.IGNORECASE)
+                self._tracked[provider] = (pattern, active)
             for e in _parse(doc):
                 self.entries.append(e)
                 for model_id in e.ids:
@@ -125,8 +154,32 @@ class Registry:
     def providers(self) -> list[str]:
         return sorted({e.provider for e in self.entries})
 
+    def platform_entry(self, platform: str, model_id: str) -> Entry | None:
+        """A cloud platform's own record for ``model_id`` (already in the platform's form)."""
+        return self._by_id.get((platform, model_id))
+
     def all_ids(self) -> list[str]:
         return sorted({mid for (_, mid) in self._by_id})
+
+    def id_patterns(self) -> list[str]:
+        """Regexes for the ID shapes of providers that also list their active models."""
+        return [p.pattern for p, _ in self._tracked.values()]
+
+    def unlisted_provider(self, model: str, provider: str | None = None) -> str | None:
+        """For an ID with no deprecation entry: the tracked provider whose ID shape it has
+        but whose active list doesn't include it, i.e. an *unknown* model. ``None`` if it is
+        on an active list, or isn't shaped like any tracked provider's IDs."""
+        name, hint = normalize(model)
+        provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
+        if provider == OPENROUTER:
+            name, hint = normalize(_openrouter_id(model))
+            provider = _PROVIDER_ALIASES.get(hint or "", hint)
+        for p, (pattern, active) in self._tracked.items():
+            if provider and provider != p:
+                continue
+            if pattern.fullmatch(name):
+                return None if name in active else p
+        return None
 
     def lookup(self, model: str, provider: str | None = None) -> Entry | None:
         name, hint = normalize(model)
@@ -145,6 +198,8 @@ class Registry:
             if hit:
                 return hit
         for p in self.providers:
+            if p in PLATFORMS and p != provider:
+                continue  # platform data only for IDs written the platform's way
             hit = self._by_id.get((p, name))
             if hit:
                 return hit
@@ -167,20 +222,28 @@ def normalize(model: str) -> tuple:
     """Return ``(bare_model_id, provider_hint)``.
 
     Handles ``models/gemini-2.5-pro`` (Gemini REST), ``openai/gpt-4o``
-    (OpenRouter / LiteLLM style), ``openrouter/openai/gpt-4o`` (LiteLLM via OpenRouter)
-    and stray whitespace/case.
+    (OpenRouter / LiteLLM style), ``openrouter/openai/gpt-4o`` (LiteLLM via OpenRouter),
+    Vertex AI IDs (``claude-sonnet-4-5@20250929``, ``vertex_ai/...``,
+    ``projects/.../publishers/anthropic/models/...``) and stray whitespace/case. Amazon Bedrock
+    IDs are handled by :func:`endofmodel.platforms.bedrock_id`.
     """
     name = model.strip().lower()
     hint = None
     if name.startswith("openrouter/"):
         return name[len("openrouter/") :], OPENROUTER
+    if name.startswith(("vertex_ai/", "vertex/")):
+        name = name.split("/", 1)[1]
+        hint = "gemini" if name.startswith("gemini") else None
+    name, vertex_hint = vertex_model(name)
+    hint = vertex_hint or hint
     if name.startswith("models/"):
         name, hint = name[len("models/") :], "gemini"
     if "/" in name:
         prefix, rest = name.split("/", 1)
         if prefix in _PROVIDER_ALIASES:
-            name, hint = rest, prefix
-    return name, hint
+            name, hint = rest, (prefix if _PROVIDER_ALIASES[prefix] else hint)
+    name, vertex_hint = vertex_model(name)  # "anthropic/claude-x@20250101"
+    return name, vertex_hint or hint
 
 
 def _openrouter_id(model: str) -> str:
@@ -191,12 +254,31 @@ def _openrouter_id(model: str) -> str:
     return name.split(":", 1)[0]
 
 
+_auto_checked = False
+
+
 @lru_cache(maxsize=1)
+def _build() -> Registry:
+    docs, info = remote.choose(list(_bundled_docs()))
+    return Registry([*docs, *_override_docs()], info)
+
+
 def get_registry() -> Registry:
-    return Registry([*_bundled_docs(), *_override_docs()])
+    """The registry in use. With ``ENDOFMODEL_AUTO_UPDATE=1``, the first call in a process
+    also downloads fresh data if the saved copy is due for a check."""
+    global _auto_checked
+    if not _auto_checked and remote.auto_update_enabled():
+        _auto_checked = True
+        remote.refresh()
+    return _build()
+
+
+def data_info() -> remote.DataInfo | None:
+    """Which data is in use: bundled or downloaded, its version, and how old it is."""
+    return get_registry().info
 
 
 def reload() -> Registry:
     """Drop the cached registry (e.g. after changing ENDOFMODEL_REGISTRY_DIR)."""
-    get_registry.cache_clear()
+    _build.cache_clear()
     return get_registry()

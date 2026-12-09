@@ -1,4 +1,4 @@
-"""Command line interface: ``endofmodel check | scan | list``."""
+"""Command line interface: ``endofmodel check | scan | list | update``."""
 
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ from collections.abc import Sequence
 from dataclasses import replace
 from datetime import date
 
-from . import __version__
+from . import __version__, remote
 from .core import Status, check
 from .registry import get_registry
 from .report import to_github_annotations, to_sarif
 from .scan import Finding, gate, scan
 
-_ICON = {"retired": "✖", "critical": "!", "warn": "~", "info": "·"}
+_ICON = {"retired": "✖", "critical": "!", "warn": "~", "unknown": "?", "info": "·"}
 
 
 def _status_dict(s) -> dict:
@@ -66,7 +66,7 @@ def _scan_paths(paths: list) -> list[Finding]:
             if key not in seen:
                 seen.add(key)
                 findings.append(f)
-    order = {"retired": 0, "critical": 1, "warn": 2, "info": 3}
+    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
     findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
     return findings
 
@@ -123,11 +123,14 @@ def _print_text(findings: list, failed: bool, days: int, emit) -> None:
         return
     for f in findings:
         s = f.status
-        when = (
-            f"retires {s.retires_on} ({s.days_left}d)"
-            if s.status is Status.DEPRECATED
-            else f"{s.status.value} {s.retires_on or ''}".strip()
-        )
+        if s.status is Status.DEPRECATED:
+            when = f"retires {s.retires_on} ({s.days_left}d)"
+        elif s.status is Status.UNKNOWN and s.note:
+            when = f"unknown: {s.note}"
+        elif s.status is Status.UNKNOWN:
+            when = f"unknown: not on {s.provider}'s model lists (typo, or missing from our data?)"
+        else:
+            when = f"{s.status.value} {s.retires_on or ''}".strip()
         repl = f" -> {s.replacement}" if s.replacement else ""
         doc = " [docs]" if f.is_doc else ""
         emit(f"{_icon(f)} {f.path}:{f.line}:{f.column}  {f.model}  {when}{repl}{doc}")
@@ -182,7 +185,54 @@ def cmd_list(args) -> int:
         )
     snaps = sorted({(e.provider, e.snapshot_date) for e in reg.entries})
     print("\nRegistry snapshots: " + ", ".join(f"{p} {d}" for p, d in snaps), file=sys.stderr)
+    if reg.info:
+        print(f"Using {reg.info.describe()}", file=sys.stderr)
     return 0
+
+
+def cmd_update(args) -> int:
+    if remote.offline():
+        print(f"Downloads are off ({remote.ENV_OFFLINE} is set).", file=sys.stderr)
+        return 1
+    r = remote.refresh(force=True, timeout=args.timeout)
+    if r.status == "updated":
+        print(f"Updated to registry {r.data_version} (saved in {r.location}).")
+    elif r.status == "current":
+        print(f"Already up to date: registry {r.data_version}.")
+    else:
+        print(f"Update failed: {r.error}", file=sys.stderr)
+        info = get_registry().info
+        if info:
+            print(f"Still using {info.describe()}.", file=sys.stderr)
+        return 1
+    info = get_registry().info
+    if info and info.source == "bundled":
+        print("The data bundled with this package is newer, so that is used instead.")
+    return 0
+
+
+def _prepare_data(args) -> None:
+    """Fetch fresh data if due (unless --offline), and warn if the data in use is old."""
+    if not getattr(args, "offline", False):
+        remote.maybe_refresh()
+    info = get_registry().info
+    if info and info.is_stale:
+        print(
+            f"endofmodel: registry data is {info.age_days} days old; "
+            "run `endofmodel update` (or upgrade the package) for the latest dates.",
+            file=sys.stderr,
+        )
+
+
+class _VersionAction(argparse.Action):
+    def __init__(self, option_strings, dest=argparse.SUPPRESS, **kwargs):
+        super().__init__(option_strings, dest, nargs=0, default=argparse.SUPPRESS, **kwargs)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        info = get_registry().info
+        extra = f", {info.describe()}" if info else ""
+        print(f"endofmodel {__version__}{extra}")
+        parser.exit()
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -190,10 +240,18 @@ def build_parser() -> argparse.ArgumentParser:
         prog="endofmodel",
         description="Know before your LLM model dies: check, scan and list model deprecations.",
     )
-    p.add_argument("--version", action="version", version=f"endofmodel {__version__}")
+    p.add_argument("--version", action=_VersionAction, help="show version and data version")
     sub = p.add_subparsers(dest="command", required=True)
 
-    c = sub.add_parser("check", help="look up one or more model IDs")
+    data = argparse.ArgumentParser(add_help=False)
+    data.add_argument(
+        "--offline",
+        action="store_true",
+        help="don't download fresh data; use the saved or bundled copy "
+        f"(same as {remote.ENV_OFFLINE}=1)",
+    )
+
+    c = sub.add_parser("check", parents=[data], help="look up one or more model IDs")
     c.add_argument("models", nargs="+")
     c.add_argument(
         "--provider",
@@ -202,7 +260,9 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--json", action="store_true")
     c.set_defaults(func=cmd_check)
 
-    s = sub.add_parser("scan", help="scan files/folders for deprecated/retired model IDs (CI gate)")
+    s = sub.add_parser(
+        "scan", parents=[data], help="scan files/folders for deprecated/retired model IDs (CI gate)"
+    )
     s.add_argument("paths", nargs="*", metavar="PATH", help="files or folders (default: .)")
     s.add_argument(
         "--fail-under-days",
@@ -221,16 +281,24 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("-o", "--output", metavar="FILE", help="write the report to FILE")
     s.set_defaults(func=cmd_scan)
 
-    ls = sub.add_parser("list", help="list registry entries")
+    ls = sub.add_parser("list", parents=[data], help="list registry entries")
     ls.add_argument("--provider")
     ls.add_argument("--upcoming", type=int, metavar="DAYS", help="only models retiring within DAYS")
     ls.add_argument("--json", action="store_true")
     ls.set_defaults(func=cmd_list)
+
+    u = sub.add_parser("update", help="download the latest deprecation data now")
+    u.add_argument(
+        "--timeout", type=float, default=10.0, help="network timeout in seconds (default 10)"
+    )
+    u.set_defaults(func=cmd_update)
     return p
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command in ("check", "scan", "list"):
+        _prepare_data(args)
     return args.func(args)
 
 

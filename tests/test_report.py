@@ -36,7 +36,11 @@ def test_sarif_levels_follow_the_gate(project):
     assert sarif["version"] == "2.1.0"
     driver = sarif["runs"][0]["tool"]["driver"]
     assert driver["name"] == "endofmodel" and driver["version"] == "9.9.9"
-    assert {r["id"] for r in driver["rules"]} == {"retired-model", "deprecated-model"}
+    assert {r["id"] for r in driver["rules"]} == {
+        "retired-model",
+        "deprecated-model",
+        "unknown-model",
+    }
     assert sorted(_results(sarif)) == [
         ("deprecated-model", "warning", "src/app.py", 2),  # retires in 2999: not failing
         ("retired-model", "error", "src/app.py", 1),

@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+- **Amazon Bedrock model IDs**, with Bedrock's own retirement schedule. New `bedrock` data from AWS's Bedrock model lifecycle page: 52 models across Anthropic, Amazon, AI21, Cohere, DeepSeek, Google Gemma, Meta, MiniMax, Mistral, Moonshot, NVIDIA, Qwen, TwelveLabs, Writer and Z.ai. Recognised in every form: base IDs, context-window variants (`:200k`), cross-region inference profile prefixes (`us.`, `us-gov.`, `ca.`, `eu.`, `apac.`, `jp.`, `au.`, `in.`, `global.`), foundation-model and inference-profile ARNs, and LiteLLM `bedrock/...` routes. Bedrock's dates win over the author's (Claude Sonnet 4.5: Anthropic 2026-11-30, Bedrock 2027-04-08); Bedrock publishes no replacements, so the author's is shown. A Bedrock ID with no Bedrock record is active if the author lists the model as active, and **unknown** (with the reason) if the author has deprecated or retired it, or doesn't list it at all: Anthropic's dates never fail a Bedrock build on their own.
+- **Vertex AI model IDs**, with Google's own retirement schedule. New `vertex` data from Google's partner model deprecations page (Claude 3 to 4.5, Jamba 1.5). `claude-sonnet-4-5@20250929`, `...@latest`/`@default`, `projects/.../publishers/anthropic/models/...` and `vertex_ai/...` are checked the same way as Bedrock IDs: Google's dates win (Claude 3 Haiku: Anthropic 2026-04-20, Vertex 2026-08-23), and a model the author retired with no Vertex record (Claude Opus 4.1, which Google still serves) is **unknown**, not retired. Plain IDs always mean the author's API: Vertex data is never used for them. **Behaviour change:** `vertex_ai/gemini-...` IDs no longer take the Gemini API's dates; one the Gemini API has retired is now unknown until Gemini-on-Vertex dates are added.
+- `scan` finds Bedrock and Vertex IDs in code and config; the runtime guard reads the model from Bedrock (`/model/{id}/invoke`, `converse`, streaming variants; commercial, GovCloud, FIPS, dual-stack and China hosts; the model in the body on the OpenAI-compatible and `bedrock-mantle` paths) and Vertex (`publishers/.../models/...:rawPredict`, any regional or multi-region host) request URLs, and doesn't mistake a platform answering with the author's ID for a redirect. `claude.googleapis.com` (Claude on Google Cloud, Anthropic managed) uses Anthropic's dates.
+- LiteLLM's `bedrock/mantle/`, `bedrock/openai/`, `bedrock/async_invoke/` routes and the `bedrock_mantle/` prefix are recognised.
+- `ModelStatus.note`: the reason behind an unknown status, when there is more to say.
+
+## 0.4.0 (2026-12-09)
+
+- **New deprecation data without a new release.** The registry is now also published at a fixed URL (`registry/v1/` on the `main` branch), rebuilt with every merged data change. endofmodel downloads it, saves a copy, and uses it in place of the data bundled in the package. Upgrading to 0.4.0 is the last upgrade needed just to get new dates.
+  - CLI (`check`, `scan`, `list`) and so the GitHub Action and pre-commit hook: checks for new data at most once every 24 hours (`ENDOFMODEL_REFRESH_HOURS`). `--offline` or `ENDOFMODEL_OFFLINE=1` turns this off.
+  - Library and runtime guard: no network calls unless you opt in with `ENDOFMODEL_AUTO_UPDATE=1`, or call `endofmodel.refresh()`.
+  - `endofmodel update` downloads the latest data now.
+  - Never breaks: a 2-second timeout, and on any failure (offline, firewall, bad file, checksum mismatch) it uses the last saved copy, then the bundled data.
+  - The copy is saved in `ENDOFMODEL_CACHE_DIR`, else `~/.cache/endofmodel` (`%LOCALAPPDATA%\endofmodel` on Windows), else the temp folder, else kept in memory. The installed package is never modified.
+  - Bundled data is used when it is newer than the downloaded copy (for example right after upgrading).
+  - `endofmodel --version` shows the data version and where it came from; `endofmodel.data_info()` returns the same. The CLI warns when the data in use is more than 30 days old.
+  - Maintainers: `scripts/build_registry.py` writes `registry/v1/`; a test fails if it is out of date. The weekly OpenRouter sync rebuilds it.
+
+- `endofmodel scan` reports fewer false positives. In source code (Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, notebooks), a model ID only counts inside quotes, so a variable named `o1` or a comment mentioning an old model no longer fails the build. Config files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), shell scripts and docs are scanned as before.
+- `# endofmodel: ignore` (any comment style, any case) on a line silences findings on that line.
+- Anthropic data: added the older Claude models from the deprecation history on Anthropic's model deprecations page. These are Claude 3.5 Sonnet (`20240620`, `20241022`), Claude 3 Opus, Claude 3 Sonnet, Claude 2.0 and 2.1, and Claude 1.x and Instant 1.x. All are retired, and each has Anthropic's recommended replacement.
+- New `Status.UNKNOWN`. For Anthropic, endofmodel now also keeps the list of active models, from the "Model status" table on Anthropic's deprecations page. A Claude ID that is on neither the active nor the deprecated list, such as a typo like `claude-sonet-5-5` or a retired model missing from the data, is reported as unknown instead of active. `check()` returns it, `scan` shows it as `?` (a warning that never fails the build; SARIF rule `unknown-model`), and the runtime guard emits `UnknownModelWarning`. `assert_models_ok()` does not raise for it. Registry files can declare this with the new optional `id_pattern` and `active` fields.
+- "Model not found" from the provider for a model endofmodel has no retirement record for: the runtime guard emits `ModelNotFoundWarning` (event kind `not_found`), and `translate_errors()` raises the new `ModelNotFoundError`. Both suggest checking for a typo and link to the form for reporting a retired model.
+- `translate_errors()` now also recognises errors that carry the status code only on their `response` (for example `httpx.HTTPStatusError`).
+
 ## 0.3.2 (2026-12-03)
 
 - README rewritten as a usage guide: quickstart, a section per feature, GitHub Action inputs and outputs, CLI and Python API reference, FAQ, and images (banner, how-it-works diagram, terminal screenshots from real output). Links and images are absolute, so they also show on PyPI.

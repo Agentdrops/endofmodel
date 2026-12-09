@@ -106,7 +106,7 @@ endofmodel list --provider anthropic --json      # machine-readable
 import endofmodel
 
 s = endofmodel.check("gpt-5-mini")
-s.status  # Status.DEPRECATED  (also ACTIVE, RETIRED, REDIRECTED)
+s.status  # Status.DEPRECATED  (also ACTIVE, RETIRED, REDIRECTED, UNKNOWN)
 s.retires_on  # datetime.date(2026, 12, 11)
 s.days_left  # 8
 s.replacement  # 'gpt-6.1-terra'
@@ -114,7 +114,15 @@ s.notice_url  # the provider's official deprecation notice
 s.describe()  # one human-readable sentence, as printed by the CLI
 ```
 
-A model that isn't in the registry comes back as `ACTIVE`: nothing has been announced for it.
+For Anthropic, endofmodel also keeps the list of **active** models, so a Claude ID on neither
+list comes back as `UNKNOWN` instead of looking healthy:
+
+```python
+endofmodel.check("claude-sonet-5-5").status  # Status.UNKNOWN: a typo, or missing from our data
+```
+
+Other models that aren't in the registry come back as `ACTIVE`: nothing has been announced for
+them.
 
 ### 2. Warn on live API calls
 
@@ -193,7 +201,7 @@ endofmodel.assert_models_ok(
 
 ```python
 @endofmodel.on_event
-def alert(event):  # event.kind: "deprecated" | "retired" | "redirected"
+def alert(event):  # "deprecated" | "retired" | "redirected" | "unknown" | "not_found"
     send_to_slack(event.message)
 ```
 
@@ -206,6 +214,11 @@ with endofmodel.translate_errors():
 # ModelRetiredError: gpt-4-0613 (openai) was retired on ... -> use gpt-5.6-sol
 ```
 
+**Models endofmodel doesn't know about.** If the provider answers "model not found" for a model
+with no retirement record, the runtime guard warns (`ModelNotFoundWarning`) and
+`translate_errors()` raises `ModelNotFoundError`. Both say to check for a typo and link to a
+form for reporting the model as retired, so it can be added to the data.
+
 ## CI gate
 
 `endofmodel scan` finds model IDs in your code and config, and exits with code **1** if any are
@@ -217,11 +230,22 @@ retired or retire within `--fail-under-days` (default **30**).
 |---|---|---|
 | `✖` | Retired, or retires within `--fail-under-days` | yes |
 | `~` | Deprecated, retires later | no |
+| `?` | Unknown: looks like a Claude model but is on none of Anthropic's lists (typo, or missing from our data) | no |
 | `·` | Mentioned in docs (`.md`, `.txt`) | never |
 
 It scans Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, shell, notebooks, and config
 files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), and skips `.git`, `node_modules`
 and virtualenvs.
+
+In source code, only model IDs inside quotes count (`model="o1"`), so a variable named `o1` or a
+comment like `# moved off gpt-4` doesn't fail the build. In config files, shell scripts and docs,
+unquoted IDs count too.
+
+To silence a line, add `endofmodel: ignore` anywhere on it:
+
+```python
+LEGACY_MODEL = "gpt-4o-2024-05-13"  # endofmodel: ignore
+```
 
 ### GitHub Action
 
@@ -237,7 +261,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.2
+      - uses: Agentdrops/endofmodel@v0.4.0
         with:
           fail-under-days: 30
 ```
@@ -251,7 +275,7 @@ To also get them as alerts in the **Security → Code scanning** tab, upload the
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.3.2
+      - uses: Agentdrops/endofmodel@v0.4.0
         with:
           upload-sarif: true
 ```
@@ -278,7 +302,7 @@ Stop a retired model before it's committed:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Agentdrops/endofmodel
-    rev: v0.3.2
+    rev: v0.4.0
     hooks:
       - id: endofmodel
         # args: [--fail-under-days, "14"]
@@ -308,7 +332,10 @@ and review tools read.
 | `endofmodel check MODEL [MODEL...]` | Look up model IDs. `--provider`, `--json` |
 | `endofmodel list` | List the registry. `--provider`, `--upcoming DAYS`, `--json` |
 | `endofmodel scan [PATH...]` | Scan files/folders. `--fail-under-days N`, `--format text\|json\|sarif\|github`, `-o FILE` |
-| `endofmodel --version` | Print the installed version |
+| `endofmodel update` | Download the latest deprecation data now |
+| `endofmodel --version` | Print the installed version and the data version in use |
+
+`check`, `scan` and `list` look for new data at most once a day; add `--offline` to skip that.
 
 Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 
@@ -321,14 +348,20 @@ Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 | `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls |
 | `wrap(client)` | Attach the same warnings to an existing OpenAI/Anthropic client |
 | `on_event(fn)` | Run `fn(event)` on every new warning |
-| `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError` |
+| `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError`, and "model not found" for an unrecorded model into `ModelNotFoundError` |
 | `scan(path)` | Scan a file or folder from Python; returns findings |
+| `refresh(force=False)` | Download new deprecation data if due (never raises) |
+| `data_info()` | Which data is in use: bundled or downloaded, its version and age |
 
 ### Configuration
 
 | Environment variable | Effect |
 |---|---|
-| `ENDOFMODEL_REGISTRY_DIR` | Use a folder of registry JSON files instead of the built-in data |
+| `ENDOFMODEL_REGISTRY_DIR` | Add or override entries with a folder of registry JSON files |
+| `ENDOFMODEL_OFFLINE=1` | Never download new data |
+| `ENDOFMODEL_AUTO_UPDATE=1` | Let the library (not only the CLI) download new data, once a day |
+| `ENDOFMODEL_REFRESH_HOURS` | How often to check for new data (default `24`) |
+| `ENDOFMODEL_CACHE_DIR` | Where to save downloaded data (default `~/.cache/endofmodel`) |
 
 ## Where the data comes from
 
@@ -337,19 +370,38 @@ provider:
 
 | Provider | Source |
 |---|---|
-| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page |
+| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page. For Anthropic, the list of active models too. |
 | OpenRouter, Mistral, Z.ai, Moonshot, Microsoft, Upstage | Synced every week from OpenRouter's public model list. A bot opens a PR and a human reviews it before merging. |
+| Amazon Bedrock | Copied by hand from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
+| Google Vertex AI (partner models) | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) page. Google sets its own dates for Claude on Vertex. |
 
 Each entry links to the official notice, so you can always check the source.
+
+### Getting new data without upgrading
+
+Every merged data change is also published at a fixed URL
+([`registry/v1/`](https://github.com/Agentdrops/endofmodel/tree/main/registry/v1)).
+From 0.4.0, endofmodel downloads it and uses it instead of the data in the package:
+
+- **CLI, GitHub Action, pre-commit:** checks at most once a day, when you run it. Nothing
+  runs in the background.
+- **Library and runtime guard:** no network calls unless you set `ENDOFMODEL_AUTO_UPDATE=1`
+  or call `endofmodel.refresh()`.
+- **Offline or blocked:** uses the last saved copy, then the data in the package. It never
+  fails because of the network.
+- **Docker / locked-down production:** run `endofmodel update` at build time, then set
+  `ENDOFMODEL_OFFLINE=1`.
 
 ## FAQ
 
 **Does it send my prompts or model names anywhere?**
-No. The data ships inside the package and every check runs locally. endofmodel makes no
-network calls of its own.
+No. Every check runs locally. The only network call endofmodel makes is downloading the
+public deprecation data (two JSON files from GitHub, a plain GET with nothing about you or
+your code), from the CLI at most once a day. `ENDOFMODEL_OFFLINE=1` turns it off.
 
 **How do I get new deprecation dates?**
-Upgrade the package: `pip install -U endofmodel`. To use your own or fresher data, point
+Automatically, from 0.4.0: the CLI downloads new data at most once a day, and
+`endofmodel update` gets it right away. No upgrade needed. To add your own data, point
 `ENDOFMODEL_REGISTRY_DIR` at a folder of JSON files in the same format.
 
 **Will it slow down my API calls?**
@@ -359,8 +411,24 @@ dictionary. It never retries, delays or blocks a call.
 **A date is wrong, or a model is missing.**
 Please open a PR: it's a one-line JSON edit. See [`CONTRIBUTING.md`](https://github.com/Agentdrops/endofmodel/blob/main/CONTRIBUTING.md).
 
-**Azure OpenAI, Amazon Bedrock, Vertex AI?**
-Not yet. They run their own retirement schedules, which are on the roadmap.
+**Amazon Bedrock and Vertex AI model IDs?**
+Yes. Bedrock IDs work in every form AWS uses: base IDs (`anthropic.claude-3-5-sonnet-20241022-v2:0`,
+`meta.llama3-1-70b-instruct-v1:0`), context-window variants (`...-v1:0:200k`), cross-region
+inference profiles (`us.`, `eu.`, `apac.`, `jp.`, `au.`, `ca.`, `in.`, `us-gov.`, `global.`), ARNs
+(`arn:aws:bedrock:...:foundation-model/...` and `...:inference-profile/...`) and LiteLLM's
+`bedrock/converse/...`. They are checked against **Bedrock's own** retirement dates: Claude
+Sonnet 4.5, for example, retired on Anthropic's API on 2026-11-30 but runs on Bedrock until
+2027-04-08. A Bedrock ID with no Bedrock record whose model the author has retired (such as
+`anthropic.claude-v2:1`) is reported as unknown, never as healthy. Vertex AI IDs
+(`claude-sonnet-4-5@20250929`, `publishers/anthropic/models/...`, `vertex_ai/...`) work the same
+way against **Google's own** schedule: Claude 3 Haiku retired on Anthropic's API on 2026-04-20
+but ran on Vertex until 2026-08-23, and Google still serves Claude Opus 4.1 after Anthropic's
+API retired it. Plain IDs such as `claude-opus-4-1-20250805` always mean Anthropic's API. The
+runtime guard also reads the model from Bedrock (including FIPS, dual-stack and China hosts) and
+Vertex request URLs.
+
+**Azure OpenAI?**
+Not yet. Azure calls models by deployment names you choose, which say nothing about the model.
 
 > Dates can change. Confirm against the linked notice before you migrate.
 
@@ -370,8 +438,8 @@ Not yet. They run their own retirement schedules, which are on the roadmap.
 - [`CONTRIBUTING.md`](https://github.com/Agentdrops/endofmodel/blob/main/CONTRIBUTING.md): how to fix a date or add a model
 - [`CHANGELOG.md`](https://github.com/Agentdrops/endofmodel/blob/main/CHANGELOG.md): what changed in each release
 
-**Next up:** Azure OpenAI, Bedrock and Vertex AI schedules; automatic scraping of the
-official deprecation pages; `endofmodel update` to fetch new data without upgrading.
+**Next up:** Azure OpenAI and Gemini-on-Vertex schedules; automatic scraping of the
+official deprecation pages.
 
 ## License
 

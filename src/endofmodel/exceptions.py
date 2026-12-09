@@ -24,6 +24,15 @@ class ModelRedirectedWarning(EndOfModelWarning):
     """The provider answered with a different model than the one requested."""
 
 
+class UnknownModelWarning(EndOfModelWarning):
+    """The ID looks like a tracked provider's model but is on none of its lists."""
+
+
+class ModelNotFoundWarning(EndOfModelWarning):
+    """The provider answered "model not found" for a model endofmodel had no retirement
+    record for."""
+
+
 class ModelRetiredError(Exception):
     """Raised when a call fails because the model has been retired."""
 
@@ -39,3 +48,14 @@ class ModelExpiringError(Exception):
         self.problems = problems
         lines = "\n".join(f"  - {p.describe()}" for p in problems)
         super().__init__(f"{len(problems)} model(s) retired or retiring soon:\n{lines}")
+
+
+class ModelNotFoundError(Exception):
+    """Raised by :func:`endofmodel.translate_errors` when the provider says a model doesn't
+    exist and endofmodel has no retirement record for it (a typo, or a retirement missing
+    from endofmodel's data)."""
+
+    def __init__(self, model: str, status: ModelStatus, message: str):
+        self.model = model
+        self.status = status
+        super().__init__(message)

@@ -13,16 +13,19 @@ Quick start::
 
 from __future__ import annotations
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 
 from .core import ModelStatus, Status, assert_models_ok, check
 from .exceptions import (
     DeprecatedModelWarning,
     EndOfModelWarning,
     ModelExpiringError,
+    ModelNotFoundError,
+    ModelNotFoundWarning,
     ModelRedirectedWarning,
     ModelRetiredError,
     RetiredModelWarning,
+    UnknownModelWarning,
 )
 from .guard import (
     Event,
@@ -34,7 +37,8 @@ from .guard import (
     warn_if_deprecated,
     wrap,
 )
-from .registry import get_registry, reload
+from .registry import data_info, get_registry, reload
+from .remote import refresh
 from .scan import scan
 
 __all__ = [
@@ -54,10 +58,15 @@ __all__ = [
     "scan",
     "get_registry",
     "reload",
+    "refresh",
+    "data_info",
     "EndOfModelWarning",
     "DeprecatedModelWarning",
     "RetiredModelWarning",
     "ModelRedirectedWarning",
     "ModelRetiredError",
     "ModelExpiringError",
+    "UnknownModelWarning",
+    "ModelNotFoundWarning",
+    "ModelNotFoundError",
 ]
