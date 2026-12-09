@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `endofmodel scan` reports fewer false positives. In source code (Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, notebooks), a model ID only counts inside quotes, so a variable named `o1` or a comment mentioning an old model no longer fails the build. Config files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), shell scripts and docs are scanned as before.
+- `# endofmodel: ignore` (any comment style, any case) on a line silences findings on that line.
+
 ## 0.3.2 (2026-12-03)
 
 - README rewritten as a usage guide: quickstart, a section per feature, GitHub Action inputs and outputs, CLI and Python API reference, FAQ, and images (banner, how-it-works diagram, terminal screenshots from real output). Links and images are absolute, so they also show on PyPI.

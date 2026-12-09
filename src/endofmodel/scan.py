@@ -61,6 +61,27 @@ SKIP_DIRS = {
     ".vscode",
 }
 DOC_EXTENSIONS = {".md", ".txt"}
+# In source code a model ID is only reported inside a string literal ("gpt-4o", 'o1', `o1`),
+# so variable names and comments that look like model IDs are not. Config files, shell
+# scripts and docs often hold IDs unquoted, so every match counts there.
+QUOTED_ONLY_EXTENSIONS = (
+    DEFAULT_EXTENSIONS
+    - DOC_EXTENSIONS
+    - {
+        ".json",
+        ".yaml",
+        ".yml",
+        ".toml",
+        ".ini",
+        ".cfg",
+        ".env",
+        ".sh",
+    }
+)
+QUOTES = "\"'`"
+# A line holding this marker (any case, space after the colon optional) is not reported.
+IGNORE_MARKER = re.compile(r"endofmodel:\s*ignore\b", re.IGNORECASE)
+_PROVIDER_COLON = re.compile(r"[\w.\-]+:$")
 MAX_FILE_BYTES = 2_000_000
 
 
@@ -101,6 +122,20 @@ def _pattern() -> re.Pattern:
     )
 
 
+def _is_quoted(line: str, start: int, end: int) -> bool:
+    """True if ``line[start:end]`` sits right inside quotes. A ``provider:`` prefix inside the
+    quotes is allowed (``"openai:gpt-4o"``, as in pydantic-ai). A closing quote may be escaped
+    (``\\"``), as in Python source stored inside a notebook's JSON."""
+    prefix = _PROVIDER_COLON.search(line, 0, start)
+    if prefix:
+        start = prefix.start()
+    if start == 0 or line[start - 1] not in QUOTES:
+        return False
+    if line[end : end + 1] == "\\":
+        end += 1
+    return end < len(line) and line[end] in QUOTES
+
+
 def iter_files(root: Path, extensions: set) -> Iterator[Path]:
     if root.is_file():
         yield root
@@ -129,9 +164,15 @@ def scan(
             text = file.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        is_doc = file.suffix.lower() in DOC_EXTENSIONS
+        suffix = file.suffix.lower()
+        is_doc = suffix in DOC_EXTENSIONS
+        quoted_only = suffix in QUOTED_ONLY_EXTENSIONS and not file.name.startswith(".env")
         for lineno, line in enumerate(text.splitlines(), start=1):
+            if IGNORE_MARKER.search(line):
+                continue
             for m in pattern.finditer(line):
+                if quoted_only and not _is_quoted(line, m.start(), m.end()):
+                    continue
                 model = m.group(1)
                 status = check(m.group(0), today=today)
                 if status.status is Status.ACTIVE:

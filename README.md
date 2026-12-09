@@ -223,6 +223,16 @@ It scans Python, JS/TS, Go, Ruby, Java, Kotlin, Rust, C#, PHP, shell, notebooks,
 files (`.json`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.env`), and skips `.git`, `node_modules`
 and virtualenvs.
 
+In source code, only model IDs inside quotes count (`model="o1"`), so a variable named `o1` or a
+comment like `# moved off gpt-4` doesn't fail the build. In config files, shell scripts and docs,
+unquoted IDs count too.
+
+To silence a line, add `endofmodel: ignore` anywhere on it:
+
+```python
+LEGACY_MODEL = "gpt-4o-2024-05-13"  # endofmodel: ignore
+```
+
 ### GitHub Action
 
 Findings show up as comments **on the exact lines** of the pull request:

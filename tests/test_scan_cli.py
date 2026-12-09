@@ -85,3 +85,41 @@ def test_cli_version(capsys):
     with pytest.raises(SystemExit):
         main(["--version"])
     assert "endofmodel" in capsys.readouterr().out
+
+
+def test_code_files_match_only_quoted_ids(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("src")
+    # Reported false positives: a variable named like a model, and a comment about one.
+    (tmp_path / "app.py").write_text(
+        "test-retired-model = load()\n"
+        "# moved off test-retired-model last month\n"
+        'MODEL = "test-retired-model"\n'
+        "CFG = 'anthropic/test-retired-model'\n"
+        'agent = Agent("openai:test-retired-model")\n'
+        "x = foo:test-retired-model\n"
+    )
+    (tmp_path / "app.go").write_text("var m = `test-retired-model`\n")
+    (tmp_path / "nb.ipynb").write_text(
+        '{"source": ["model = \\"test-retired-model\\"\\n", "test-retired-model = 1\\n"]}\n'
+    )
+    got = {(f.path, f.line) for f in scan(tmp_path)}
+    assert got == {("app.py", 3), ("app.py", 4), ("app.py", 5), ("app.go", 1), ("nb.ipynb", 1)}
+
+
+def test_config_files_still_match_unquoted_ids(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("src")
+    (tmp_path / ".env").write_text("MODEL=test-retired-model\n")
+    (tmp_path / "run.sh").write_text("MODEL=test-retired-model python app.py\n")
+    (tmp_path / "c.toml").write_text("model = test-retired-model\n")
+    assert {f.path for f in scan(tmp_path)} == {".env", "run.sh", "c.toml"}
+
+
+def test_ignore_comment_silences_a_line(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("src")
+    (tmp_path / "app.py").write_text(
+        'OLD = "test-retired-model"  # endofmodel: ignore\nNEW = "test-retired-model"\n'
+    )
+    (tmp_path / "c.yaml").write_text("model: test-retired-model  # endofmodel:ignore\n")
+    (tmp_path / "a.js").write_text('const m = "test-retired-model"; // ENDOFMODEL: IGNORE\n')
+    got = {(f.path, f.line) for f in scan(tmp_path)}
+    assert got == {("app.py", 2)}
