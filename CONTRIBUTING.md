@@ -77,8 +77,29 @@ python scripts/sync_openrouter.py --dry-run
 
 ## Add a provider
 
-Create `src/endofmodel/data/<provider>.json` with the same schema, add host and prefix mappings
-in `registry.py` / `guard.py` if needed, and add tests.
+**How you find out about one.** The weekly bot PR starts with a **New providers** section when
+deprecations.info, LiteLLM or models.dev list deprecations for a provider endofmodel doesn't
+track, the first week they do (`.github/providers-seen.json` remembers the rest). Not every
+name is a real API provider (coding plans, resellers, regional copies): add the ones people
+call directly.
+
+**Checklist** (a test fails if step 2 is missing):
+
+1. `src/endofmodel/data/<provider>.json` with the same schema, copied from the official
+   deprecation page. `source_url` is that page.
+2. That page in `PAGES` in `scripts/page_watch.py` (the `.md` copy if the site serves one), so
+   the weekly run watches it. If the provider has no page of its own, add it to
+   `COVERED_ELSEWHERE` with the reason.
+3. If the page has a table with a model column and a shutdown or retirement date column, add
+   it to `WRITE` in `scripts/sync_pages.py` too, so new deprecations land in the bot PR on
+   their own. Check first with `python scripts/sync_pages.py --dry-run`.
+4. How users name it: the provider prefix in `_PROVIDER_ALIASES` (`registry.py`), the API
+   host in `_HOST_PROVIDER` (`guard.py`), the framework label in `_FRAMEWORK_PROVIDERS`
+   (`integrations/__init__.py`).
+5. Its name in each cross-check source: `PROVIDERS`, `LITELLM_PROVIDERS` and
+   `MODELSDEV_PROVIDERS` in `scripts/crosscheck.py`, and `RENAME` in
+   `scripts/sync_openrouter.py` if OpenRouter's author prefix differs.
+6. A row in the README's data sources table, and tests.
 
 ## Development
 

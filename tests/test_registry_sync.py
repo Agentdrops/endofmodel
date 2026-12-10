@@ -220,6 +220,7 @@ def test_crosscheck_never_breaks_the_sync(tmp_path):
     bad.write_text("not json")
     out = tmp_path / "r.md"
     args = ["--input", str(bad), "--report", str(out), "--only", "deprecations.info"]
+    args += ["--seen", str(tmp_path / "seen.json")]
     assert crosscheck.main(args) == 0
     assert "Skipped" in out.read_text()
 
@@ -244,7 +245,7 @@ def test_crosscheck_reads_litellm_and_models_dev(tmp_path):
     report = crosscheck.crosscheck(feed, crosscheck.load_registry(), "LiteLLM")
     assert [m for _, m, _, _, _ in report.differs] == ["anthropic.claude-3-haiku-20240307-v1:0"]
     assert [m for _, m, _, _ in report.missing] == ["gpt-made-up-0002"]
-    assert report.skipped == {"databricks": 1, "?": 1}
+    assert report.skipped == {"databricks": 1}  # sample_spec is not a model
     assert "| LiteLLM |" in report.markdown()
 
     modelsdev = {
@@ -271,7 +272,9 @@ def test_crosscheck_reads_litellm_and_models_dev(tmp_path):
         str(tmp_path / "m.json"),
     ]
     assert (
-        crosscheck.main([*args, "--only", "LiteLLM", "--only", "models.dev", "--report", str(out)])
+        crosscheck.main(
+            [*args, "--only", "LiteLLM", "--only", "models.dev", "--report", str(out), "--no-save"]
+        )
         == 0
     )
     text = out.read_text()
@@ -383,3 +386,21 @@ def test_openrouter_sync_never_writes_hand_curated_files(tmp_path):
     sync_openrouter.sync([{"id": "vendor/m0"}], d, TODAY)
     assert json.loads((d / "bedrock.json").read_text()) == curated
     assert "bedrock" in sync_openrouter.hand_curated(d)
+
+
+def test_crosscheck_calls_out_providers_seen_for_the_first_time(tmp_path):
+    seen = tmp_path / "seen.json"
+
+    def run(providers):
+        feed = [{"provider": p, "model_id": f"{p.lower()}-model-1"} for p in providers]
+        (tmp_path / "feed.json").write_text(json.dumps(feed))
+        out = tmp_path / "r.md"
+        args = ["--input", str(tmp_path / "feed.json"), "--only", "deprecations.info"]
+        crosscheck.main([*args, "--seen", str(seen), "--report", str(out)])
+        return out.read_text()
+
+    assert "New providers" not in run(["NewCo"])  # first run only records the list
+    assert "New providers" not in run(["NewCo"])
+    text = run(["NewCo", "OtherCo", "OpenAI"])  # OpenAI is tracked: never "new"
+    assert "## New providers" in text and "`OtherCo` (1)" in text and "`NewCo`" not in text
+    assert json.loads(seen.read_text()) == {"deprecations.info": ["NewCo", "OtherCo"]}

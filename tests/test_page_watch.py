@@ -74,13 +74,7 @@ def test_every_page_is_https_and_listed_once():
     assert all(u.startswith("https://") for u in urls)
     providers = {p for p, _, _ in page_watch.PAGES}
     data = {p.stem for p in (ROOT / "src/endofmodel/data").glob("*.json")} - {"schema"}
-    # Every provider with hand-written data has an official page watched, except OpenRouter
-    # (synced from its API) and providers whose expiries come only from OpenRouter.
-    assert data - providers <= {
-        "openrouter",
-        "zai",
-        "moonshot",
-        "microsoft",
-        "upstage",
-        "inclusionai",
-    }
+    # Every provider in the data has an official page watched, or a stated reason it doesn't.
+    missing = data - providers - set(page_watch.COVERED_ELSEWHERE)
+    assert not missing, f"add an official page to page_watch.PAGES for: {sorted(missing)}"
+    assert set(page_watch.COVERED_ELSEWHERE) <= data  # no stale exemptions

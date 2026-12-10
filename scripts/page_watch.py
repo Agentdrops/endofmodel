@@ -84,13 +84,31 @@ PAGES = [
     ("fireworks", "https://docs.fireworks.ai/updates/changelog", ".md"),
     ("together", "https://docs.together.ai/docs/deprecations", ".md"),
     ("cohere", "https://docs.cohere.com/docs/deprecations", ".md"),
-    ("xai", "https://docs.x.ai/developers/models", ".md"),
-    ("xai", "https://docs.x.ai/docs/release-notes", ".md"),
+    # xAI moved its docs from docs.x.ai to docs.grok.com (the old address redirects).
+    ("xai", "https://docs.grok.com/developers/models", ".md"),
+    ("xai", "https://docs.grok.com/developers/release-notes", ".md"),
     ("deepseek", "https://api-docs.deepseek.com/updates", ".md"),
     ("perplexity", "https://docs.perplexity.ai/changelog/changelog", ".md"),
     ("qwen", "https://www.alibabacloud.com/help/en/model-studio/model-depreciation", ".md"),
     ("ai21", "https://docs.ai21.com/docs/jamba-foundation-models", ".md"),
+    # Z.ai publishes no deprecation page: its release notes, migration guide, and the list of
+    # model codes its chat API accepts (a model leaving that list is the signal).
+    ("zai", "https://docs.z.ai/release-notes/new-released", ".md"),
+    ("zai", "https://docs.z.ai/guides/overview/migrate-to-glm-new", ".md"),
+    ("zai", "https://docs.z.ai/api-reference/llm/chat-completion", ".md"),
+    ("moonshot", "https://platform.kimi.ai/docs/models", ".md"),
+    ("moonshot", "https://platform.kimi.ai/docs/platform-changelog", ".md"),
+    ("upstage", "https://console.upstage.ai/docs/models/history", ".md"),
+    ("upstage", "https://console.upstage.ai/docs/resources/changelog", ".md"),
+    ("inclusionai", "https://developer.ant-ling.com/en/docs/models/deprecation", ""),
 ]
+
+# Providers with a data file but no page of their own in PAGES, and why. Every other data file
+# must have at least one page above (tests/test_page_watch.py checks this).
+COVERED_ELSEWHERE = {
+    "openrouter": "synced from OpenRouter's public model API (scripts/sync_openrouter.py)",
+    "microsoft": "Microsoft's own models (Phi, MAI) retire through Azure Foundry: the azure pages",
+}
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9._:@/-]{2,90}")
 _NOT_ID = re.compile(r"https?:|www\.|\.(?:com|ai|org|io|html?|md|png|svg|jpe?g|json)\b|^\d|/{2}")

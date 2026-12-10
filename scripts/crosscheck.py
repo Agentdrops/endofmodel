@@ -8,7 +8,10 @@
   across Bedrock, Azure, OpenAI, Together, Fireworks, Mistral, Gemini, Vertex and more.
 * **models.dev** marks models ``"status": "deprecated"`` across hundreds of providers (no dates).
 
-They are second pairs of eyes, not sources: this script **never writes data**. It reports:
+They are second pairs of eyes, not sources: this script **never writes model data**. It also
+remembers which providers each source lists that endofmodel doesn't track
+(``.github/providers-seen.json``), so a provider that appears for the first time is called out:
+the cue to add a data file for it (see CONTRIBUTING.md, "Adding a provider"). It reports:
 
 * **Possibly missing**: a model the feed lists for a provider endofmodel tracks, with no
   entry in our data. Check the official page, then add it.
@@ -48,6 +51,7 @@ LITELLM_URL = (
 )
 MODELSDEV_URL = "https://models.dev/api.json"
 DATA_DIR = ROOT / "src" / "endofmodel" / "data"
+SEEN = ROOT / ".github" / "providers-seen.json"
 
 # deprecations.info provider name -> registry provider. Any other provider it adds later is
 # skipped (and counted in the report) until endofmodel tracks it.
@@ -134,8 +138,8 @@ def from_litellm(raw: dict) -> list:
     """LiteLLM's model file -> feed items (provider already ours), deprecated models only."""
     items = []
     for key, info in raw.items():
-        if not isinstance(info, dict) or not info.get("deprecation_date"):
-            continue
+        if key == "sample_spec" or not isinstance(info, dict) or not info.get("deprecation_date"):
+            continue  # sample_spec documents the file's fields: not a model
         provider = LITELLM_PROVIDERS.get(info.get("litellm_provider") or "")
         if provider is None:
             items.append({"provider": info.get("litellm_provider") or "?", "model_id": key})
@@ -315,6 +319,39 @@ def crosscheck(
     return report
 
 
+def new_providers(reports: dict, seen: dict) -> dict:
+    """Untracked providers each source lists now but didn't last time. Updates ``seen``.
+
+    A source seen for the first time only records its list, so the first run doesn't call
+    every provider new."""
+    found = {}
+    for source, report in reports.items():
+        now = sorted(report.skipped)
+        before = seen.get(source)
+        if before is not None:
+            added = [name for name in now if name not in set(before) and name not in ("", "?")]
+            if added:
+                found[source] = {name: report.skipped[name] for name in added}
+        seen[source] = sorted(set(now) | set(before or []))
+    return found
+
+
+def new_providers_markdown(found: dict) -> str:
+    if not found:
+        return ""
+    out = [
+        "## New providers",
+        "",
+        "Listed with deprecations for the first time by a source endofmodel cross-checks, and "
+        "not tracked yet. If it's a real API provider, add a data file and its official "
+        'deprecation page (CONTRIBUTING.md, "Adding a provider").',
+        "",
+    ]
+    for source, names in found.items():
+        out.append(f"- {source}: " + ", ".join(f"`{n}` ({c})" for n, c in names.items()))
+    return "\n".join(out + [""])
+
+
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--input", type=Path, help="saved deprecations.json instead of fetching")
@@ -325,6 +362,8 @@ def main(argv: list | None = None) -> int:
     )
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--report", type=Path, help="also write the report to this file")
+    ap.add_argument("--seen", type=Path, default=SEEN, help="untracked providers seen so far")
+    ap.add_argument("--no-save", action="store_true", help="don't update the --seen file")
     args = ap.parse_args(argv)
 
     inputs = {
@@ -333,7 +372,7 @@ def main(argv: list | None = None) -> int:
         "models.dev": args.modelsdev_input,
     }
     registry = load_registry(args.data_dir)
-    parts = []
+    parts, reports = [], {}
     for source, (url, adapt, providers) in SOURCES.items():
         if args.only and source not in args.only:
             continue
@@ -344,10 +383,21 @@ def main(argv: list | None = None) -> int:
             feed = adapt(raw)
             if not isinstance(feed, list):
                 raise ValueError(f"expected a list of entries, got {type(feed).__name__}")
-            parts.append(crosscheck(feed, registry, source, providers).markdown())
+            reports[source] = crosscheck(feed, registry, source, providers)
+            parts.append(reports[source].markdown())
         except Exception as exc:
             parts.append(f"## Cross-check with {source}\n\nSkipped: could not read it ({exc}).\n")
-    text = "\n".join(parts)
+    seen = {}
+    if args.seen.exists():
+        try:
+            seen = json.loads(args.seen.read_text(encoding="utf-8"))
+        except ValueError:
+            seen = {}
+    found = new_providers(reports, seen)
+    if reports and not args.no_save:
+        args.seen.parent.mkdir(parents=True, exist_ok=True)
+        args.seen.write_text(json.dumps(seen, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    text = "\n".join(filter(None, [new_providers_markdown(found), *parts]))
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.b440ef0f",
+ "data_version": "2026-12-10.75e9b9dc",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -4698,7 +4698,7 @@
       "moonshotai/kimi-k2-0905"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-31",
+     "retires_on": "2026-12-02",
      "replacement": null,
      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
     }
@@ -5908,7 +5908,7 @@
       "moonshotai/kimi-k2-0905"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-31",
+     "retires_on": "2026-12-02",
      "replacement": null,
      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
     },
@@ -5944,7 +5944,7 @@
       "mistralai/mistral-medium-3-5"
      ],
      "deprecated_on": null,
-     "retires_on": "2027-01-31",
+     "retires_on": "2027-04-30",
      "replacement": null,
      "notice_url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
     }

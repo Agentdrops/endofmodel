@@ -1,0 +1,118 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import verify_data as v  # noqa: E402
+
+PAGE = """# Deprecations
+
+| Shutdown date | Model | Replacement |
+| --- | --- | --- |
+| 2026-03-01 | `old-model-1` | `new-model-2` |
+| 2026-09-01 | `other-model-1` | `new-model-2` |
+
+### 2025-06-01: Legacy models
+
+On May 1, 2025 we announced that `legacy-a` and `legacy-b` retire on June 1, 2025.
+"""
+
+
+def _write(tmp_path, models, source="https://example.com/deprecations"):
+    # Its own folder: the shared fixtures write other data files into tmp_path.
+    tmp_path = tmp_path / "data"
+    tmp_path.mkdir(exist_ok=True)
+    doc = {
+        "provider": "testco",
+        "snapshot_date": "2026-01-01",
+        "source_url": source,
+        "models": models,
+    }
+    (tmp_path / "testco.json").write_text(json.dumps(doc), encoding="utf-8")
+
+
+def _entry(ids, retires, deprecated=None):
+    return {"ids": ids, "retires_on": retires, "deprecated_on": deprecated, "replacement": None}
+
+
+def _run(tmp_path, monkeypatch, models):
+    _write(tmp_path, models)
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url: PAGE)
+    return {r.ids[0]: r for r in v.verify(tmp_path / "data")}
+
+
+def test_date_in_the_same_row_is_ok(tmp_path, monkeypatch):
+    res = _run(tmp_path, monkeypatch, [_entry(["old-model-1"], "2026-03-01")])
+    assert res["old-model-1"].status == "ok"
+
+
+def test_date_from_another_row_is_flagged(tmp_path, monkeypatch):
+    # 2026-09-01 is on the page, but in other-model-1's row, not old-model-1's.
+    res = _run(tmp_path, monkeypatch, [_entry(["old-model-1"], "2026-09-01")])
+    assert res["old-model-1"].status == "date"
+
+
+def test_missing_id_is_flagged(tmp_path, monkeypatch):
+    res = _run(tmp_path, monkeypatch, [_entry(["ghost-model-9"], "2026-03-01")])
+    assert res["ghost-model-9"].status == "id"
+
+
+def test_id_is_matched_whole(tmp_path, monkeypatch):
+    # "old-model" is a prefix of "old-model-1": it must not count as on the page.
+    res = _run(tmp_path, monkeypatch, [_entry(["old-model"], "2026-03-01")])
+    assert res["old-model"].status == "id"
+
+
+def test_dated_notice_section_checks_both_dates(tmp_path, monkeypatch):
+    res = _run(
+        tmp_path,
+        monkeypatch,
+        [
+            _entry(["legacy-a"], "2025-06-01", "2025-05-01"),
+            _entry(["legacy-b"], "2025-06-01", "2025-04-01"),
+        ],
+    )
+    assert res["legacy-a"].status == "ok"
+    assert res["legacy-b"].status == "date"  # deprecation date not on the page
+
+
+def test_no_date_entry_only_needs_the_id(tmp_path, monkeypatch):
+    res = _run(tmp_path, monkeypatch, [_entry(["other-model-1"], None)])
+    assert res["other-model-1"].status == "no-date"
+
+
+def test_page_that_fails_is_reported(tmp_path, monkeypatch):
+    _write(tmp_path, [_entry(["old-model-1"], "2026-03-01")])
+    v._cache.clear()
+
+    def boom(url):
+        raise OSError("down")
+
+    monkeypatch.setattr(v, "fetch_page", boom)
+    assert v.verify(tmp_path / "data")[0].status == "page"
+
+
+def test_openrouter_entries_use_expiration_date(tmp_path):
+    doc = {
+        "provider": "openrouter",
+        "snapshot_date": "2026-01-01",
+        "source_url": "https://openrouter.ai/models",
+        "models": [_entry(["a/kept"], "2099-01-01"), _entry(["a/moved"], "2099-01-01")],
+    }
+    path = tmp_path / "openrouter.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    listed = [
+        {"id": "a/kept", "expiration_date": "2099-01-01"},
+        {"id": "a/moved", "expiration_date": "2099-06-01"},
+    ]
+    res = {r.ids[0]: r for r in v.verify_openrouter(path, listed)}
+    assert res["a/kept"].status == "ok"
+    assert res["a/moved"].status == "date"
+
+
+def test_markdown_lists_problems(tmp_path, monkeypatch):
+    res = _run(tmp_path, monkeypatch, [_entry(["ghost-model-9"], "2026-03-01")])
+    text = v.markdown(list(res.values()))
+    assert "ID not on the cited page (1)" in text and "ghost-model-9" in text

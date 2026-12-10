@@ -104,6 +104,7 @@ jobs:
             src/endofmodel/data/*.json
             registry/v1/*.json
             .github/page-watch.json
+            .github/providers-seen.json
           commit-message: "chore(registry): weekly model data sync"
           # HOLD when the safety rules flag a change, OpenRouter's response was refused, or an
           # official page disagrees with most of our data (its layout probably changed).

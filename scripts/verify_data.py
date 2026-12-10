@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Check every entry in the data against the official page it cites. No API keys.
+
+For each model entry, fetch its ``notice_url`` (else the file's ``source_url``), find the
+model ID on the page, and check that the same table row, list item or passage shows the
+entry's ``retires_on`` date (and ``deprecated_on``, when set). OpenRouter-sourced entries
+are checked against OpenRouter's public model list (``expiration_date``).
+
+Each entry ends up as one of:
+
+* ``ok``          the ID and the date are on the page, together
+* ``date``        the ID is on the page, but the date isn't next to it
+* ``id``          the ID isn't on the page
+* ``page``        the page didn't load
+* ``no-date``     the entry has no retirement date (deprecated, date not announced): the ID
+                  must still be on the page
+
+It never changes data. Usage::
+
+    python scripts/verify_data.py                     # every provider
+    python scripts/verify_data.py --provider openai   # one provider
+    python scripts/verify_data.py --report verify.md --json verify.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.request
+from dataclasses import asdict, dataclass
+from datetime import date
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from page_tables import parse_dates  # noqa: E402
+
+DATA_DIR = ROOT / "src" / "endofmodel" / "data"
+OPENROUTER_API = "https://openrouter.ai/api/v1/models"
+UA = {"User-Agent": "endofmodel-verify"}
+_cache: dict = {}
+
+
+def _get(url: str) -> tuple[str, str]:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=40) as resp:  # noqa: S310 (official https pages)
+        return resp.read().decode("utf-8", errors="replace"), resp.headers.get("Content-Type", "")
+
+
+def fetch_page(url: str) -> str:
+    """Page text: the site's Markdown copy when it serves one, else the HTML."""
+    url = url.split("#")[0]
+    if url in _cache:
+        return _cache[url]
+    text = None
+    candidates = [url.rstrip("/") + ".md", url + ".md.txt"] if not url.endswith(".md") else []
+    for cand in [*candidates, url]:
+        try:
+            body, ctype = _get(cand)
+        except Exception:
+            continue
+        if cand != url and "markdown" not in ctype and "text/plain" not in ctype:
+            continue
+        text = body
+        break
+    if text is None:
+        raise OSError(f"could not load {url}")
+    _cache[url] = text
+    return text
+
+
+def blocks(text: str) -> list:
+    """The page cut into units that belong together: table rows, list items, paragraphs."""
+    text = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", text)
+    out = []
+    for tr in re.findall(r"(?is)<tr.*?</tr>", text):
+        out.append(_plain(tr))
+    for li in re.findall(r"(?is)<li.*?</li>", text):
+        out.append(_plain(li))
+    # Google's {% table %}: one block per row.
+    for table in re.findall(r"(?s)\{% table %\}(.*?)\{% /table %\}", text):
+        out += [_plain(g) for g in re.split(r"\n\s*---\s*\n", table)]
+    # AWS key/value lists: one block per model bullet, region lines kept with it.
+    for b in re.split(r"\n(?=- \*\*)", text):
+        if "**Model ID:**" in b:
+            out.append(_plain(b))
+    plain = _plain(text, keep_lines=True)
+    for line in plain.splitlines():
+        if line.strip():
+            out.append(line)
+    # Changelog entries: a bold date line, then the entry, up to the next bold date.
+    for entry in re.split(r"\n(?=\*\*20\d\d-\d\d-\d\d\*\*\s*\n)", text):
+        if re.match(r"\*\*20\d\d-\d\d-\d\d\*\*", entry.strip()):
+            out.append(_plain(entry))
+    # Sections, heading to heading: a notice often dates the announcement in its first line
+    # and lists the models in a table below.
+    for section in re.split(r"\n(?=#{1,4} )", plain):
+        if section.strip():
+            out.append(re.sub(r"\s+", " ", section))
+    for section in re.split(r"(?i)<h[1-4][^>]*>", text):
+        if section.strip():
+            out.append(_plain(section))
+    # Paragraphs (a heading and the text after it often carry the model and the date).
+    for para in re.split(r"\n\s*\n", plain):
+        if para.strip():
+            out.append(re.sub(r"\s+", " ", para))
+    return sorted(out, key=len)  # smallest unit first: a row before its whole section
+
+
+def _plain(text: str, keep_lines: bool = False) -> str:
+    text = re.sub(r"(?i)<br\s*/?>|</(?:p|div|h\d|li|tr)>", "\n", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = unescape(text).replace("\\", "")
+    if keep_lines:
+        return "\n".join(re.sub(r"[ \t]+", " ", ln) for ln in text.splitlines())
+    return re.sub(r"\s+", " ", text)
+
+
+def _id_pattern(model_id: str, in_links: bool = False) -> re.Pattern:
+    # in_links: the page names models only in links (".../models/fireworks/kimi-k2p6").
+    before = r"(?<![a-z0-9._-])" if in_links else r"(?<![a-z0-9._/-])"
+    return re.compile(before + re.escape(model_id) + r"(?![a-z0-9_]|[.-][a-z0-9])", re.I)
+
+
+def spellings(provider: str, model_id: str) -> list:
+    """Ways the page may write the ID: as is, without a host prefix, Vertex's ``@`` form,
+    Azure's model and version in separate columns."""
+    out = [(model_id, None)]
+    if "/" in model_id and provider not in ("together", "fireworks", "groq"):
+        out.append((model_id.split("/")[-1], None))
+    if provider == "fireworks" and model_id.startswith("accounts/fireworks/models/"):
+        out.append((model_id.split("/")[-1], None))
+    m = re.fullmatch(r"(.+?)-(\d{8}|\d{3})$", model_id)
+    if provider == "vertex" and m:
+        out.append((f"{m[1]}@{m[2]}", None))
+    m = re.fullmatch(r"(.+?)-(20\d\d-\d\d-\d\d|\d{4}|\d{3})$", model_id)
+    if provider == "azure" and m:
+        out.append((m[1], m[2]))  # "gpt-4o" with version "2024-05-13" in the same row
+    return out
+
+
+@dataclass
+class Result:
+    provider: str
+    ids: list
+    url: str
+    retires_on: str | None
+    deprecated_on: str | None
+    status: str
+    detail: str = ""
+
+
+def _flat(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def check_entry(provider: str, entry: dict, page: str, page_blocks: list, url: str) -> Result:
+    """``ok`` needs a block, smallest first, that holds the ID and every date of the entry.
+
+    A block doesn't count if it contains a smaller block (the ID's own table row, list item
+    or notice) that names the ID with dates, none of them the entry's: then the matching
+    date belongs to some other model in the same section.
+    """
+    retires = entry.get("retires_on")
+    deprecated = entry.get("deprecated_on")
+    res = Result(provider, entry["ids"], url, retires, deprecated, "id")
+    want = {date.fromisoformat(d) for d in (retires, deprecated) if d}
+    seen_dates = set()
+    found_id = False
+    for model_id in entry["ids"]:
+        for spelling, version in spellings(provider, model_id.lower()):
+            pat = _id_pattern(spelling, in_links=provider == "fireworks" and "/" not in spelling)
+            own_rows = []  # smaller blocks naming the ID with dates, but not this entry's
+            for b in page_blocks:  # smallest first
+                if not pat.search(b) or (version and version not in b):
+                    continue
+                found_id = True
+                dates = set(parse_dates(b))
+                seen_dates |= dates
+                if not dates:
+                    continue
+                flat = _flat(b)
+                if want and want <= dates and not any(r in flat for r in own_rows):
+                    res.status, res.detail = "ok", f"row ({len(b)} chars): {b[:160]}"
+                    return res
+                if not dates & want:  # names the ID with dates, none of them ours
+                    own_rows.append(_flat(_id_line(b, pat)))
+    if not found_id:
+        res.detail = "none of the IDs is on the page"
+        return res
+    if not want:
+        res.status, res.detail = "no-date", "on the page; no dates to check"
+        return res
+    res.status = "date"
+    near = sorted(d.isoformat() for d in seen_dates)
+    res.detail = f"dates next to the ID: {', '.join(near[:8]) or 'none'}"
+    return res
+
+
+def _id_line(block: str, pat: re.Pattern) -> str:
+    """The line of ``block`` that names the ID (the whole block when it is one line)."""
+    for line in block.splitlines():
+        if pat.search(line) and parse_dates(line):
+            return line
+    return block
+
+
+def verify_openrouter(path: Path, models: list) -> list:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {m["id"].lower(): m for m in models}
+    out = []
+    for entry in doc.get("models", []):
+        res = Result(
+            doc["provider"], entry["ids"], OPENROUTER_API, entry.get("retires_on"), None, "id"
+        )
+        hits = [by_id[i.lower()] for i in entry["ids"] if i.lower() in by_id]
+        if not hits:
+            # Gone from the list: fine once the expiry has passed (OpenRouter drops it then).
+            if entry.get("retires_on") and entry["retires_on"] <= date.today().isoformat():
+                res.status, res.detail = "ok", "past its expiry and no longer listed"
+            else:
+                res.detail = "not in OpenRouter's model list"
+            out.append(res)
+            continue
+        exp = hits[0].get("expiration_date")
+        if exp and str(exp)[:10] == entry.get("retires_on"):
+            res.status, res.detail = "ok", f"expiration_date {exp}"
+        else:
+            res.status, res.detail = "date", f"OpenRouter says expiration_date={exp}"
+        out.append(res)
+    return out
+
+
+def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
+    results = []
+    models = None
+    for path in sorted(data_dir.glob("*.json")):
+        if path.name == "schema.json":
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        provider = doc["provider"]
+        if only and provider != only:
+            continue
+        if str(doc.get("source_url", "")).startswith("https://openrouter.ai"):
+            if models is None:
+                body, _ = _get(OPENROUTER_API)
+                models = json.loads(body)["data"]
+            results += verify_openrouter(path, models)
+            continue
+        for entry in doc.get("models", []):
+            url = (entry.get("notice_url") or doc.get("source_url") or "").split("#")[0]
+            try:
+                page = fetch_page(url)
+            except Exception as exc:
+                results.append(
+                    Result(
+                        provider,
+                        entry["ids"],
+                        url,
+                        entry.get("retires_on"),
+                        entry.get("deprecated_on"),
+                        "page",
+                        str(exc)[:120],
+                    )
+                )
+                continue
+            key = ("blocks", url)
+            if key not in _cache:
+                _cache[key] = blocks(page)
+            results.append(check_entry(provider, entry, page, _cache[key], url))
+    return results
+
+
+def markdown(results: list) -> str:
+    from collections import Counter
+
+    counts = Counter(r.status for r in results)
+    out = [
+        "## Data checked against official pages",
+        "",
+        f"{len(results)} entries: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
+        "",
+    ]
+    for status, title in [
+        ("page", "Page didn't load"),
+        ("id", "ID not on the cited page"),
+        ("date", "Date not next to the ID"),
+    ]:
+        rows = [r for r in results if r.status == status]
+        if not rows:
+            continue
+        out += [
+            f"### {title} ({len(rows)})",
+            "",
+            "| Provider | IDs | retires_on | deprecated_on | Detail | Page |",
+            "|---|---|---|---|---|---|",
+        ]
+        out += [
+            f"| {r.provider} | `{'`, `'.join(r.ids[:3])}` | {r.retires_on} | {r.deprecated_on} | "
+            f"{r.detail.replace('|', '/')[:140]} | {r.url} |"
+            for r in rows
+        ]
+        out.append("")
+    return "\n".join(out)
+
+
+def main(argv: list | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    ap.add_argument("--provider")
+    ap.add_argument("--report", type=Path)
+    ap.add_argument("--json", type=Path)
+    args = ap.parse_args(argv)
+    results = verify(args.data_dir, args.provider)
+    text = markdown(results)
+    print(text)
+    if args.report:
+        args.report.write_text(text, encoding="utf-8")
+    if args.json:
+        args.json.write_text(json.dumps([asdict(r) for r in results], indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
