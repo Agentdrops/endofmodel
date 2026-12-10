@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 import pytest
 
@@ -55,7 +56,8 @@ GEMINI_FIXTURE = {
 # list come back as Status.UNKNOWN.
 TESTCO_FIXTURE = {
     "provider": "testco",
-    "snapshot_date": "2026-01-01",
+    # The active list is only trusted while recent (registry.ACTIVE_LIST_FRESH): keep it today.
+    "snapshot_date": date.today().isoformat(),
     "source_url": "https://example.com/testco-deprecations",
     "id_pattern": "testco-(?:alpha|beta)(?:[-.][a-z0-9]+)*",
     "active": ["testco-alpha-2", "testco-beta-1-20260101"],

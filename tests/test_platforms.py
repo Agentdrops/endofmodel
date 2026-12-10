@@ -377,7 +377,16 @@ def test_id_two_hosts_schedule_differently_needs_the_host():
     groq, together = check("groq/" + m, today=TODAY), check("together_ai/" + m, today=TODAY)
     assert (groq.provider, together.provider) == ("groq", "together")
     assert groq.retires_on != together.retires_on
-    assert check(m, today=TODAY).provider is None  # ambiguous without the host
+    # Without the host it's ambiguous while either still serves it (Groq retired it
+    # 2026-03-05, Together 2026-08-25)...
+    assert check(m, today=date(2026, 6, 1)).provider is None
+    # ...but once both have shut it down it's retired either way, since the later day.
+    late = check(m, today=TODAY)
+    assert (late.status, late.provider, str(late.retires_on)) == (
+        Status.RETIRED,
+        "together",
+        "2026-08-25",
+    )
 
 
 @pytest.mark.parametrize(

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "gemini",
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-10",
   "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
   "models": [
     {
@@ -164,7 +164,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2027-03-31",
-      "replacement": "gemini-3.8-live"
+      "replacement": "gemini-4-live"
     },
     {
       "ids": [
@@ -172,7 +172,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-12-09",
-      "replacement": "gemini-3.8-live"
+      "replacement": "gemini-4-live"
     },
     {
       "ids": [
@@ -180,7 +180,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-12-09",
-      "replacement": "gemini-3.8-live"
+      "replacement": "gemini-4-live"
     },
     {
       "ids": [
@@ -269,7 +269,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-06-25",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -285,7 +285,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-01-15",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -293,7 +293,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-11-14",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -301,7 +301,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-08-17",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -309,7 +309,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-08-17",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -317,7 +317,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-08-17",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -325,7 +325,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-11-10",
-      "replacement": "gemini-nano-banana-2.1"
+      "replacement": "gemini-nano-banana-3"
     },
     {
       "ids": [
@@ -463,6 +463,48 @@
       "retires_on": "2025-11-12",
       "replacement": "gemini-omni-1.2-flash",
       "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gemini-3.5-flash"
+      ],
+      "deprecated_on": "2026-10-08",
+      "retires_on": "2026-10-08",
+      "replacement": "gemini-3.6-flash",
+      "redirects_to": "gemini-3.6-flash",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-08-2026",
+      "notes": "Deprecated 2026-10-08; requests are routed to gemini-3.6-flash. Google says the endpoint is not shutting down."
+    },
+    {
+      "ids": [
+        "gemini-3.7-flash"
+      ],
+      "deprecated_on": "2026-10-08",
+      "retires_on": "2026-10-08",
+      "replacement": "gemini-3.8-flash",
+      "redirects_to": "gemini-3.8-flash",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-08-2026",
+      "notes": "Deprecated 2026-10-08; requests are routed to gemini-3.8-flash. Google says the endpoint is not shutting down."
+    },
+    {
+      "ids": [
+        "deep-research-pro-preview-12-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-23",
+      "replacement": "deep-research-preview-04-2026",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "notes": "Gemini managed agent (Interactions API), not a model."
+    },
+    {
+      "ids": [
+        "antigravity-preview-05-2026"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-05",
+      "replacement": "antigravity-preview-09-2026",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "notes": "Gemini managed agent (Interactions API), not a model."
     }
   ]
 }

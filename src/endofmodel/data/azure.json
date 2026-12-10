@@ -280,7 +280,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-02-13",
-      "replacement": null,
+      "replacement": "gpt-4o-mini",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -289,7 +289,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-02-13",
-      "replacement": null,
+      "replacement": "gpt-4o-mini",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -299,7 +299,7 @@
       ],
       "deprecated_on": "2025-02-25",
       "retires_on": "2025-03-26",
-      "replacement": null,
+      "replacement": "gpt-4o-realtime-preview-2024-12-17",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -318,7 +318,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-04-30",
-      "replacement": null,
+      "replacement": "gpt-4.1-mini-2025-04-14",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -336,7 +336,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-06-06",
-      "replacement": null,
+      "replacement": "gpt-4o-2024-11-20",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -345,7 +345,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-06-06",
-      "replacement": null,
+      "replacement": "gpt-4o-2024-11-20",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -354,7 +354,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-06-06",
-      "replacement": null,
+      "replacement": "gpt-4o-2024-11-20",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -363,7 +363,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-06-06",
-      "replacement": null,
+      "replacement": "gpt-4o-2024-11-20",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -471,7 +471,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-07-14",
-      "replacement": null,
+      "replacement": "gpt-4.1-2025-04-14",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -1566,7 +1566,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2027-02-26",
-      "replacement": null,
+      "replacement": "gpt-transcribe",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
     },
     {
@@ -2464,6 +2464,103 @@
       "retires_on": "2028-03-11",
       "replacement": null,
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
+    },
+    {
+      "ids": [
+        "claude-mythos-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-04-02",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#anthropic",
+      "notes": "Gated research preview."
+    },
+    {
+      "ids": [
+        "ai21-jamba-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-01",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#ai21-labs"
+    },
+    {
+      "ids": [
+        "cohere-command-r"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-30",
+      "replacement": "cohere-command-r-08-2024",
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#cohere"
+    },
+    {
+      "ids": [
+        "cohere-command-r-plus"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-30",
+      "replacement": "cohere-command-r-plus-08-2024",
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#cohere"
+    },
+    {
+      "ids": [
+        "fw-deepseek-v4-flash-0731"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-08",
+      "replacement": "fw-deepseek-v4.1-flash",
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
+    },
+    {
+      "ids": [
+        "fw-glm-5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-02",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
+    },
+    {
+      "ids": [
+        "fw-glm-5.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-07",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
+    },
+    {
+      "ids": [
+        "fw-glm-5.2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-08",
+      "replacement": "fw-glm-5.3",
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
+    },
+    {
+      "ids": [
+        "fw-glm-5.2-fast"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-29",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
+    },
+    {
+      "ids": [
+        "fw-inkling"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-25",
+      "replacement": null,
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
+      "notes": "Fireworks on Azure, pay-per-token."
     }
   ]
 }

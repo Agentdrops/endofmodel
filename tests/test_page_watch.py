@@ -1,0 +1,95 @@
+"""The weekly watch of official deprecation pages (no API keys)."""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("page_watch", ROOT / "scripts/page_watch.py")
+page_watch = importlib.util.module_from_spec(spec)
+sys.modules["page_watch"] = page_watch
+spec.loader.exec_module(page_watch)
+
+PAGES = [("openai", "https://example.test/deprecations", ".md")]
+FILLER = "\n" + "Deprecations are announced on this page. " * 20
+
+WEEK1 = (
+    "| Shutdown | Model | Replacement |\n|---|---|---|\n"
+    "| 2026-04-14 | gpt-4.5-preview | gpt-4.1 |\n"
+    "See https://platform.example.com/docs/models-v2.html and run pip install foo-1.2" + FILLER
+)
+WEEK2 = WEEK1 + "\n| March 3, 2027 | gpt-made-up-0009 | gpt-4.1 |\n"
+
+
+def run(state, text):
+    return page_watch.check(PAGES, state, page_watch.known_ids(), get=lambda url: text)[0]
+
+
+def test_ids_and_dates_are_read_from_markdown_and_html():
+    ids = page_watch.model_ids(WEEK2)
+    assert {"gpt-4.5-preview", "gpt-made-up-0009"} <= ids
+    assert not any("example.com" in i or i.startswith("2026") for i in ids)
+    assert page_watch.dates(WEEK2) == {"2026-04-14", "2027-03-03"}
+    html = "<html><script>var x='gpt-hidden-1'</script><td>o3-mini-2025-01-31</td></html>"
+    assert page_watch.model_ids(page_watch.page_text(html)) == {"o3-mini-2025-01-31"}
+
+
+def test_first_run_records_then_reports_only_changes():
+    state = {}
+    first = run(state, WEEK1)
+    assert first.first and not first.changed
+    again = run(state, WEEK1)
+    assert not again.changed and not again.first  # same page: nothing to report
+
+    res = run(state, WEEK2)
+    assert res.new_ids == ["gpt-made-up-0009"]
+    assert res.unknown == {"gpt-made-up-0009"}  # not in endofmodel's data
+    assert res.new_dates == ["2027-03-03"]
+    text = page_watch.markdown([res])
+    assert "`gpt-made-up-0009` **(not in endofmodel)**" in text and "1 changed" in text
+
+    gone = run(state, WEEK1)
+    assert gone.gone_ids == ["gpt-made-up-0009"] and gone.gone_dates == ["2027-03-03"]
+
+
+def test_a_failed_or_empty_page_keeps_the_last_snapshot():
+    state = {}
+    run(state, WEEK1)
+    saved = json.dumps(state)
+
+    def boom(url):
+        raise OSError("timed out")
+
+    res = page_watch.check(PAGES, state, set(), get=boom)[0]
+    assert res.error == "timed out" and json.dumps(state) == saved
+    res = run(state, "<html><body>Enable JavaScript</body></html>")
+    assert "no model IDs" in res.error and json.dumps(state) == saved
+    assert "Unreachable" in page_watch.markdown([res])
+
+
+def test_every_page_is_https_and_listed_once():
+    urls = [url for _, url, _ in page_watch.PAGES]
+    assert len(urls) == len(set(urls))
+    assert all(u.startswith("https://") for u in urls)
+    providers = {p for p, _, _ in page_watch.PAGES}
+    data = {p.stem for p in (ROOT / "src/endofmodel/data").glob("*.json")} - {"schema"}
+    # Every provider in the data has an official page watched, or a stated reason it doesn't.
+    missing = data - providers - set(page_watch.COVERED_ELSEWHERE)
+    assert not missing, f"add an official page to page_watch.PAGES for: {sorted(missing)}"
+    assert set(page_watch.COVERED_ELSEWHERE) <= data  # no stale exemptions
+    assert all(r.strip() for r in page_watch.COVERED_ELSEWHERE.values())  # each has a reason
+
+
+def test_known_ids_include_derived_aliases(tmp_path):
+    (tmp_path / "anthropic.json").write_text(
+        json.dumps(
+            {
+                "provider": "anthropic",
+                "snapshot_date": "2026-01-01",
+                "models": [{"ids": ["claude-x-4-5-20250101"], "retires_on": None}],
+            }
+        )
+    )
+    known = page_watch.known_ids(tmp_path)
+    assert {"claude-x-4-5-20250101", "claude-x-4-5"} <= known

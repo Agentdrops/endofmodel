@@ -28,6 +28,19 @@ def test_check_status(model, status):
     assert check(model).status is status
 
 
+def test_an_old_active_list_stops_marking_ids_unknown():
+    from datetime import date, timedelta
+
+    from conftest import TESTCO_FIXTURE
+
+    # Count from the fixture's own date, so a run that crosses midnight stays on day 30.
+    today = date.fromisoformat(TESTCO_FIXTURE["snapshot_date"])
+    assert check("testco-alpha-9", today=today + timedelta(days=30)).status is Status.UNKNOWN
+    # A month later a model released since could be missing from the list: no warning.
+    assert check("testco-alpha-9", today=today + timedelta(days=31)).status is Status.ACTIVE
+    assert check("testco-alpha-1", today=today + timedelta(days=31)).status is Status.RETIRED
+
+
 def test_unknown_describe_and_is_ok():
     s = check("testco-alpha-9")
     assert s.provider == "testco" and not s.is_ok

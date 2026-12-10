@@ -1,31 +1,33 @@
 name: Sync model data
 
-# Daily: pull model lifecycle data from each source, check it, and open (or update) a single
-# PR with the registry changes. Nothing is merged automatically.
+# Weekly: check every source, and open (or update) a single PR. No API keys are needed.
+# Nothing is merged automatically.
 #
-#   1. Anthropic Models API (official dates; needs the ANTHROPIC_API_KEY secret, else skipped)
-#   2. OpenRouter's public model list (expiry dates for the providers it serves). A response
+#   1. OpenRouter's public model list (expiry dates for the providers it serves). A response
 #      where too many models vanished at once is refused: nothing is written, and the PR
 #      is held.
-#   3. Cross-check with deprecations.info (report only: possibly missing models, dates
-#      that differ)
-#   4. Safety rules: a model that disappeared, a retirement date that moved earlier, a
+#   2. Every provider's official deprecation page with tables (scripts/sync_pages.py):
+#      new deprecated models are added and changed retirement dates updated, as for
+#      OpenRouter. A page that disagrees with most of our data (its layout changed) writes
+#      nothing, and the PR is held.
+#   3. Every official page, including changelogs written as prose (scripts/page_watch.py):
+#      model IDs and dates that appeared or disappeared since last week. Report only.
+#   4. Cross-check with deprecations.info, LiteLLM's model file and models.dev (report only:
+#      possibly missing models, dates that differ).
+#   5. Safety rules: a model that disappeared, a retirement date that moved earlier, a
 #      provider that shrank, a sharp drop in a model list, or a removed data file holds the
-#      update. The PR is then
-#      opened as a draft titled "HOLD" so it can't be merged by accident.
+#      update. The PR is then opened as a draft titled "HOLD" so it can't be merged by accident.
 #
 # One-time setup:
 #   Settings -> Actions -> General -> Workflow permissions ->
 #     tick "Allow GitHub Actions to create and approve pull requests".
-#   Settings -> Secrets and variables -> Actions:
-#     ANTHROPIC_API_KEY  - any key; the job only lists models (no tokens are used).
-#     SYNC_PR_TOKEN      - optional fine-grained PAT (contents + pull-requests write). PRs
-#                          opened with the default GITHUB_TOKEN don't trigger ci.yml; this
-#                          workflow runs the tests itself, but a PAT gives the PR normal CI.
+#   Optional: a SYNC_PR_TOKEN secret (fine-grained PAT, contents + pull-requests write). PRs
+#   opened with the default GITHUB_TOKEN don't trigger ci.yml; this workflow runs the tests
+#   itself, but a PAT gives the PR normal CI.
 
 on:
   schedule:
-    - cron: "0 6 * * *" # every day 06:00 UTC
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -50,18 +52,22 @@ jobs:
       - name: Keep a copy of the data before syncing
         run: cp -r src/endofmodel/data "$RUNNER_TEMP/base-data"
 
-      - name: Sync from Anthropic's Models API
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/sync_anthropic.py --report "$RUNNER_TEMP/anthropic.md"
-
       - name: Sync from OpenRouter
         id: openrouter
         run: >
           python scripts/sync_openrouter.py --report "$RUNNER_TEMP/openrouter.md"
           --github-output
 
-      - name: Cross-check with deprecations.info
+      - name: Sync from every provider's official deprecation page (no API keys)
+        id: pages
+        run: >
+          python scripts/sync_pages.py --report "$RUNNER_TEMP/pages-sync.md"
+          --github-output
+
+      - name: Watch the official pages for anything else that changed
+        run: python scripts/page_watch.py --report "$RUNNER_TEMP/pages.md"
+
+      - name: Cross-check with deprecations.info, LiteLLM and models.dev
         run: python scripts/crosscheck.py --report "$RUNNER_TEMP/crosscheck.md"
 
       - name: Safety rules
@@ -76,7 +82,7 @@ jobs:
       - name: Write the PR body and job summary
         if: always()
         run: |
-          for f in guard anthropic openrouter crosscheck; do
+          for f in guard pages-sync openrouter pages crosscheck; do
             cat "$RUNNER_TEMP/$f.md" 2>/dev/null && echo
           done > "$RUNNER_TEMP/sync-report.md"
           cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY"
@@ -97,10 +103,18 @@ jobs:
           add-paths: |
             src/endofmodel/data/*.json
             registry/v1/*.json
-          commit-message: "chore(registry): daily model data sync"
-          # HOLD when the safety rules flag a change, or OpenRouter's response was refused.
+            .github/page-watch.json
+            .github/providers-seen.json
+          commit-message: "chore(registry): weekly model data sync"
+          # HOLD when the safety rules flag a change, OpenRouter's response was refused, or an
+          # official page disagrees with most of our data (its layout probably changed).
           title: >-
-            ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true')
-            && 'HOLD: ' || '' }}chore(registry): daily model data sync
-          draft: ${{ steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true' }}
+            ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
+            || steps.pages.outputs.hold == 'true') && 'HOLD: ' || '' }}chore(registry): weekly
+            model data sync
+          # always-true also turns an open sync PR into a draft when a later run raises a
+          # HOLD (plain true only applies when the PR is created).
+          draft: >-
+            ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
+            || steps.pages.outputs.hold == 'true') && 'always-true' || 'false' }}
           body-path: ${{ runner.temp }}/sync-report.md

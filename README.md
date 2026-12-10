@@ -294,7 +294,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.5.0
+      - uses: Agentdrops/endofmodel@v0.5.1
         with:
           fail-under-days: 30
 ```
@@ -308,7 +308,7 @@ To also get them as alerts in the **Security → Code scanning** tab, upload the
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.5.0
+      - uses: Agentdrops/endofmodel@v0.5.1
         with:
           upload-sarif: true
 ```
@@ -335,7 +335,7 @@ Stop a retired model before it's committed:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Agentdrops/endofmodel
-    rev: v0.5.0
+    rev: v0.5.1
     hooks:
       - id: endofmodel
         # args: [--fail-under-days, "14"]
@@ -403,19 +403,24 @@ provider:
 
 | Provider | Source |
 |---|---|
-| OpenAI, Gemini, Mistral, Cohere, xAI, DeepSeek, Perplexity, AI21, Alibaba (Qwen, Wan) | Copied by hand from each provider's official deprecation page. |
-| Groq, Fireworks AI, Together AI | Copied by hand from each host's official deprecation page or changelog. Hosts retire models on their own dates, so use the host's prefix (`groq/...`, `fireworks_ai/...`, `together_ai/...`) or pass `provider=`. An ID two hosts retire on different dates is not guessed without one. |
-| Microsoft Foundry (Azure OpenAI) | Copied by hand from Microsoft's [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule). Azure sets its own dates. Use `azure/<model>-<version>` (or a deployment named after the model); other deployment names say nothing about the model and are left alone. |
-| Anthropic | Synced every day from Anthropic's Models API (lifecycle stage and dates), plus the list of active models. Replacements are added by hand from the deprecations page. |
-| OpenRouter | Synced every day from OpenRouter's public model API: every model it lists (an ID not on the list shows as unknown), plus expiry dates. Also Z.ai, Moonshot, Microsoft, Upstage and inclusionAI expiries. |
-| Amazon Bedrock | Copied by hand from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
-| Google Vertex AI | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) and [Gemini model versions](https://docs.cloud.google.com/gemini/platform/models/model-versions) pages. Google sets its own dates on Vertex, for Claude and Gemini alike. |
+| OpenAI, Gemini, Mistral, Cohere, AI21 | Synced every week from each provider's official deprecation page. |
+| xAI, DeepSeek, Perplexity, Alibaba (Qwen, Wan) | Copied by hand from each provider's official deprecation page or changelog, which the weekly sync watches for changes. |
+| Groq, Fireworks AI, Together AI | From each host's official deprecation page or changelog: Groq's and Together's are synced every week, Fireworks' changelog is copied by hand. Hosts retire models on their own dates, so use the host's prefix (`groq/...`, `fireworks_ai/...`, `together_ai/...`) or pass `provider=`. An ID two hosts retire on different dates is not guessed without one. |
+| Microsoft Foundry (Azure OpenAI) | Synced every week from Microsoft's [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule). Azure sets its own dates. Use `azure/<model>-<version>` (or a deployment named after the model); other deployment names say nothing about the model and are left alone. |
+| Anthropic | Retirement dates synced every week from Anthropic's [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) page. The list of active models is updated by hand from the models overview page. |
+| OpenRouter | Synced every week from OpenRouter's public model API: every model it lists (an ID not on the list shows as unknown), plus expiry dates. Also Z.ai, Moonshot, Microsoft, Upstage and inclusionAI expiries. |
+| Amazon Bedrock | Synced every week from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
+| Google Vertex AI | Synced every week from Google's [Gemini model versions](https://docs.cloud.google.com/gemini/platform/models/model-versions) and [open model deprecations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models) pages; partner models such as Claude are copied by hand from the [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) page, which the weekly sync watches for changes. Google sets its own dates on Vertex, for Claude and Gemini alike. |
 
 Each entry links to the official notice, so you can always check the source.
 
-Synced data arrives as a bot PR that a human reviews before merging. Every sync is also
-cross-checked against [deprecations.info](https://deprecations.info) (models it lists that we
-don't, and dates that differ), and held as a draft PR marked HOLD if a model disappeared, a
+Every week, with no API keys, a bot reads each provider's official deprecation page: new
+deprecations and changed retirement dates in its tables go straight into the bot PR, and
+changes on changelog-style pages are reported for a person to copy. It also cross-checks the data
+against [deprecations.info](https://deprecations.info), [LiteLLM's model
+list](https://github.com/BerriAI/litellm) and [models.dev](https://models.dev) (models they list
+that we don't, and dates that differ). All of this arrives as one bot PR that a human reviews
+before merging; nothing is merged automatically. The PR is held as a draft PR marked HOLD if a model disappeared, a
 retirement date moved earlier, a provider lost entries, or a model list dropped sharply.
 
 ### Getting new data without upgrading

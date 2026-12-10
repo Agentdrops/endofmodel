@@ -300,8 +300,8 @@
         "claude-sonnet-4-5"
       ],
       "deprecated_on": "2026-09-29",
-      "retires_on": "2026-11-30",
-      "replacement": null
+      "retires_on": "2026-12-08",
+      "replacement": "claude-sonnet-4-6"
     },
     {
       "ids": [
@@ -384,6 +384,150 @@
       "retires_on": "2027-04-01",
       "replacement": null,
       "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+    },
+    {
+      "ids": [
+        "deepseek-ocr-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "deepseek-r1-0528-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "deepseek-v3.1-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "deepseek-v3.2-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "glm-4.7-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "glm-5-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "gpt-oss-20b-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "kimi-k2-thinking-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "llama-3.3-70b-instruct-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "minimax-m2-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "multilingual-e5-large-instruct-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "multilingual-e5-small-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "qwen3-235b-a22b-instruct-2507-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "qwen3-coder-480b-a35b-instruct-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "qwen3-next-80b-a3b-instruct-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "qwen3-next-80b-a3b-thinking-maas"
+      ],
+      "deprecated_on": "2026-07-21",
+      "retires_on": "2026-10-21",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
     }
   ]
 }
