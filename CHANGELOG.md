@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-10)
 
 - **Maintainer tools reorganised** (no change for users): `scripts/` is now a package grouped by job, run as modules from the repo root: `scripts/sync/` (OpenRouter, official pages, Anthropic), `scripts/sources/` (page tables, page watch), `scripts/checks/` (safety rules, cross-checks, data audit), plus `scripts/common.py` for the shared paths and HTTP code. For example `python scripts/sync_pages.py --dry-run` is now `python -m scripts.sync.pages --dry-run`; `scripts/README.md` lists every command. The weekly sync's state files moved to `.github/state/`, and the tools' tests to `tests/maintainer/`.
 - **Undated retirements are explained.** When a provider announces a retirement window but no exact day, the status now says so. For example: `kimi-k2.6 (moonshot) is deprecated, no exact retirement date yet: Moonshot plans to retire all K2 models by the end of December 2026 (closed to new users since 2026-10-31) -> use kimi-k3.1-pro`. The text comes from a new optional `retirement_note` field in the data. It appears in `ModelStatus.note`, `describe()`, warnings, the CLI and its JSON output (`"note"`), and scan results.
