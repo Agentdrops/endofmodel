@@ -2,7 +2,7 @@
   "$schema": "./schema.json",
   "provider": "fish-audio",
   "snapshot_date": "2026-12-10",
-  "source_url": "https://openrouter.ai/models",
+  "source_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
   "models": [
     {
       "ids": [
@@ -11,8 +11,20 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-31",
-      "replacement": null,
-      "notice_url": "https://openrouter.ai/fish-audio/s1"
+      "replacement": "s3-pro",
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "redirects_to": "s3-pro"
+    },
+    {
+      "ids": [
+        "transcribe-1",
+        "fish-audio/transcribe-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "transcribe-2-pro",
+      "redirects_to": "transcribe-2-pro",
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
     }
   ]
 }

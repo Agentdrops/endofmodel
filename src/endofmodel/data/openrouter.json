@@ -50,7 +50,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-27",
-      "replacement": null,
+      "replacement": "microsoft/mai-image-2.6",
       "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5",
       "notes": "No provider has served it since this date."
     },
@@ -60,7 +60,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-27",
-      "replacement": null,
+      "replacement": "microsoft/mai-image-2.6",
       "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5-pro",
       "notes": "No provider has served it since this date."
     },
@@ -91,7 +91,8 @@
       "deprecated_on": null,
       "retires_on": "2026-12-02",
       "replacement": null,
-      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905",
+      "notes": "No provider has served it since this date."
     },
     {
       "ids": [

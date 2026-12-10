@@ -1885,7 +1885,8 @@
       "deprecated_on": null,
       "retires_on": "2027-06-01",
       "replacement": "coher-embed-v5-fast",
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere"
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere",
+      "notes": "Microsoft's page spells the replacement 'Coher-embed-v5-fast'; the model is cohere-embed-v5-fast."
     },
     {
       "ids": [

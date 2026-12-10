@@ -638,8 +638,9 @@
       ],
       "deprecated_on": "2026-10-06",
       "retires_on": null,
-      "replacement": "gemini-nano-banana-2.1",
-      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026"
+      "replacement": "gemini-nano-banana-3",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026",
+      "notes": "The changelog said gemini-nano-banana-2.1; the deprecations page (#nano-banana-models) now recommends gemini-nano-banana-3."
     }
   ]
 }

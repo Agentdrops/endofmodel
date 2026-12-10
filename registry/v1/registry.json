@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.e0c77b42",
+ "data_version": "2026-12-10.335da137",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -16,7 +16,7 @@
      "retires_on": "2026-08-09",
      "replacement": null,
      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
-     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09. Deprecation date from https://docs.ai21.com/docs/jamba-foundation-models#model-deprecation."
     },
     {
      "ids": [
@@ -26,7 +26,7 @@
      "retires_on": "2026-08-09",
      "replacement": null,
      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
-     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09. Deprecation date from https://docs.ai21.com/docs/jamba-foundation-models#model-deprecation."
     },
     {
      "ids": [
@@ -36,7 +36,7 @@
      "retires_on": "2026-08-09",
      "replacement": null,
      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
-     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09. Deprecation date from https://docs.ai21.com/docs/jamba-foundation-models#model-deprecation."
     },
     {
      "ids": [
@@ -46,7 +46,7 @@
      "retires_on": "2026-08-09",
      "replacement": null,
      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
-     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09. Deprecation date from https://docs.ai21.com/docs/jamba-foundation-models#model-deprecation."
     },
     {
      "ids": [
@@ -56,7 +56,7 @@
      "retires_on": "2026-08-09",
      "replacement": null,
      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
-     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09. Deprecation date from https://docs.ai21.com/docs/jamba-foundation-models#model-deprecation."
     },
     {
      "ids": [
@@ -2118,7 +2118,8 @@
      "deprecated_on": null,
      "retires_on": "2027-06-01",
      "replacement": "coher-embed-v5-fast",
-     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere"
+     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere",
+     "notes": "Microsoft's page spells the replacement 'Coher-embed-v5-fast'; the model is cohere-embed-v5-fast."
     },
     {
      "ids": [
@@ -3634,7 +3635,7 @@
   {
    "provider": "fish-audio",
    "snapshot_date": "2026-12-10",
-   "source_url": "https://openrouter.ai/models",
+   "source_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
    "models": [
     {
      "ids": [
@@ -3643,8 +3644,20 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-31",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/fish-audio/s1"
+     "replacement": "s3-pro",
+     "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+     "redirects_to": "s3-pro"
+    },
+    {
+     "ids": [
+      "transcribe-1",
+      "fish-audio/transcribe-1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": "transcribe-2-pro",
+     "redirects_to": "transcribe-2-pro",
+     "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
     }
    ]
   },
@@ -4287,8 +4300,9 @@
      ],
      "deprecated_on": "2026-10-06",
      "retires_on": null,
-     "replacement": "gemini-nano-banana-2.1",
-     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026"
+     "replacement": "gemini-nano-banana-3",
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026",
+     "notes": "The changelog said gemini-nano-banana-2.1; the deprecations page (#nano-banana-models) now recommends gemini-nano-banana-3."
     }
    ]
   },
@@ -5397,17 +5411,52 @@
   {
    "provider": "nace-ai",
    "snapshot_date": "2026-12-10",
-   "source_url": "https://openrouter.ai/models",
+   "source_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
    "models": [
+    {
+     "ids": [
+      "drex-v1.1",
+      "nace-ai/drex-v1.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-09-28",
+     "replacement": "drex-max-v1.2",
+     "redirects_to": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+    },
+    {
+     "ids": [
+      "drex-v1.0",
+      "nace-ai/drex-v1.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-21",
+     "replacement": "drex-max-v1.2",
+     "redirects_to": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+    },
     {
      "ids": [
       "drex-v1.5",
       "nace-ai/drex-v1.5"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-15",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/nace-ai/drex-v1.5"
+     "retires_on": "2026-11-08",
+     "replacement": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
+     "redirects_to": "drex-max-v1.2",
+     "notes": "OpenRouter lists it until 2026-12-15, but Nace answers it with drex-max-v1.2 since this date."
+    },
+    {
+     "ids": [
+      "drex-max",
+      "nace-ai/drex-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-08",
+     "replacement": "drex-max-v1.2",
+     "redirects_to": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
     },
     {
      "ids": [
@@ -5415,9 +5464,22 @@
       "nace-ai/drex-v2.0"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-15",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
+     "retires_on": "2026-11-24",
+     "replacement": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
+     "redirects_to": "drex-max-v1.2",
+     "notes": "OpenRouter lists it until 2026-12-15, but Nace answers it with drex-max-v1.2 since this date."
+    },
+    {
+     "ids": [
+      "drex-max-v1.1",
+      "nace-ai/drex-max-v1.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-25",
+     "replacement": "drex-max-v1.2",
+     "redirects_to": "drex-max-v1.2",
+     "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
     }
    ]
   },
@@ -6567,7 +6629,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-11-27",
-     "replacement": null,
+     "replacement": "microsoft/mai-image-2.6",
      "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5",
      "notes": "No provider has served it since this date."
     },
@@ -6577,7 +6639,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-11-27",
-     "replacement": null,
+     "replacement": "microsoft/mai-image-2.6",
      "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5-pro",
      "notes": "No provider has served it since this date."
     },
@@ -6608,7 +6670,8 @@
      "deprecated_on": null,
      "retires_on": "2026-12-02",
      "replacement": null,
-     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905",
+     "notes": "No provider has served it since this date."
     },
     {
      "ids": [
@@ -10649,7 +10712,7 @@
      ],
      "deprecated_on": "2026-02-17",
      "retires_on": "2026-03-19",
-     "replacement": "gemini-2.5-flash-image",
+     "replacement": "imagen-4.0-generate-001",
      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
     },
     {
@@ -10945,7 +11008,8 @@
      "deprecated_on": "2026-05-28",
      "retires_on": "2026-07-17",
      "replacement": "gemini-3.1-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+     "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
     },
     {
      "ids": [
@@ -10953,8 +11017,9 @@
      ],
      "deprecated_on": "2026-05-28",
      "retires_on": "2026-07-17",
-     "replacement": "gemini-3.1-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+     "replacement": "gemini-3-pro-image",
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+     "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
     },
     {
      "ids": [

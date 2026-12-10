@@ -181,7 +181,7 @@
       ],
       "deprecated_on": "2026-02-17",
       "retires_on": "2026-03-19",
-      "replacement": "gemini-2.5-flash-image",
+      "replacement": "imagen-4.0-generate-001",
       "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
     },
     {
@@ -477,7 +477,8 @@
       "deprecated_on": "2026-05-28",
       "retires_on": "2026-07-17",
       "replacement": "gemini-3.1-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+      "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
     },
     {
       "ids": [
@@ -485,8 +486,9 @@
       ],
       "deprecated_on": "2026-05-28",
       "retires_on": "2026-07-17",
-      "replacement": "gemini-3.1-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+      "replacement": "gemini-3-pro-image",
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+      "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
     },
     {
       "ids": [

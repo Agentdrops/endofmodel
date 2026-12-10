@@ -97,6 +97,9 @@ PAGES = [
     ("upstage", "https://console.upstage.ai/docs/models/history", ".md"),
     ("upstage", "https://console.upstage.ai/docs/resources/changelog", ".md"),
     ("inclusionai", "https://developer.ant-ling.com/en/docs/models/deprecation", ""),
+    ("fish-audio", "https://docs.fish.audio/developer-guide/models-pricing/deprecations", ".md"),
+    ("liquid", "https://docs.liquid.ai/lfm/help/deprecations", ".md"),
+    ("nace-ai", "https://console.nace.ai/docs/drex/reference/models", ".md"),
 ]
 
 # Providers with a data file but no page of their own in PAGES, and why. Every other data file
@@ -104,10 +107,6 @@ PAGES = [
 COVERED_ELSEWHERE = {
     "openrouter": "synced from OpenRouter's public model API (scripts/sync/openrouter.py)",
     "microsoft": "Microsoft's own models (Phi, MAI) retire through Azure Foundry: the azure pages",
-    # Hosts with no deprecations page of their own; their dates come from OpenRouter's API.
-    "fish-audio": "no deprecations page; synced from OpenRouter's model API",
-    "liquid": "no deprecations page; synced from OpenRouter's model API",
-    "nace-ai": "no deprecations page; synced from OpenRouter's model API",
 }
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9._:@/-]{2,90}")
