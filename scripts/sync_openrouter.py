@@ -97,10 +97,14 @@ class Report:
     catalog_removed: list = field(default_factory=list)  # model IDs no longer listed
     catalog_size: int = 0
     catalog_blocked: str | None = None  # why the catalog change was not applied
+    list_refreshed: bool = False  # unchanged model list, date refreshed
 
     @property
     def has_changes(self) -> bool:
-        return bool(self.added or self.changed or self.catalog_added or self.catalog_removed)
+        # Any file written is a change, including a date-only refresh of the model list.
+        return bool(
+            self.added or self.changed or self.catalog_added or self.catalog_removed or self.files
+        )
 
     def to_markdown(self, today: date) -> str:
         out = [
@@ -159,6 +163,12 @@ class Report:
                     "OpenRouter today: " + _ids(self.catalog_removed)
                 )
             out.append("")
+        if self.list_refreshed:
+            out += [
+                "OpenRouter's model list is unchanged; its date was refreshed so endofmodel "
+                "keeps trusting it.",
+                "",
+            ]
         if self.files:
             out.append("Files updated: " + ", ".join(f"`{f}`" for f in self.files))
         if not (self.has_changes or self.curated or self.unlisted or self.unscheduled):
@@ -233,6 +243,7 @@ def sync_catalog(
             REFRESH_LIST_AFTER_DAYS
         )
         if stale:
+            report.list_refreshed = True
             doc["snapshot_date"] = today.isoformat()
             if path.name not in report.files:
                 report.files.append(path.name)

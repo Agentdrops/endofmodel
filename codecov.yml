@@ -1,0 +1,21 @@
+# Codecov: comment with project and patch coverage on every pull request.
+# Recipes: https://docs.codecov.com/docs/common-recipe-list
+coverage:
+  status:
+    project:
+      default:
+        target: auto # compare with the base commit
+        threshold: 1% # allow a small drop (flaky lines, refactors)
+        informational: true # report, never block a merge
+    patch:
+      default:
+        target: auto
+        informational: true
+
+comment:
+  layout: "diff, flags, files"
+  behavior: default
+  require_changes: false # post on every PR, even if coverage didn't change
+  require_base: false # post even before main has a coverage report
+  require_head: true # needs this PR's own report
+  hide_project_coverage: false # show project coverage, not just the diff

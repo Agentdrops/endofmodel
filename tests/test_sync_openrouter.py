@@ -234,4 +234,6 @@ def test_unchanged_model_list_date_is_refreshed_every_few_days(data_dir):
     assert listed_on() == TODAY.isoformat()
     report = sync_mod.sync(models, data_dir, date(2026, 6, 4))
     assert report.files == ["openrouter.json"] and listed_on() == "2026-06-04"
+    md = report.to_markdown(date(2026, 6, 4))
+    assert "date was refreshed" in md and "No changes." not in md
     assert sync_mod.REFRESH_LIST_AFTER_DAYS < 7
