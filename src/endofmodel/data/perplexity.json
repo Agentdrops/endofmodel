@@ -39,6 +39,15 @@
     },
     {
       "ids": [
+        "r1-1776"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-01",
+      "replacement": "sonar-reasoning-pro",
+      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "ids": [
         "sonar-reasoning"
       ],
       "deprecated_on": null,

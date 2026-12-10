@@ -6,6 +6,37 @@
   "models": [
     {
       "ids": [
+        "ling-1t",
+        "ring-1t"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-15",
+      "replacement": "ling-3.1-flash",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "ids": [
+        "ling-2.5-1t",
+        "ring-2.5-1t"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-30",
+      "replacement": "ling-3.1-flash",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "ids": [
+        "ling-2.6-1t",
+        "ring-2.6-1t",
+        "ling-2.6-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-15",
+      "replacement": "ling-3.1-flash",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "ids": [
         "ling-3.0-flash-vl",
         "inclusionai/ling-3.0-flash-vl"
       ],

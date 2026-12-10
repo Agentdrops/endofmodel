@@ -38,6 +38,15 @@
     },
     {
       "ids": [
+        "gte-rerank"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-30",
+      "replacement": null,
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
         "qwen3.8-max-preview"
       ],
       "deprecated_on": null,
@@ -184,11 +193,32 @@
     },
     {
       "ids": [
+        "codeqwen1.5-7b-chat",
+        "nlp-rag-rewrite-one",
+        "sensevoice-v1",
+        "gummy-realtime-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-10",
+      "replacement": null,
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
         "qwen4-max-preview"
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-25",
       "replacement": "qwen4-max",
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
+        "decision-model-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-14",
+      "replacement": null,
       "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -257,6 +287,17 @@
       "deprecated_on": "2026-11-30",
       "retires_on": "2027-03-01",
       "replacement": "qwen-audio-3.1-tts-flash",
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
+        "facechain-facedetect",
+        "shoemodel-v1",
+        "virtualmodel-v2"
+      ],
+      "deprecated_on": "2026-11-30",
+      "retires_on": "2027-03-01",
+      "replacement": "qwen-image-3.0",
       "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -453,12 +494,32 @@
     },
     {
       "ids": [
+        "text-embedding-async-v1",
+        "text-embedding-async-v2"
+      ],
+      "deprecated_on": "2026-11-30",
+      "retires_on": "2027-03-01",
+      "replacement": null,
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
         "text-embedding-v1",
         "text-embedding-v2"
       ],
       "deprecated_on": "2026-11-30",
       "retires_on": "2027-03-01",
       "replacement": "qwen3.7-text-embedding",
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
+        "video-style-transform",
+        "videoretalk"
+      ],
+      "deprecated_on": "2026-11-30",
+      "retires_on": "2027-03-01",
+      "replacement": "wan3.0-video",
       "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
