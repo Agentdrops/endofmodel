@@ -78,7 +78,7 @@ def test_dated_snapshot_is_not_a_redirect(events):
 
 
 def test_openrouter_base_url_is_detected(events):
-    llm = chat("openai/gpt-5", base_url="https://openrouter.ai/api/v1")
+    llm = chat("openai/gpt-4o-2024-05-13", base_url="https://openrouter.ai/api/v1")
     llm.invoke("hi", config={"callbacks": [EndOfModelCallbackHandler()]})
     assert events[0].status.provider == "openrouter"
     assert "via OpenRouter" in events[0].message
@@ -86,7 +86,7 @@ def test_openrouter_base_url_is_detected(events):
 
 def test_provider_override(events):
     handler = EndOfModelCallbackHandler(provider="openrouter")
-    chat("openai/gpt-5", base_url="https://my-proxy.example.com/v1").invoke(
+    chat("openai/gpt-4o-2024-05-13", base_url="https://my-proxy.example.com/v1").invoke(
         "hi", config={"callbacks": [handler]}
     )
     assert events[0].status.provider == "openrouter"

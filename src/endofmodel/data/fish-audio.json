@@ -1,0 +1,63 @@
+{
+  "$schema": "./schema.json",
+  "provider": "fish-audio",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+  "models": [
+    {
+      "ids": [
+        "s1",
+        "fish-audio/s1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "s3-pro",
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "redirects_to": "s3-pro"
+    },
+    {
+      "ids": [
+        "transcribe-1",
+        "fish-audio/transcribe-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "transcribe-2-pro",
+      "redirects_to": "transcribe-2-pro",
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+    },
+    {
+      "ids": [
+        "s2.1-pro-free",
+        "fish-audio/s2.1-pro-free"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "s3-pro-free",
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "notes": "Replaced by s3-pro-free, the free tier of S3 Pro; no date given."
+    },
+    {
+      "ids": [
+        "speech-1.6",
+        "fish-audio/speech-1.6"
+      ],
+      "deprecated_on": "2026-02-28",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "notes": "Fish Speech v1.6 deprecated on February 28, 2026; no retirement date given."
+    },
+    {
+      "ids": [
+        "speech-1.5",
+        "fish-audio/speech-1.5"
+      ],
+      "deprecated_on": "2026-02-28",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "notes": "Fish Speech v1.5 deprecated on February 28, 2026; no retirement date given."
+    }
+  ]
+}

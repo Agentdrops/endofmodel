@@ -141,6 +141,168 @@
     },
     {
       "ids": [
+        "gemini-2.0-flash-image-generation-preview"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-product-recontext-preview-06-30"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-2.0-edit-preview-0627"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-ingredients-preview"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-image-generation-preview"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "imagen-4.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-generate-preview-05-20"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "imagen-4.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-generate-preview-06-06"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "imagen-4.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-ultra-generate-preview-06-06"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "imagen-4.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-fast-generate-preview-05-20"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "imagen-4.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "virtual-try-on-preview-08-04"
+      ],
+      "deprecated_on": "2026-02-17",
+      "retires_on": "2026-03-19",
+      "replacement": "virtual-try-on-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+      "ids": [
+        "veo-3.0-generate-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-3.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-3.0-fast-generate-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-2.0-generate-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-2.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-2.0-generate-exp"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-2.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-001-preview-0815"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-2.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-001-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-2.0-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-3.1-generate-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-3.1-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
+        "veo-3.1-fast-generate-preview"
+      ],
+      "deprecated_on": "2026-03-03",
+      "retires_on": "2026-04-02",
+      "replacement": "veo-3.1-fast-generate-001",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+      "ids": [
         "claude-3-7-sonnet-20250219",
         "claude-3-7-sonnet"
       ],
@@ -175,74 +337,110 @@
         "imagegeneration-003",
         "imagegeneration-002"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "gemini-2.5-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026",
       "notes": "Written imagegeneration@00N."
     },
     {
       "ids": [
         "imagen-3.0-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "gemini-2.5-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "imagen-3.0-generate-002"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "gemini-2.5-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "imagen-4.0-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "gemini-2.5-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "imagen-4.0-ultra-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "gemini-2.5-flash-image",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "veo-2.0-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "veo-3.1-generate-001",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "veo-3.0-fast-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "veo-3.1-fast-generate-001",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
         "veo-3.0-generate-001"
       ],
-      "deprecated_on": null,
+      "deprecated_on": "2026-03-24",
       "retires_on": "2026-06-30",
       "replacement": "veo-3.1-generate-001",
-      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+      "ids": [
+        "imagen-4.0-fast-generate-001"
+      ],
+      "deprecated_on": "2026-03-24",
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+      "ids": [
+        "imagen-3.0-fast-generate-001"
+      ],
+      "deprecated_on": "2026-03-24",
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+      "ids": [
+        "imagen-3.0-capability-001"
+      ],
+      "deprecated_on": "2026-03-24",
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+      "ids": [
+        "imagen-3.0-capability-002"
+      ],
+      "deprecated_on": "2026-03-24",
+      "retires_on": "2026-06-30",
+      "replacement": "gemini-2.5-flash-image",
+      "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
       "ids": [
@@ -253,6 +451,62 @@
       "retires_on": "2026-07-05",
       "replacement": null,
       "notes": "Anthropic's API retired it on 2026-02-19."
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-lite-preview-09-2025"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-09",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_09_2026"
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-lite-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-09",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_09_2026"
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-image-preview"
+      ],
+      "deprecated_on": "2026-05-28",
+      "retires_on": "2026-07-17",
+      "replacement": "gemini-3.1-flash-image",
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+      "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
+    },
+    {
+      "ids": [
+        "gemini-3-pro-image-preview"
+      ],
+      "deprecated_on": "2026-05-28",
+      "retires_on": "2026-07-17",
+      "replacement": "gemini-3-pro-image",
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026",
+      "notes": "Replacement from the deprecation table of May 28, 2026 on the same page."
+    },
+    {
+      "ids": [
+        "xai/grok-4.1-fast-reasoning"
+      ],
+      "deprecated_on": "2026-07-08",
+      "retires_on": "2026-08-20",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_08_2026"
+    },
+    {
+      "ids": [
+        "xai/grok-4.1-fast-non-reasoning"
+      ],
+      "deprecated_on": "2026-07-08",
+      "retires_on": "2026-08-20",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_08_2026"
     },
     {
       "ids": [
@@ -528,6 +782,36 @@
       "retires_on": "2026-10-21",
       "replacement": null,
       "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-02-28",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/haiku-4-5",
+      "notes": "Date from the model card (\"Retirement Date: February 28, 2027\"); the partner-models deprecations page doesn't list it."
+    },
+    {
+      "ids": [
+        "virtual-try-on-001"
+      ],
+      "deprecated_on": "2026-09-14",
+      "retires_on": "2027-03-15",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/vto/virtual-try-on-001",
+      "notes": "Date from the model card. Google says the listed retirement date is for support in the Gemini platform and the model may stay available on the Gemini API."
+    },
+    {
+      "ids": [
+        "gemini-omni-flash-preview"
+      ],
+      "deprecated_on": "2026-11-06",
+      "retires_on": null,
+      "replacement": "gemini-omni-1.2-flash",
+      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/omni-flash-preview"
     }
   ]
 }

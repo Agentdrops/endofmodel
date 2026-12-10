@@ -107,9 +107,10 @@ class Entry:
     redirects_to: str | None
     notice_url: str
     snapshot_date: date
+    retirement_note: str | None = None  # shown to users; see schema.json
 
 
-def _d(value: str | None) -> date | None:
+def _parse_date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
@@ -120,12 +121,13 @@ def _parse(doc: dict) -> Iterator[Entry]:
         yield Entry(
             provider=provider,
             ids=tuple(m["ids"]),
-            deprecated_on=_d(m.get("deprecated_on")),
-            retires_on=_d(m.get("retires_on")),
+            deprecated_on=_parse_date(m.get("deprecated_on")),
+            retires_on=_parse_date(m.get("retires_on")),
             replacement=m.get("replacement"),
             redirects_to=m.get("redirects_to"),
             notice_url=m.get("notice_url") or doc["source_url"],
             snapshot_date=snap,
+            retirement_note=m.get("retirement_note"),
         )
 
 
@@ -152,7 +154,8 @@ class Registry:
         self.info = info  # where the data came from (bundled or downloaded)
         self._by_id: dict[tuple, Entry] = {}
         self.entries: list[Entry] = []
-        # Providers that list their active models too: provider -> (ID shape, active IDs).
+        # Providers that list their active models too:
+        # provider -> (ID shape, active IDs, date of that list).
         self._tracked: dict[str, tuple] = {}
         # Every model OpenRouter serves (base IDs), from openrouter.json's "active" list.
         self._openrouter_listed: set = set()
@@ -160,7 +163,7 @@ class Registry:
         for doc in docs:
             if doc.get("provider") == OPENROUTER and doc.get("active"):
                 self._openrouter_listed = {m.lower() for m in doc["active"]}
-                self._openrouter_listed_on = _d(doc.get("snapshot_date"))
+                self._openrouter_listed_on = _parse_date(doc.get("snapshot_date"))
             if doc.get("id_pattern") and "active" in doc:
                 provider = doc["provider"]
                 active = set()
@@ -169,7 +172,7 @@ class Registry:
                     active.add(model_id)
                     active.update(_active_aliases(provider, model_id))
                 pattern = re.compile(doc["id_pattern"], re.IGNORECASE)
-                self._tracked[provider] = (pattern, active, _d(doc.get("snapshot_date")))
+                self._tracked[provider] = (pattern, active, _parse_date(doc.get("snapshot_date")))
             for e in _parse(doc):
                 self.entries.append(e)
                 for model_id in e.ids:
@@ -234,13 +237,11 @@ class Registry:
         provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
         full = _openrouter_id(model)
         if provider == OPENROUTER:
-            # Called through OpenRouter: its own schedule first, then the model author's
-            # (OpenRouter can't keep serving a model its author has shut down).
+            # Called through OpenRouter: only OpenRouter's own schedule counts, like any
+            # platform. It often keeps serving a model through another host after the
+            # author retires it (openai/gpt-5 stays on Azure after OpenAI's 2026-12-11).
             hit = self._by_id.get((OPENROUTER, full))
-            if hit:
-                return self._with_author_replacement(hit, full)
-            name, hint = normalize(full)
-            provider = _PROVIDER_ALIASES.get(hint or "", hint)
+            return self._with_author_replacement(hit, full) if hit else None
         if provider:
             # A host's own IDs can carry another author's prefix (Groq's "qwen/qwen3-32b").
             hit = self._by_id.get((provider, name)) or self._by_id.get(

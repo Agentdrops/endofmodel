@@ -280,7 +280,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-02-13",
-      "replacement": "gpt-4o-mini",
+      "replacement": "gpt-35-turbo-0125",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -289,7 +289,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2025-02-13",
-      "replacement": "gpt-4o-mini",
+      "replacement": "gpt-35-turbo-0125",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -1884,8 +1884,9 @@
       ],
       "deprecated_on": null,
       "retires_on": "2027-06-01",
-      "replacement": "coher-embed-v5-fast",
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere"
+      "replacement": "cohere-embed-v5-fast",
+      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere",
+      "notes": "Microsoft's page spells the replacement 'Coher-embed-v5-fast' (a typo); the model ID is cohere-embed-v5-fast."
     },
     {
       "ids": [
@@ -2514,50 +2515,10 @@
     },
     {
       "ids": [
-        "fw-glm-5"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-06-02",
-      "replacement": null,
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-      "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-      "ids": [
-        "fw-glm-5.1"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-08-07",
-      "replacement": null,
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-      "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-      "ids": [
-        "fw-glm-5.2"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-10-08",
-      "replacement": "fw-glm-5.3",
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-      "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-      "ids": [
         "fw-glm-5.2-fast"
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-29",
-      "replacement": null,
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-      "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-      "ids": [
-        "fw-inkling"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-09-25",
       "replacement": null,
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
       "notes": "Fireworks on Azure, pay-per-token."

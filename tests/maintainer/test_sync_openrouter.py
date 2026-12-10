@@ -1,18 +1,10 @@
-import importlib.util
 import json
-import sys
 from datetime import date
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location(
-    "sync_openrouter", ROOT / "scripts/sync_openrouter.py"
-)
-sync_mod = importlib.util.module_from_spec(_spec)
-sys.modules["sync_openrouter"] = sync_mod  # dataclasses need the module registered
-_spec.loader.exec_module(sync_mod)
+from scripts.common import ROOT
+from scripts.sync import openrouter as sync_mod
 
 TODAY = date(2026, 6, 1)
 
@@ -237,3 +229,83 @@ def test_unchanged_model_list_date_is_refreshed_every_few_days(data_dir):
     md = report.to_markdown(date(2026, 6, 4))
     assert "date was refreshed" in md and "No changes." not in md
     assert sync_mod.REFRESH_LIST_AFTER_DAYS < 7  # every weekly run refreshes it
+
+
+def test_date_kept_only_when_every_endpoint_leaves(data_dir):
+    # Retirements are per platform: openai/gpt-5 stays on OpenRouter through Azure after
+    # OpenAI's endpoint goes, so OpenRouter itself isn't retiring it.
+    pages = {
+        "openai/gpt-5": [None, "2026-12-11"],  # one provider stays
+        "openai/o3": ["2026-12-11", "2026-12-11"],  # every provider leaves
+        "mistralai/mistral-old": None,  # page unreadable: trust the API
+    }
+    models = [
+        m("openai/gpt-5", "2026-12-11"),
+        m("openai/o3", "2026-12-11"),
+        m("mistralai/mistral-old", "2026-09-30"),
+    ]
+    report = sync_mod.sync(models, data_dir, TODAY, endpoints=pages.get)
+    ours = {e["ids"][0]: e["retires_on"] for e in read(data_dir, "openrouter")["models"]}
+    assert ours == {"openai/o3": "2026-12-11", "mistralai/mistral-old": "2026-09-30"}
+    assert report.partly_leaving == [("openai/gpt-5", "2026-12-11")]
+    assert "only some providers leave" in report.to_markdown(TODAY)
+
+
+def test_endpoint_dates_reads_escaped_page_data(monkeypatch):
+    page = (
+        r"{\"deprecation_date\":null,\"variant_deprecation_date\":\"2026-01-01\"},"
+        r"{\"x\":1,\"deprecation_date\":\"2026-12-11T13:00:00.000Z\"}"
+    )
+    monkeypatch.setattr(sync_mod, "http_get", lambda url: (page, "text/html"))
+    assert sync_mod.endpoint_dates("openai/gpt-5") == [None, "2026-12-11"]
+
+    def offline(url):
+        raise OSError("down")
+
+    monkeypatch.setattr(sync_mod, "http_get", offline)
+    assert sync_mod.endpoint_dates("openai/gpt-5") is None
+
+
+def test_openrouter_retires_on_the_last_endpoint_date():
+    report = sync_mod.Report()
+    found = {("liquid", "liquid", "d1"): "2026-12-11"}
+    pages = {"liquid/d1": ["2026-12-11", "2027-01-31"]}.get
+    schedule, partly = sync_mod.openrouter_schedule(found, pages, report)
+    assert schedule == {("liquid", "d1"): "2027-01-31"} and not partly
+
+
+def test_partly_leaving_keeps_the_author_date_and_clears_openrouters(data_dir):
+    # A date recorded before the endpoint check existed must go from openrouter.json, while
+    # the author's own file (generated from OpenRouter) keeps the API date.
+    (data_dir / "openrouter.json").write_text(
+        sync_mod.dump(
+            {
+                "provider": "openrouter",
+                "snapshot_date": "2026-01-01",
+                "source_url": sync_mod.SOURCE_URL,
+                "models": [
+                    {
+                        "ids": ["acme/model-x"],
+                        "deprecated_on": None,
+                        "retires_on": "2026-12-11",
+                        "replacement": None,
+                        "notice_url": "https://openrouter.ai/acme/model-x",
+                    }
+                ],
+            }
+        )
+    )
+    models = [m("acme/model-x", "2026-12-11")]
+    report = sync_mod.sync(
+        models, data_dir, TODAY, endpoints={"acme/model-x": [None, "2026-12-11"]}.get
+    )
+    assert not report.catalog_blocked, report.catalog_blocked
+    assert [e["ids"] for e in read(data_dir, "openrouter")["models"]] == []
+    assert read(data_dir, "acme")["models"][0]["retires_on"] == "2026-12-11"
+    assert report.cleared == [("openrouter", "acme/model-x", "2026-12-11")]
+    assert "Removed: dates that no longer apply" in report.to_markdown(TODAY)
+
+
+def test_partly_leaving_alone_is_not_reported_as_no_changes():
+    report = sync_mod.Report(partly_leaving=[("acme/model-x", "2026-12-11")])
+    assert "No changes." not in report.to_markdown(TODAY)

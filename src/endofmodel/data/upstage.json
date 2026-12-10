@@ -2,87 +2,16 @@
   "$schema": "./schema.json",
   "provider": "upstage",
   "snapshot_date": "2026-12-10",
-  "source_url": "https://openrouter.ai/models",
+  "source_url": "https://console.upstage.ai/docs/models/history",
   "models": [
     {
       "ids": [
-        "solar-mini-4",
-        "solar-mini4",
-        "upstage/solar-mini4"
+        "solar-mini-ja-250123",
+        "solar-mini-ja-240612"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-03",
+      "retires_on": "2025-04-10",
       "replacement": "solar-mini-4-5",
-      "redirects_to": "solar-mini-4-5",
-      "notice_url": "https://console.upstage.ai/docs/models/history",
-      "notes": "From 2026-12-03 (KST) the solar-mini-4 and solar-mini4 aliases point to solar-mini-4-5."
-    },
-    {
-      "ids": [
-        "solar-mini-4-260922",
-        "solar-mini4-260922"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-12-30",
-      "replacement": "solar-mini-4-5",
-      "notice_url": "https://console.upstage.ai/docs/models/history",
-      "notes": "Fully deprecated 2026-12-30 (KST); requests return an error after that date."
-    },
-    {
-      "ids": [
-        "solar-mini-4-5-preview"
-      ],
-      "deprecated_on": "2026-12-03",
-      "retires_on": "2026-12-03",
-      "replacement": "solar-mini-4-5",
-      "redirects_to": "solar-mini-4-5",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-      "ids": [
-        "solar-open2"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-08-12",
-      "replacement": null,
-      "notice_url": "https://console.upstage.ai/docs/models/history",
-      "notes": "Closed beta; API serving ended 2026-08-12. Open weights remain on Hugging Face."
-    },
-    {
-      "ids": [
-        "solar-pro3-260323",
-        "solar-pro2-251215"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-10-30",
-      "replacement": "solar-pro-4",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-      "ids": [
-        "solar-pro3-260126"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-04-30",
-      "replacement": "solar-pro-4",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-      "ids": [
-        "solar-pro2-250909"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2025-12-29",
-      "replacement": "solar-pro-4",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-      "ids": [
-        "solar-pro2-250710"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2025-10-14",
-      "replacement": "solar-pro-4",
       "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -105,13 +34,68 @@
     },
     {
       "ids": [
-        "solar-pro-241126"
+        "solar-pro2-250710"
       ],
       "deprecated_on": null,
-      "retires_on": null,
+      "retires_on": "2025-10-14",
       "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "groundedness-check-240502",
+        "solar-1-mini-groundedness-check"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-21",
+      "replacement": null,
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-pro2-250909"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-29",
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-pro3-260126"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-30",
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-pro2-fast"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-03",
+      "replacement": null,
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "ids": [
+        "solar-pro3-rngd"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-03",
+      "replacement": null,
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "ids": [
+        "solar-open2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-12",
+      "replacement": null,
       "notice_url": "https://console.upstage.ai/docs/models/history",
-      "notes": "Upstage lists it as deprecated with no date."
+      "notes": "Closed beta; API serving ended 2026-08-12. Open weights remain on Hugging Face."
     },
     {
       "ids": [
@@ -125,12 +109,86 @@
     },
     {
       "ids": [
-        "solar-mini-ja-250123",
-        "solar-mini-ja-240612"
+        "solar-pro3-260323",
+        "solar-pro2-251215"
       ],
       "deprecated_on": null,
-      "retires_on": "2025-04-10",
+      "retires_on": "2026-10-30",
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-pro3",
+        "solar-pro2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-30",
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+      "notes": "Support ended for these aliases and all of their versions."
+    },
+    {
+      "ids": [
+        "solar-mini",
+        "syn"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-30",
       "replacement": "solar-mini-4-5",
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+      "notes": "Support ended for these aliases and all of their versions."
+    },
+    {
+      "ids": [
+        "solar-mini-4",
+        "solar-mini4",
+        "upstage/solar-mini4"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-03",
+      "replacement": "solar-mini-4-5",
+      "redirects_to": "solar-mini-4-5",
+      "notice_url": "https://console.upstage.ai/docs/models/history",
+      "notes": "From 2026-12-03 (KST) the solar-mini-4 and solar-mini4 aliases point to solar-mini-4-5."
+    },
+    {
+      "ids": [
+        "solar-mini-4-5-preview"
+      ],
+      "deprecated_on": "2026-12-03",
+      "retires_on": "2026-12-03",
+      "replacement": "solar-mini-4-5",
+      "redirects_to": "solar-mini-4-5",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-mini-4-260922",
+        "solar-mini4-260922"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-30",
+      "replacement": "solar-mini-4-5",
+      "notice_url": "https://console.upstage.ai/docs/models/history",
+      "notes": "Fully deprecated 2026-12-30 (KST); requests return an error after that date."
+    },
+    {
+      "ids": [
+        "solar-embedding-1-large-passage"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "solar-embedding-2-passage",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "solar-embedding-1-large-query"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "solar-embedding-2-query",
       "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -146,20 +204,213 @@
     },
     {
       "ids": [
-        "solar-embedding-1-large-query"
+        "solar-pro-241126"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-31",
-      "replacement": "solar-embedding-2-query",
+      "retires_on": null,
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history",
+      "notes": "Upstage lists it as deprecated with no date."
+    },
+    {
+      "ids": [
+        "document-parse-260630"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-02",
+      "replacement": "document-parse",
       "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
       "ids": [
-        "solar-embedding-1-large-passage"
+        "document-parse-260128"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-31",
-      "replacement": "solar-embedding-2-passage",
+      "retires_on": "2026-10-12",
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-parse-251217"
+      ],
+      "deprecated_on": "2026-07-31",
+      "retires_on": null,
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-parse-250618"
+      ],
+      "deprecated_on": "2026-02-26",
+      "retires_on": null,
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-parse-250508",
+        "document-parse-250404"
+      ],
+      "deprecated_on": "2025-09-05",
+      "retires_on": null,
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-parse-250116"
+      ],
+      "deprecated_on": "2025-05-15",
+      "retires_on": null,
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-parse-240910",
+        "layout-analysis-0.3.1",
+        "layout-analysis-0.3.0",
+        "layout-analysis-0.2.1",
+        "layout-analysis-0.2.0",
+        "layout-analyzer-0.1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "document-parse",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "information-extract-260904"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-14",
+      "replacement": "information-extract",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "information-extract-260610",
+        "information-extract-260304"
+      ],
+      "deprecated_on": "2026-10-06",
+      "retires_on": null,
+      "replacement": "information-extract",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "information-extract-260114"
+      ],
+      "deprecated_on": "2026-06-16",
+      "retires_on": null,
+      "replacement": "information-extract",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "information-extract-250930",
+        "information-extract-250804"
+      ],
+      "deprecated_on": "2026-02-18",
+      "retires_on": null,
+      "replacement": "information-extract",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "information-extract-250630",
+        "information-extract-250529"
+      ],
+      "deprecated_on": "2025-09-05",
+      "retires_on": null,
+      "replacement": "information-extract",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-classify-260904"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-14",
+      "replacement": "document-classify",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-classify-260304",
+        "document-classify-260114"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "document-classify",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "document-classify-250830"
+      ],
+      "deprecated_on": "2026-02-26",
+      "retires_on": null,
+      "replacement": "document-classify",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "air-waybill-extraction-250415",
+        "air-waybill-extraction-4.1.6",
+        "bill-of-lading-and-shipping-request-extraction-250415",
+        "bill-of-lading-and-shipping-request-extraction-4.1.6",
+        "commercial-invoice-and-packing-list-extraction-250415",
+        "commercial-invoice-and-packing-list-extraction-4.1.6",
+        "kr-export-declaration-certificate-extraction-250415",
+        "kr-export-declaration-certificate-extraction-4.1.6",
+        "receipt-extraction-3.2.0",
+        "receipt-extractor-1.0.0"
+      ],
+      "deprecated_on": "2026-05-06",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "ocr-260630"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-02",
+      "replacement": "ocr",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "ocr-250904"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-12",
+      "replacement": "ocr",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "ocr-2.2.1"
+      ],
+      "deprecated_on": "2025-10-13",
+      "retires_on": null,
+      "replacement": "ocr",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "ocr-2.1.1",
+        "ocr-2.1.0",
+        "ocr-1.0.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "ocr",
       "notice_url": "https://console.upstage.ai/docs/models/history"
     }
   ]

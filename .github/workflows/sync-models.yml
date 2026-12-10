@@ -6,11 +6,11 @@ name: Sync model data
 #   1. OpenRouter's public model list (expiry dates for the providers it serves). A response
 #      where too many models vanished at once is refused: nothing is written, and the PR
 #      is held.
-#   2. Every provider's official deprecation page with tables (scripts/sync_pages.py):
+#   2. Every provider's official deprecation page with tables (scripts/sync/pages.py):
 #      new deprecated models are added and changed retirement dates updated, as for
 #      OpenRouter. A page that disagrees with most of our data (its layout changed) writes
 #      nothing, and the PR is held.
-#   3. Every official page, including changelogs written as prose (scripts/page_watch.py):
+#   3. Every official page, including changelogs written as prose (scripts/sources/watch.py):
 #      model IDs and dates that appeared or disappeared since last week. Report only.
 #   4. Cross-check with deprecations.info, LiteLLM's model file and models.dev (report only:
 #      possibly missing models, dates that differ).
@@ -55,29 +55,29 @@ jobs:
       - name: Sync from OpenRouter
         id: openrouter
         run: >
-          python scripts/sync_openrouter.py --report "$RUNNER_TEMP/openrouter.md"
+          python -m scripts.sync.openrouter --report "$RUNNER_TEMP/openrouter.md"
           --github-output
 
       - name: Sync from every provider's official deprecation page (no API keys)
         id: pages
         run: >
-          python scripts/sync_pages.py --report "$RUNNER_TEMP/pages-sync.md"
+          python -m scripts.sync.pages --report "$RUNNER_TEMP/pages-sync.md"
           --github-output
 
       - name: Watch the official pages for anything else that changed
-        run: python scripts/page_watch.py --report "$RUNNER_TEMP/pages.md"
+        run: python -m scripts.sources.watch --report "$RUNNER_TEMP/pages.md"
 
       - name: Cross-check with deprecations.info, LiteLLM and models.dev
-        run: python scripts/crosscheck.py --report "$RUNNER_TEMP/crosscheck.md"
+        run: python -m scripts.checks.crosscheck --report "$RUNNER_TEMP/crosscheck.md"
 
       - name: Safety rules
         id: guard
         run: >
-          python scripts/data_guard.py --base-dir "$RUNNER_TEMP/base-data"
+          python -m scripts.checks.guard --base-dir "$RUNNER_TEMP/base-data"
           --report "$RUNNER_TEMP/guard.md" --github-output
 
       - name: Rebuild the published registry (what installed copies download)
-        run: python scripts/build_registry.py
+        run: python -m scripts.build_registry
 
       - name: Write the PR body and job summary
         if: always()
@@ -103,8 +103,8 @@ jobs:
           add-paths: |
             src/endofmodel/data/*.json
             registry/v1/*.json
-            .github/page-watch.json
-            .github/providers-seen.json
+            .github/state/page-watch.json
+            .github/state/providers-seen.json
           commit-message: "chore(registry): weekly model data sync"
           # HOLD when the safety rules flag a change, OpenRouter's response was refused, or an
           # official page disagrees with most of our data (its layout probably changed).

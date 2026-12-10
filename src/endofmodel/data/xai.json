@@ -122,6 +122,19 @@
       "retires_on": null,
       "replacement": "grok-voice-3.0",
       "notice_url": "https://docs.x.ai/developers/release-notes"
+    },
+    {
+      "ids": [
+        "grok-4",
+        "grok-4-fast",
+        "grok-4-1-fast"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://web.archive.org/web/20260512072425/https://docs.x.ai/developers/models",
+      "notes": "Named in the May 2026 retirement banner on xAI's models page; the live pages list only the dated IDs, whose requests redirect to grok-4.3 (docs.x.ai/developers/migration/may-15-retirement).",
+      "redirects_to": "grok-4.3"
     }
   ]
 }

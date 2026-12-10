@@ -54,6 +54,7 @@ include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # the maintainer tools in scripts/ are imported as a package
 asyncio_mode = "auto"
 filterwarnings = ["ignore::endofmodel.EndOfModelWarning"]
 

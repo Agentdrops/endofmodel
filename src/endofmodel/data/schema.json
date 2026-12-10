@@ -43,7 +43,11 @@
             "description": "Set only when the provider states that requests are silently routed to another model after retirement."
           },
           "notice_url": {"type": "string", "format": "uri"},
-          "notes": {"type": "string"}
+          "retirement_note": {
+            "type": "string",
+            "description": "Shown to users with the status: what the provider says about a retirement it hasn't dated yet (e.g. 'Moonshot plans to retire all K2 models by the end of December 2026')."
+          },
+          "notes": {"type": "string", "description": "For maintainers; not shown to users."}
         }
       }
     }

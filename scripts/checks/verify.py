@@ -17,9 +17,9 @@ Each entry ends up as one of:
 
 It never changes data. Usage::
 
-    python scripts/verify_data.py                     # every provider
-    python scripts/verify_data.py --provider openai   # one provider
-    python scripts/verify_data.py --report verify.md --json verify.json
+    python -m scripts.checks.verify                     # every provider
+    python -m scripts.checks.verify --provider openai   # one provider
+    python -m scripts.checks.verify --report verify.md --json verify.json
 """
 
 from __future__ import annotations
@@ -28,27 +28,22 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
+from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import date
 from html import unescape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+from scripts.common import DATA_DIR, http_get
+from scripts.sources.tables import parse_dates
 
-from page_tables import parse_dates  # noqa: E402
-
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
-OPENROUTER_API = "https://openrouter.ai/api/v1/models"
-UA = {"User-Agent": "endofmodel-verify"}
+# The bare URL lists only models with text output.
+OPENROUTER_API = "https://openrouter.ai/api/v1/models?output_modalities=all"
 _cache: dict = {}
 
 
 def _get(url: str) -> tuple[str, str]:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=40) as resp:  # noqa: S310 (official https pages)
-        return resp.read().decode("utf-8", errors="replace"), resp.headers.get("Content-Type", "")
+    return http_get(url, timeout=40)
 
 
 def fetch_page(url: str, markdown: bool = True) -> str:
@@ -202,7 +197,7 @@ def _flat(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def check_entry(provider: str, entry: dict, page: str, page_blocks: list, url: str) -> Result:
+def check_entry(provider: str, entry: dict, page_blocks: list, url: str) -> Result:
     """``ok`` needs a block, smallest first, that holds the ID and every date of the entry.
 
     A block doesn't count if it contains a smaller block (the ID's own table row, list item
@@ -343,7 +338,7 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
                     )
                 )
                 continue
-            res = check_entry(provider, entry, page, _blocks(page), url)
+            res = check_entry(provider, entry, _blocks(page), url)
             if res.status not in ("ok", "no-date"):
                 res = _recheck_on_html(provider, entry, page, url) or res
             results.append(res)
@@ -369,7 +364,7 @@ def _recheck_on_html(provider: str, entry: dict, page: str, url: str) -> Result 
         return None
     if html_page == page:
         return None
-    res = check_entry(provider, entry, html_page, _blocks(html_page), url)
+    res = check_entry(provider, entry, _blocks(html_page), url)
     if res.status not in ("ok", "no-date"):
         return None
     res.detail = "HTML page (its Markdown copy differs): " + res.detail
@@ -377,7 +372,6 @@ def _recheck_on_html(provider: str, entry: dict, page: str, url: str) -> Result 
 
 
 def markdown(results: list) -> str:
-    from collections import Counter
 
     counts = Counter(r.status for r in results)
     out = [

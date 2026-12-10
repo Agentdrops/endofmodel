@@ -60,7 +60,8 @@
     },
     {
       "ids": [
-        "accounts/fireworks/models/glm-5p2"
+        "accounts/fireworks/models/glm-5p2",
+        "accounts/fireworks/routers/glm-5p2-fast"
       ],
       "deprecated_on": "2026-09-12",
       "retires_on": "2026-09-25",
@@ -119,6 +120,123 @@
       "deprecated_on": "2026-06-26",
       "retires_on": null,
       "replacement": "accounts/fireworks/models/qwen3p7-plus",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/inkling"
+      ],
+      "deprecated_on": "2026-10-19",
+      "retires_on": "2026-11-20",
+      "replacement": "accounts/fireworks/models/muse-spark-open",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/routers/kimi-k2p6-turbo"
+      ],
+      "deprecated_on": "2026-08-27",
+      "retires_on": "2026-08-27",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/routers/kimi-k2p6-fast"
+      ],
+      "deprecated_on": "2026-08-27",
+      "retires_on": "2026-08-27",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/deepseek-v4-flash"
+      ],
+      "deprecated_on": "2026-08-14",
+      "retires_on": null,
+      "replacement": "accounts/fireworks/models/deepseek-v4-flash-0731",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/minimax-m2p5"
+      ],
+      "deprecated_on": "2026-06-17",
+      "retires_on": null,
+      "replacement": "accounts/fireworks/models/minimax-m2p7",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/deepseek-v3p1"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/deepseek-v3p2"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/glm-4p7"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/glm-5p1",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/glm-5"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/glm-5p1",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/qwen3-8b"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/gpt-oss-20b",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/qwen3-vl-30b-a3b-thinking"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/qwen3-vl-30b-a3b-instruct"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/kimi-k2p6",
+      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "ids": [
+        "accounts/fireworks/models/llama-v3p3-70b-instruct"
+      ],
+      "deprecated_on": "2026-05-14",
+      "retires_on": "2026-05-14",
+      "replacement": "accounts/fireworks/models/gpt-oss-120b",
       "notice_url": "https://docs.fireworks.ai/updates/changelog"
     }
   ]

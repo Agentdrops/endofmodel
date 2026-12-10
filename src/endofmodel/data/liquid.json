@@ -1,0 +1,41 @@
+{
+  "$schema": "./schema.json",
+  "provider": "liquid",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.liquid.ai/lfm/help/deprecations",
+  "models": [
+    {
+      "ids": [
+        "d1-ultra",
+        "liquid/d1-ultra"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "d1.2-ultra",
+      "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+      "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
+    },
+    {
+      "ids": [
+        "d1.1",
+        "liquid/d1.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "d1.2",
+      "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+      "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
+    },
+    {
+      "ids": [
+        "d1",
+        "liquid/d1"
+      ],
+      "deprecated_on": null,
+      "retires_on": null,
+      "replacement": "d1.2",
+      "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+      "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
+    }
+  ]
+}

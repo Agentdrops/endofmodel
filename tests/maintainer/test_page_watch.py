@@ -1,15 +1,9 @@
 """The weekly watch of official deprecation pages (no API keys)."""
 
-import importlib.util
 import json
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("page_watch", ROOT / "scripts/page_watch.py")
-page_watch = importlib.util.module_from_spec(spec)
-sys.modules["page_watch"] = page_watch
-spec.loader.exec_module(page_watch)
+from scripts.common import ROOT
+from scripts.sources import watch as page_watch
 
 PAGES = [("openai", "https://example.test/deprecations", ".md")]
 FILLER = "\n" + "Deprecations are announced on this page. " * 20

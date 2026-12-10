@@ -92,7 +92,8 @@
       "deprecated_on": "2025-03-17",
       "retires_on": "2025-03-24",
       "replacement": "deepseek-r1-distill-llama-70b",
-      "notice_url": "https://console.groq.com/docs/deprecations"
+      "notice_url": "https://console.groq.com/docs/deprecations",
+      "notes": "Groq's page lists it twice: shutdown 03/24/25 in the March 24 notice and 04/14/25 in the April 14 table. The earlier date is used."
     },
     {
       "ids": [

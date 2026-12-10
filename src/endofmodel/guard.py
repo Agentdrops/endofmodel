@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import unquote
 
-from .core import ModelStatus, Status, check
+from .core import GONE, ModelStatus, Status, check
 from .exceptions import (
     DeprecatedModelWarning,
     ModelNotFoundError,
@@ -183,7 +183,7 @@ def warn_if_deprecated(
     status = check(model, provider)
     if status.status is Status.DEPRECATED:
         _emit(Event("deprecated", model, status), once)
-    elif status.status in (Status.RETIRED, Status.REDIRECTED):
+    elif status.status in GONE:
         _emit(Event("retired", model, status), once)
     elif status.status is Status.UNKNOWN:
         _emit(Event("unknown", model, status), once)
@@ -197,7 +197,7 @@ def report_not_found(
     unless endofmodel already knows the model is retired (that was reported on the request).
     Returns the status if an event was emitted."""
     status = check(model, provider)
-    if status.status in (Status.RETIRED, Status.REDIRECTED):
+    if status.status in GONE:
         return None
     _emit(Event("not_found", model, status), once)
     return status
@@ -480,9 +480,7 @@ def translate_errors(model: str | None = None) -> Iterator[None]:
     """
     try:
         yield
-    except ModelRetiredError:
-        raise
-    except ModelNotFoundError:
+    except (ModelRetiredError, ModelNotFoundError):
         raise
     except Exception as exc:
         failed, provider = _failed_model(exc, model)

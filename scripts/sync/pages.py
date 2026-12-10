@@ -2,15 +2,15 @@
 """Sync model retirement dates from each provider's official deprecation page. No API keys.
 
 For every page in ``WRITE`` (pages with real tables), this reads each row's model ID,
-retirement date, deprecation date and replacement (``page_tables.py``) and updates the
-provider's data file the way ``sync_openrouter.py`` does for OpenRouter:
+retirement date, deprecation date and replacement (``scripts/sources/tables.py``) and updates the
+provider's data file the way ``scripts/sync/openrouter.py`` does for OpenRouter:
 
 * **New model** with a retirement date: added, with ``notice_url`` set to the page.
 * **Known model** whose retirement date on the page differs: ``retires_on`` updated. An
   empty ``deprecated_on`` or ``replacement`` is filled in. Hand-written fields stay.
 * Nothing is ever deleted.
 
-Safety, on top of ``data_guard.py`` (which holds the PR when a date moves earlier):
+Safety, on top of ``scripts/checks/guard.py`` (which holds the PR when a date moves earlier):
 
 * A model the page lists twice with different dates is left alone and reported, unless the
   page sets dates by region (Bedrock), where the earliest one counts.
@@ -23,34 +23,28 @@ Safety, on top of ``data_guard.py`` (which holds the PR when a date moves earlie
   model once its retirement is within ``ADD_WITHIN_DAYS``; rows marked "Active" never count.
 
 Changelog pages written as prose (Fireworks, Perplexity, xAI, DeepSeek) are not read here;
-``page_watch.py`` reports what changes on them.
+``scripts/sources/watch.py`` reports what changes on them.
 
 Usage::
 
-    python scripts/sync_pages.py --dry-run             # show what would change
-    python scripts/sync_pages.py --report pages-sync.md --github-output
+    python -m scripts.sync.pages --dry-run             # show what would change
+    python -m scripts.sync.pages --report pages-sync.md --github-output
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+from endofmodel.platforms import bedrock_id, vertex_id
+from scripts.common import DATA_DIR, dump, write_github_output
+from scripts.sources.tables import records
+from scripts.sources.watch import fetch
 
-from page_tables import records  # noqa: E402
-from page_watch import fetch  # noqa: E402
-
-from endofmodel.platforms import bedrock_id, vertex_id  # noqa: E402
-
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
 ADD_WITHIN_DAYS = 120
 MAX_DISAGREE = 0.20
 MIN_COMPARED = 5
@@ -288,10 +282,6 @@ def _hold_reason(rep: PageReport, plan: list) -> str:
     return ""
 
 
-def dump(doc: dict) -> str:
-    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
-
-
 def sync(data_dir=DATA_DIR, get=fetch, today=None, dry_run=False, pages=None) -> list:
     today = today or date.today()
     reports, docs, before = [], {}, {}
@@ -368,9 +358,8 @@ def main(argv: list | None = None) -> int:
     hold = any(r.held for r in reports)
     if hold:
         print("::warning::An official page could not be trusted this week; PR held.")
-    if args.github_output and os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-            fh.write(f"hold={'true' if hold else 'false'}\n")
+    if args.github_output:
+        write_github_output(bool(hold))
     return 0
 
 

@@ -95,7 +95,7 @@ Python 3.10 or newer.
 
 ```bash
 endofmodel check gpt-5-mini claude-opus-4-5     # several at once; aliases work
-endofmodel check anthropic/claude-opus-4.5 --provider openrouter
+endofmodel check openai/gpt-4o-2024-05-13 --provider openrouter
 endofmodel list --upcoming 30                    # everything retiring in the next 30 days
 endofmodel list --provider anthropic --json      # machine-readable
 ```
@@ -206,7 +206,9 @@ It works with any LangChain chat model (`ChatGroq`, `ChatMistralAI`, `AzureChatO
 
 **OpenRouter.** OpenRouter can retire a model on a different day than its author, so it has its
 own data. It's used automatically for calls to `openrouter.ai`, for `provider="openrouter"`, and
-for LiteLLM-style IDs like `openrouter/openai/gpt-5`:
+for LiteLLM-style IDs like `openrouter/openai/gpt-5`. Like every platform, only its own schedule
+counts: OpenRouter keeps serving `openai/gpt-5` through Azure after OpenAI retires `gpt-5`, so it
+warns when called directly but not through OpenRouter.
 
 ```python
 client = OpenAI(base_url="https://openrouter.ai/api/v1", http_client=endofmodel.http_client())

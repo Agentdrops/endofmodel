@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "bedrock",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
   "models": [
     {
@@ -82,6 +82,51 @@
       "retires_on": "2027-01-08",
       "replacement": null,
       "notes": "Regions: us-east-1, us-east-2, us-west-2. Public extended access from 2026-10-08."
+    },
+    {
+      "ids": [
+        "mistral.ministral-3-14b-instruct"
+      ],
+      "deprecated_on": "2026-10-25",
+      "retires_on": "2027-04-25",
+      "replacement": null,
+      "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-14b-3-0.html"
+    },
+    {
+      "ids": [
+        "mistral.ministral-3-8b-instruct"
+      ],
+      "deprecated_on": "2026-10-25",
+      "retires_on": "2027-04-25",
+      "replacement": null,
+      "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3-8b.html"
+    },
+    {
+      "ids": [
+        "mistral.ministral-3-3b-instruct"
+      ],
+      "deprecated_on": "2026-10-25",
+      "retires_on": "2027-04-25",
+      "replacement": null,
+      "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3b.html"
+    },
+    {
+      "ids": [
+        "moonshotai.kimi-k2.5"
+      ],
+      "deprecated_on": "2026-10-25",
+      "retires_on": "2027-04-25",
+      "replacement": null,
+      "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k2-5.html"
+    },
+    {
+      "ids": [
+        "zai.glm-5"
+      ],
+      "deprecated_on": "2026-10-25",
+      "retires_on": "2027-04-25",
+      "replacement": null,
+      "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5.html"
     },
     {
       "ids": [

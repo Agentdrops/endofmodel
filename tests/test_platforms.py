@@ -396,7 +396,7 @@ def test_id_two_hosts_schedule_differently_needs_the_host():
         ("deepseek/deepseek-reasoner", "deepseek", Status.RETIRED),
         ("llama-3.1-sonar-large-128k-online", "perplexity", Status.RETIRED),
         ("qwen2-72b-instruct", "qwen", Status.RETIRED),
-        ("jamba-large-1.5-2024-08", "ai21", Status.DEPRECATED),
+        ("jamba-large-1.5-2024-08", "ai21", Status.RETIRED),
     ],
 )
 def test_newest_providers(model, provider, status):
@@ -420,3 +420,22 @@ def test_azure_custom_deployment_names_are_not_typos(name):
 def test_azure_deployment_named_after_a_model_is_still_checked():
     assert check("azure/claude-sonnet-4-5", today=TODAY).status is not Status.ACTIVE
     assert check("azure/gpt-35-turbo-0613", today=TODAY).status is Status.RETIRED
+
+
+def test_retirement_is_per_platform():
+    # OpenAI retires gpt-5 on its API on 2026-12-11; OpenRouter keeps serving it through
+    # Azure, and Azure has its own date. Each platform only gets its own schedule.
+    day = date(2026, 12, 12)
+    assert check("gpt-5", "openai", today=day).status is Status.RETIRED
+    assert check("openai/gpt-5", "openrouter", today=day).is_ok
+    assert check("gpt-5", "azure", today=day).retires_on == date(2027, 2, 9)
+    # Every OpenRouter provider leaves o3 that day, so OpenRouter retires it too.
+    assert check("openai/o3", "openrouter", today=day).status is Status.RETIRED
+
+
+def test_undated_retirement_note_is_shown():
+    # Moonshot gives only "by the end of December 2026": no date, but users are told.
+    s = check("kimi-k2.6", "moonshot", today=date(2026, 12, 10))
+    assert s.status is Status.DEPRECATED and s.retires_on is None
+    assert "end of December 2026" in s.note
+    assert "no exact retirement date yet: Moonshot plans" in s.describe()

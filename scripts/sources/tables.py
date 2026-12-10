@@ -9,7 +9,7 @@ Pages without such tables (changelogs written as prose) yield nothing.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from html import unescape
 
@@ -162,11 +162,10 @@ def tables(text: str):
 
 # Which column is which, by header. A column holding the API ID ("API", "API endpoint", "Model
 # ID") wins over one holding a display name ("Model").
-_API_ID = re.compile(r"^(?:api(?: model name| endpoint)?|model id|api model name)$", re.I)
+_API_ID = re.compile(r"^(?:api(?: model name| endpoint)?|model id)$", re.I)
 _STATUS = re.compile(r"^(?:status|current state|state|lifecycle)$", re.I)
 _MODEL = re.compile(
-    r"^(?:model(?: id| name)?|api model name|deprecated model|affected model(?: or feature)?|"
-    r"original model|model id)$",
+    r"^(?:model(?: id| name)?|deprecated model|affected model(?: or feature)?|original model)$",
     re.I,
 )
 _RETIRE = re.compile(
@@ -184,7 +183,6 @@ class Record:
     retires_on: date | None
     deprecated_on: date | None = None
     replacement: str | None = None
-    row: dict = field(default_factory=dict)
     status: str = ""
 
 
@@ -288,7 +286,6 @@ def records(text: str, join_version: bool = False) -> list:
                     retires_on=min(retires) if retires else None,
                     deprecated_on=min(deprecated) if deprecated else None,
                     replacement=repl[0] if len(repl) == 1 else None,
-                    row=row,
                     status=row.get(status, "") if status else "",
                 )
             )
