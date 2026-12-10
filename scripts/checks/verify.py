@@ -176,8 +176,56 @@ _DATED_ID = re.compile(r"[a-z0-9._/]*[a-z][a-z0-9._/-]*-20\d\d-\d\d-\d\d\b", re.
 
 
 def _dates(text: str) -> set:
-    """The dates in ``text``, leaving out those that are part of a model ID."""
-    return set(parse_dates(_DATED_ID.sub(" ", text)))
+    """The dates in ``text``, leaving out those that are part of a model ID.
+
+    A changelog entry under a dated heading ("## November 4, 2025", "**April 2024**") often
+    leaves the year out ("shut down on December 9th"): such a date is the first one on or
+    after the heading's, within a year of it. Only a date that opens the block counts as its
+    heading: a release date in a sentence ("launched on January 1, 2025") anchors nothing."""
+    text = _DATED_ID.sub(" ", text)
+    found = set(parse_dates(text))
+    start = _heading_date(text)
+    if start:
+        for m in _NO_YEAR.finditer(text):
+            month_no = _MONTHS.index(m[1].lower()[:3]) + 1
+            for year in (start.year, start.year + 1):
+                try:
+                    d = date(year, month_no, int(m[2]))
+                except ValueError:  # February 29 in a year that has none: try the next
+                    continue
+                if d >= start:
+                    found.add(d)
+                    break
+    return found
+
+
+def _heading_date(text: str) -> date | None:
+    """The date ``text`` opens with, after heading or bold markers or "Date:": "## November
+    4, 2025", "**April 2024**" (its first day), "## Date: 2026-09-10"."""
+    head = text[_HEADING_START.match(text).end() :]
+    full = _FULL_DATE.match(head)
+    if full and parse_dates(full[0]):
+        return parse_dates(full[0])[0]
+    month = _MONTH_YEAR.match(head)
+    if month:
+        return date(int(month[2]), _MONTHS.index(month[1].lower()[:3]) + 1, 1)
+    return None
+
+
+# What may come before a heading's date: Markdown heading or bold markers, "Date:".
+_HEADING_START = re.compile(r"(?i)\s*(?:[#*>|-]+\s*)*(?:date:\s*)?")
+# A full date: "2026-09-10", "November 4, 2025", "4 November 2025".
+_FULL_DATE = re.compile(
+    r"(?i)\d{4}-\d{2}-\d{2}|[a-z]{3,9}\.?,? \d{1,2}(?:st|nd|rd|th)?,? \d{4}"
+    r"|\d{1,2}(?:st|nd|rd|th)? [a-z]{3,9},? \d{4}"
+)
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+# "**April 2024**": a changelog heading that names only the month.
+_MONTH_YEAR = re.compile(r"(?i)\b(" + "|".join(_MONTHS) + r")[a-z]* (20\d\d)\b")
+# "December 9th", "May 14": a month and day with no year after them.
+_NO_YEAR = re.compile(
+    r"(?i)\b(" + "|".join(_MONTHS) + r")[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b(?!,? ?\d{4})"
+)
 
 
 # "Release date: August 22, 2024", "launched on 2024-08-22": when a model came out, not a

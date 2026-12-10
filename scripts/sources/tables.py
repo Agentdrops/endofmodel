@@ -29,16 +29,18 @@ _MONTHS = [
 ]
 _ISO = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)\b")
 _LONG = re.compile(
-    r"\b(" + "|".join(m[:3] for m in _MONTHS) + r")[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)\b"
+    r"\b(" + "|".join(m[:3] for m in _MONTHS) + r")[a-z]*\.?,? "
+    r"(\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)\b"
 )
 _US_NUMERIC = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\b")  # Groq: 09/21/26
 _DAY_FIRST = re.compile(
-    r"\b(\d{1,2}) (" + "|".join(m[:3] for m in _MONTHS) + r")[a-z]*,? (20\d\d)\b"
+    r"\b(\d{1,2})(?:st|nd|rd|th)? (" + "|".join(m[:3] for m in _MONTHS) + r")[a-z]*,? (20\d\d)\b"
 )
 
 
 def parse_dates(text: str) -> list:
-    """Every full date in ``text`` (ISO, "March 3, 2027" or "3 March 2027"), in order."""
+    """Every full date in ``text`` (ISO, "March 3, 2027", "February, 28th, 2026" or
+    "3 March 2027"), in order."""
     found = []
     low = text.lower()
     for m in _ISO.finditer(low):
