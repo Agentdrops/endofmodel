@@ -15,5 +15,8 @@ import sys
 from pathlib import Path
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")
-if _SRC not in sys.path:
+if not sys.path or sys.path[0] != _SRC:
+    # First, even if it is already further down: an installed endofmodel must not win.
+    if _SRC in sys.path:
+        sys.path.remove(_SRC)
     sys.path.insert(0, _SRC)

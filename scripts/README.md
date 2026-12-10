@@ -1,7 +1,9 @@
 # Maintainer tools
 
 Everything that keeps `src/endofmodel/data/` current. None of it ships with the package.
-Run each tool as a module from the repository root; every one takes `--help`.
+Run each tool as a module from the repository root; the sync, source and check tools and
+`build_registry` take `--help`. The image renderer takes positional arguments instead:
+`python scripts/docs/render_images.py . docs/assets`.
 
 ```
 scripts/

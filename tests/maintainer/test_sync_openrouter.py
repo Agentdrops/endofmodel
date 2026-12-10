@@ -264,3 +264,48 @@ def test_endpoint_dates_reads_escaped_page_data(monkeypatch):
 
     monkeypatch.setattr(sync_mod, "http_get", offline)
     assert sync_mod.endpoint_dates("openai/gpt-5") is None
+
+
+def test_openrouter_retires_on_the_last_endpoint_date():
+    report = sync_mod.Report()
+    found = {("liquid", "liquid", "d1"): "2026-12-11"}
+    pages = {"liquid/d1": ["2026-12-11", "2027-01-31"]}.get
+    schedule, partly = sync_mod.openrouter_schedule(found, pages, report)
+    assert schedule == {("liquid", "d1"): "2027-01-31"} and not partly
+
+
+def test_partly_leaving_keeps_the_author_date_and_clears_openrouters(data_dir):
+    # A date recorded before the endpoint check existed must go from openrouter.json, while
+    # the author's own file (generated from OpenRouter) keeps the API date.
+    (data_dir / "openrouter.json").write_text(
+        sync_mod.dump(
+            {
+                "provider": "openrouter",
+                "snapshot_date": "2026-01-01",
+                "source_url": sync_mod.SOURCE_URL,
+                "models": [
+                    {
+                        "ids": ["acme/model-x"],
+                        "deprecated_on": None,
+                        "retires_on": "2026-12-11",
+                        "replacement": None,
+                        "notice_url": "https://openrouter.ai/acme/model-x",
+                    }
+                ],
+            }
+        )
+    )
+    models = [m("acme/model-x", "2026-12-11")]
+    report = sync_mod.sync(
+        models, data_dir, TODAY, endpoints={"acme/model-x": [None, "2026-12-11"]}.get
+    )
+    assert not report.catalog_blocked, report.catalog_blocked
+    assert [e["ids"] for e in read(data_dir, "openrouter")["models"]] == []
+    assert read(data_dir, "acme")["models"][0]["retires_on"] == "2026-12-11"
+    assert report.cleared == [("openrouter", "acme/model-x", "2026-12-11")]
+    assert "Removed: dates that no longer apply" in report.to_markdown(TODAY)
+
+
+def test_partly_leaving_alone_is_not_reported_as_no_changes():
+    report = sync_mod.Report(partly_leaving=[("acme/model-x", "2026-12-11")])
+    assert "No changes." not in report.to_markdown(TODAY)

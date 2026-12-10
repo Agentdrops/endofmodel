@@ -98,12 +98,18 @@ class Report:
     list_refreshed: bool = False  # unchanged model list, date refreshed
     # (openrouter_id, date): only some providers leave on that date; OpenRouter keeps serving it
     partly_leaving: list = field(default_factory=list)
+    cleared: list = field(default_factory=list)  # (provider, id, date) date removed
 
     @property
     def has_changes(self) -> bool:
         # Any file written is a change, including a date-only refresh of the model list.
         return bool(
-            self.added or self.changed or self.catalog_added or self.catalog_removed or self.files
+            self.added
+            or self.changed
+            or self.cleared
+            or self.catalog_added
+            or self.catalog_removed
+            or self.files
         )
 
     def to_markdown(self, today: date) -> str:
@@ -156,6 +162,11 @@ class Report:
             "| OpenRouter model | Date some providers leave |",
             self.partly_leaving,
         )
+        table(
+            "Removed: dates that no longer apply (only some providers leave)",
+            "| Provider | Model | Was |",
+            self.cleared,
+        )
         if self.catalog_blocked:
             out += ["### HOLD: OpenRouter's model list not applied", "", self.catalog_blocked, ""]
         elif self.catalog_added or self.catalog_removed:
@@ -176,7 +187,13 @@ class Report:
             ]
         if self.files:
             out.append("Files updated: " + ", ".join(f"`{f}`" for f in self.files))
-        if not (self.has_changes or self.curated or self.unlisted or self.unscheduled):
+        if not (
+            self.has_changes
+            or self.curated
+            or self.unlisted
+            or self.unscheduled
+            or self.partly_leaving
+        ):
             out.append("No changes.")
         return "\n".join(out).rstrip() + "\n"
 
@@ -364,9 +381,17 @@ def _ids_for(provider: str, prefix: str, bare: str) -> list:
 
 
 def _sync_provider(
-    provider: str, listed: dict, data_dir: Path, today: date, report: Report, write: bool
+    provider: str,
+    listed: dict,
+    data_dir: Path,
+    today: date,
+    report: Report,
+    write: bool,
+    clear: set = frozenset(),
 ) -> None:
-    """``listed`` maps ``(prefix, bare_id) -> expiration_date | None`` for this provider."""
+    """``listed`` maps ``(prefix, bare_id) -> expiration_date | None`` for this provider.
+    Entries for the ``(prefix, bare_id)`` keys in ``clear`` are removed: the date they
+    record no longer applies (see :func:`openrouter_schedule`)."""
     doc = load(provider, data_dir) or {
         "$schema": "./schema.json",
         "provider": provider,
@@ -387,6 +412,10 @@ def _sync_provider(
         ids = _ids_for(provider, prefix, bare)
         label = ids[0]
         entry = next((by_id[i] for i in ids if i in by_id), None)
+        if entry is not None and (prefix, bare) in clear:
+            doc["models"].remove(entry)
+            report.cleared.append((provider, label, entry.get("retires_on")))
+            continue
         if entry is None:
             if not exp:
                 continue  # healthy model, nothing to record
@@ -414,10 +443,10 @@ def _sync_provider(
             if e.get("retires_on") and e["retires_on"] > today.isoformat():
                 report.unlisted.append((provider, e["ids"][0], e["retires_on"]))
 
-    if not doc["models"]:
-        return
-    doc["models"].sort(key=_sort_key)
     path = data_dir / f"{provider}.json"
+    if not doc["models"] and not path.exists():
+        return  # nothing to record, and no file to update
+    doc["models"].sort(key=_sort_key)
     before = path.read_text(encoding="utf-8") if path.exists() else None
     if (
         before is not None
@@ -465,16 +494,27 @@ def endpoint_dates(openrouter_id: str) -> list | None:
     return [None if v == "null" else v.lstrip('\\"') for v in found] or None
 
 
-def keep_whole_model_dates(found: dict, still_served, report: Report) -> None:
-    """Retirements are per platform: drop an OpenRouter date when some provider endpoint
-    has none, i.e. OpenRouter goes on serving the model after that date."""
-    for (provider, prefix, bare), exp in sorted(found.items()):
-        if not exp:
-            continue
-        dates = still_served(f"{prefix}/{bare}")
-        if dates and None in dates:
-            found[(provider, prefix, bare)] = None
+def openrouter_schedule(found: dict, endpoints, report: Report) -> tuple[dict, set]:
+    """OpenRouter's own retirement dates, ``{(prefix, bare): date | None}``, and the models
+    only some providers leave (their stored OpenRouter dates are to be removed).
+
+    Retirements are per platform. OpenRouter retires a model when its last provider leaves:
+    with every endpoint dated, that is the latest endpoint date; with one undated, OpenRouter
+    keeps serving it. Without ``endpoints``, or when a page can't be read, the API's
+    ``expiration_date`` is taken as is. The model authors' files keep the API date."""
+    schedule, partly = {}, set()
+    for (_provider, prefix, bare), exp in sorted(found.items()):
+        key = (prefix, bare)
+        dates = endpoints(f"{prefix}/{bare}") if exp and endpoints else None
+        if not dates:
+            schedule[key] = exp
+        elif None in dates:
+            schedule[key] = None
+            partly.add(key)
             report.partly_leaving.append((f"{prefix}/{bare}", exp))
+        else:
+            schedule[key] = max(dates + [exp])
+    return schedule, partly
 
 
 def sync(
@@ -494,14 +534,12 @@ def sync(
         report.catalog_blocked = blocked
         return report
     found = collect(models)
-    if endpoints:
-        keep_whole_model_dates(found, endpoints, report)
     _check_curated(found, data_dir, report)
 
     curated = set(CURATED.values()) | hand_curated(data_dir)
-    per_provider: dict = {OPENROUTER: {}}
+    schedule, partly = openrouter_schedule(found, endpoints, report)
+    per_provider: dict = {OPENROUTER: schedule}
     for (provider, prefix, bare), exp in found.items():
-        per_provider[OPENROUTER][(prefix, bare)] = exp
         if provider not in curated:
             per_provider.setdefault(provider, {})[(prefix, bare)] = exp
 
@@ -519,7 +557,8 @@ def sync(
             per_provider.setdefault(name, {})
 
     for provider in sorted(per_provider):
-        _sync_provider(provider, per_provider[provider], data_dir, today, report, write)
+        clear = partly if provider == OPENROUTER else set()
+        _sync_provider(provider, per_provider[provider], data_dir, today, report, write, clear)
     sync_catalog(models, data_dir, today, report, write)
     return report
 

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.3c2bec64",
+ "data_version": "2026-12-10.0705c0e1",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -2117,9 +2117,9 @@
      ],
      "deprecated_on": null,
      "retires_on": "2027-06-01",
-     "replacement": "coher-embed-v5-fast",
+     "replacement": "cohere-embed-v5-fast",
      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#cohere",
-     "notes": "Microsoft's page spells the replacement 'Coher-embed-v5-fast'; the model is cohere-embed-v5-fast."
+     "notes": "Microsoft's page spells the replacement 'Coher-embed-v5-fast' (a typo); the model ID is cohere-embed-v5-fast."
     },
     {
      "ids": [
@@ -4715,17 +4715,40 @@
   {
    "provider": "liquid",
    "snapshot_date": "2026-12-10",
-   "source_url": "https://openrouter.ai/models",
+   "source_url": "https://docs.liquid.ai/lfm/help/deprecations",
    "models": [
     {
      "ids": [
-      "d1.2-ultra",
-      "liquid/d1.2-ultra"
+      "d1-ultra",
+      "liquid/d1-ultra"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-11",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/liquid/d1.2-ultra"
+     "retires_on": null,
+     "replacement": "d1.2-ultra",
+     "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+     "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
+    },
+    {
+     "ids": [
+      "d1.1",
+      "liquid/d1.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "d1.2",
+     "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+     "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
+    },
+    {
+     "ids": [
+      "d1",
+      "liquid/d1"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "d1.2",
+     "notice_url": "https://docs.liquid.ai/lfm/help/deprecations#deprecated-api-models",
+     "notes": "Still served on the Liquid API but no longer updated; no retirement date announced."
     }
    ]
   },
@@ -11446,7 +11469,8 @@
      "retires_on": "2026-05-15",
      "replacement": "grok-4.3",
      "notice_url": "https://web.archive.org/web/20260512072425/https://docs.x.ai/developers/models",
-     "notes": "Named in the May 2026 retirement banner on xAI's models page; the live pages list only the dated IDs."
+     "notes": "Named in the May 2026 retirement banner on xAI's models page; the live pages list only the dated IDs, whose requests redirect to grok-4.3 (docs.x.ai/developers/migration/may-15-retirement).",
+     "redirects_to": "grok-4.3"
     }
    ]
   },

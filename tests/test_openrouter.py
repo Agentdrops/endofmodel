@@ -165,12 +165,17 @@ def test_anthropic_version_in_middle_of_id():
     assert check("anthropic/claude-test-3.5-haiku").status is Status.RETIRED
 
 
-def test_no_openrouter_date_means_no_warning_through_openrouter():
+def test_author_date_is_not_borrowed_through_openrouter():
+    # Anthropic retires claude-test-4.5 in 2999; OpenRouter has no date for it. Through
+    # OpenRouter it is neither deprecated nor retired. (It is UNKNOWN here only because
+    # the fixture's OpenRouter list doesn't include it.)
     for model, provider in [
         ("anthropic/claude-test-4.5", "openrouter"),
         ("openrouter/anthropic/claude-test-4.5", None),
     ]:
-        assert check(model, provider).retires_on is None, model
+        s = check(model, provider)
+        assert s.status not in (Status.DEPRECATED, Status.RETIRED, Status.REDIRECTED), model
+        assert s.provider == "openrouter" and s.retires_on is None, model
 
 
 def test_no_prefix_collisions_between_versions():

@@ -12,7 +12,8 @@ def test_shared_paths_exist():
 
 
 def test_every_tool_defaults_to_the_shared_paths():
-    assert anthropic.DATA_FILE.is_file()
-    assert watch.STATE.is_file() and crosscheck.SEEN.is_file()
+    assert anthropic.DATA_FILE.is_file() and anthropic.DATA_FILE.parent == common.DATA_DIR
+    for state in (watch.STATE, crosscheck.SEEN):
+        assert state.is_file() and state.parent == common.STATE_DIR, state
     for module in (openrouter, pages, watch, guard, verify):
         assert module.DATA_DIR == common.DATA_DIR
