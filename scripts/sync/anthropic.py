@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from scripts.common import DATA_DIR, get_json
+from scripts.common import DATA_DIR, dump, get_json
 
 API_URL = "https://api.anthropic.com/v1/models"
 API_VERSION = "2023-06-01"
@@ -163,10 +163,6 @@ def sync(doc: dict, models: list, today: date) -> Report:
     if report.changed:
         doc["snapshot_date"] = today.isoformat()
     return report
-
-
-def dump(doc: dict) -> str:
-    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
 def main(argv: list | None = None) -> int:

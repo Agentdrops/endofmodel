@@ -11,10 +11,10 @@ from dataclasses import replace
 from datetime import date
 
 from . import __version__, remote
-from .core import Status, check
+from .core import GONE, Status, check
 from .registry import get_registry
 from .report import to_github_annotations, to_sarif
-from .scan import Finding, gate, scan
+from .scan import Finding, gate, scan, sort_findings
 
 _ICON = {"retired": "✖", "critical": "!", "warn": "~", "unknown": "?", "info": "·"}
 
@@ -40,7 +40,7 @@ def cmd_check(args) -> int:
     else:
         for r in results:
             print(r.describe())
-    bad = any(r.status in (Status.RETIRED, Status.REDIRECTED) for r in results)
+    bad = any(r.status in GONE for r in results)
     return 1 if bad else 0
 
 
@@ -66,9 +66,7 @@ def _scan_paths(paths: list) -> list[Finding]:
             if key not in seen:
                 seen.add(key)
                 findings.append(f)
-    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
-    findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
-    return findings
+    return sort_findings(findings)
 
 
 def cmd_scan(args) -> int:

@@ -35,14 +35,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
 from endofmodel.platforms import bedrock_id, vertex_id
-from scripts.common import DATA_DIR
+from scripts.common import DATA_DIR, dump, write_github_output
 from scripts.sources.tables import records
 from scripts.sources.watch import fetch
 
@@ -253,10 +252,6 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
     return rep
 
 
-def dump(doc: dict) -> str:
-    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
-
-
 def sync(data_dir=DATA_DIR, get=fetch, today=None, dry_run=False, pages=None) -> list:
     today = today or date.today()
     reports, docs, before = [], {}, {}
@@ -333,9 +328,8 @@ def main(argv: list | None = None) -> int:
     hold = any(r.held for r in reports)
     if hold:
         print("::warning::An official page could not be trusted this week; PR held.")
-    if args.github_output and os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-            fh.write(f"hold={'true' if hold else 'false'}\n")
+    if args.github_output:
+        write_github_output(bool(hold))
     return 0
 
 

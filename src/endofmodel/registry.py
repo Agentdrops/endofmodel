@@ -109,7 +109,7 @@ class Entry:
     snapshot_date: date
 
 
-def _d(value: str | None) -> date | None:
+def _parse_date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
@@ -120,8 +120,8 @@ def _parse(doc: dict) -> Iterator[Entry]:
         yield Entry(
             provider=provider,
             ids=tuple(m["ids"]),
-            deprecated_on=_d(m.get("deprecated_on")),
-            retires_on=_d(m.get("retires_on")),
+            deprecated_on=_parse_date(m.get("deprecated_on")),
+            retires_on=_parse_date(m.get("retires_on")),
             replacement=m.get("replacement"),
             redirects_to=m.get("redirects_to"),
             notice_url=m.get("notice_url") or doc["source_url"],
@@ -152,7 +152,8 @@ class Registry:
         self.info = info  # where the data came from (bundled or downloaded)
         self._by_id: dict[tuple, Entry] = {}
         self.entries: list[Entry] = []
-        # Providers that list their active models too: provider -> (ID shape, active IDs).
+        # Providers that list their active models too:
+        # provider -> (ID shape, active IDs, date of that list).
         self._tracked: dict[str, tuple] = {}
         # Every model OpenRouter serves (base IDs), from openrouter.json's "active" list.
         self._openrouter_listed: set = set()
@@ -160,7 +161,7 @@ class Registry:
         for doc in docs:
             if doc.get("provider") == OPENROUTER and doc.get("active"):
                 self._openrouter_listed = {m.lower() for m in doc["active"]}
-                self._openrouter_listed_on = _d(doc.get("snapshot_date"))
+                self._openrouter_listed_on = _parse_date(doc.get("snapshot_date"))
             if doc.get("id_pattern") and "active" in doc:
                 provider = doc["provider"]
                 active = set()
@@ -169,7 +170,7 @@ class Registry:
                     active.add(model_id)
                     active.update(_active_aliases(provider, model_id))
                 pattern = re.compile(doc["id_pattern"], re.IGNORECASE)
-                self._tracked[provider] = (pattern, active, _d(doc.get("snapshot_date")))
+                self._tracked[provider] = (pattern, active, _parse_date(doc.get("snapshot_date")))
             for e in _parse(doc):
                 self.entries.append(e)
                 for model_id in e.ids:

@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from collections.abc import Iterable
@@ -46,7 +45,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from scripts.common import DATA_DIR, get_json
+from endofmodel.registry import derived_aliases
+from scripts.common import DATA_DIR, dump, get_json, write_github_output
 
 # The bare URL lists only models with text output.
 API_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
@@ -72,10 +72,6 @@ SKIP_PREFIXES = {"openrouter"}
 # Registry provider for "what OpenRouter itself will stop serving".
 OPENROUTER = "openrouter"
 
-# Mirrors endofmodel.registry.derived_aliases (this script stays stdlib-only).
-_SNAPSHOT_ALIAS_PROVIDERS = {"anthropic"}
-_DATED = re.compile(r"^(?P<base>.+)-\d{8}$")
-_VERSION_DASH = re.compile(r"(?<=\d)-(?=\d(?!\d))")
 
 _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
@@ -327,10 +323,6 @@ def load(provider: str, data_dir: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def dump(doc: dict) -> str:
-    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
-
-
 def _sort_key(entry: dict) -> tuple:
     return (entry.get("retires_on") or "9999-99-99", entry["ids"][0])
 
@@ -343,16 +335,11 @@ def _check_curated(found: dict, data_dir: Path, report: Report) -> None:
     indexes: dict = {}
     for provider in set(CURATED.values()):
         doc = load(provider, data_dir) or {"models": []}
-        idx = {}
-        for e in doc["models"]:
+        idx = {i.lower(): e.get("retires_on") for e in doc["models"] for i in e["ids"]}
+        for e in doc["models"]:  # undated aliases never override a listed ID
             for i in e["ids"]:
-                idx[i.lower()] = e.get("retires_on")
-        for e in doc["models"]:
-            for i in e["ids"]:
-                m = _DATED.match(i.lower())
-                if provider in _SNAPSHOT_ALIAS_PROVIDERS and m:
-                    for alias in (m["base"], _VERSION_DASH.sub(".", m["base"])):
-                        idx.setdefault(alias, e.get("retires_on"))
+                for alias in derived_aliases(provider, i):
+                    idx.setdefault(alias, e.get("retires_on"))
         indexes[provider] = idx
 
     for (provider, prefix, bare), exp in sorted(found.items()):
@@ -517,9 +504,8 @@ def main(argv: list | None = None) -> int:
     print(md)
     if report.catalog_blocked:
         print(f"::warning title=OpenRouter sync held::{report.catalog_blocked}")
-    if args.github_output and os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"hold={'true' if report.catalog_blocked else 'false'}\n")
+    if args.github_output:
+        write_github_output(bool(report.catalog_blocked))
     return 0
 
 

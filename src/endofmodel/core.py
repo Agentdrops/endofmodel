@@ -36,6 +36,10 @@ class Status(str, Enum):
     UNKNOWN = "unknown"  # shaped like a tracked provider's model, but on none of its lists
 
 
+# Past retirement: calls fail or silently go to another model.
+GONE = frozenset({Status.RETIRED, Status.REDIRECTED})
+
+
 @dataclass(frozen=True)
 class ModelStatus:
     model: str
@@ -173,7 +177,7 @@ def _check_platform(
             f"{author_provider}'s list of active or deprecated models; check it for a typo"
         )
     else:
-        when = "retired" if author.status in (Status.RETIRED, Status.REDIRECTED) else "deprecated"
+        when = "retired" if author.status in GONE else "deprecated"
         date_ = author.retires_on or author.deprecated_on
         note = (
             f"{author_provider} {when} {author_model}"
@@ -205,7 +209,7 @@ def assert_models_ok(
     problems = [
         r
         for r in results
-        if r.status in (Status.RETIRED, Status.REDIRECTED)
+        if r.status in GONE
         or (
             r.status is Status.DEPRECATED
             and r.days_left is not None

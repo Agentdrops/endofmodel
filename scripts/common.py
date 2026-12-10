@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import urllib.request
 from pathlib import Path
 
@@ -25,3 +26,16 @@ def http_get(url: str, *, timeout: float = 30, headers: dict | None = None) -> t
 def get_json(url: str, *, timeout: float = 30, headers: dict | None = None):
     """The parsed JSON body of a GET request."""
     return json.loads(http_get(url, timeout=timeout, headers=headers)[0])
+
+
+def dump(doc: dict) -> str:
+    """A data file's text, as every tool writes it (round-trips byte for byte)."""
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+def write_github_output(hold: bool) -> None:
+    """Tell the workflow whether to hold the PR (``hold=true|false``), when run in Actions."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as out:
+            out.write(f"hold={'true' if hold else 'false'}\n")

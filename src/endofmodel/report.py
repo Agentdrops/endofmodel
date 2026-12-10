@@ -7,7 +7,7 @@ setup at all: GitHub shows them inline in the PR's "Files changed" view.
 
 from __future__ import annotations
 
-from .core import Status
+from .core import GONE, Status
 from .scan import Finding, fails
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
@@ -44,7 +44,7 @@ _TITLE = {"retired-model": "Retired", "deprecated-model": "Deprecated", "unknown
 def rule_id(f: Finding) -> str:
     if f.status.status is Status.UNKNOWN:
         return "unknown-model"
-    retired = f.status.status in (Status.RETIRED, Status.REDIRECTED)
+    retired = f.status.status in GONE
     return "retired-model" if retired else "deprecated-model"
 
 

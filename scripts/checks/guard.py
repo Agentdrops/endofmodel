@@ -35,12 +35,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from scripts.common import DATA_DIR
+from scripts.common import DATA_DIR, write_github_output
 
 NOT_DATA = {"schema.json"}
 MAX_ACTIVE_DROP = 0.10
@@ -153,9 +152,8 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    if args.github_output and os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"hold={'true' if findings.hold else 'false'}\n")
+    if args.github_output:
+        write_github_output(bool(findings.hold))
     return 1 if (args.strict and findings.hold) else 0
 
 

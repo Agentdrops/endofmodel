@@ -28,6 +28,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import date
 from html import unescape
@@ -177,7 +178,7 @@ def _flat(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def check_entry(provider: str, entry: dict, page: str, page_blocks: list, url: str) -> Result:
+def check_entry(provider: str, entry: dict, page_blocks: list, url: str) -> Result:
     """``ok`` needs a block, smallest first, that holds the ID and every date of the entry.
 
     A block doesn't count if it contains a smaller block (the ID's own table row, list item
@@ -319,12 +320,11 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
             key = ("blocks", url)
             if key not in _cache:
                 _cache[key] = blocks(page)
-            results.append(check_entry(provider, entry, page, _cache[key], url))
+            results.append(check_entry(provider, entry, _cache[key], url))
     return results
 
 
 def markdown(results: list) -> str:
-    from collections import Counter
 
     counts = Counter(r.status for r in results)
     out = [

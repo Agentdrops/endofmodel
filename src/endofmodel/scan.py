@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from .core import ModelStatus, Status, check
+from .core import GONE, ModelStatus, Status, check
 from .platforms import SCAN_ID_PATTERNS, SCAN_PREFIX
 from .registry import get_registry
 
@@ -102,7 +102,7 @@ class Finding:
             return "info"
         if s.status is Status.UNKNOWN:
             return "unknown"
-        if s.status in (Status.RETIRED, Status.REDIRECTED):
+        if s.status in GONE:
             return "retired"
         if s.days_left is not None and s.days_left <= 30:
             return "critical"
@@ -197,8 +197,7 @@ def scan(
                     continue
                 rel = str(file.relative_to(root)) if root.is_dir() else str(file)
                 findings.append(Finding(rel, lineno, m.start(1) + 1, model, status, is_doc))
-    order = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
-    findings.sort(key=lambda f: (order[f.severity], f.path, f.line))
+    sort_findings(findings)
     return findings
 
 
@@ -208,7 +207,7 @@ def fails(finding: Finding, fail_under_days: int) -> bool:
     if finding.is_doc:
         return False
     s = finding.status
-    if s.status in (Status.RETIRED, Status.REDIRECTED):
+    if s.status in GONE:
         return True
     return s.days_left is not None and s.days_left <= fail_under_days
 
@@ -216,3 +215,12 @@ def fails(finding: Finding, fail_under_days: int) -> bool:
 def gate(findings: list[Finding], fail_under_days: int) -> bool:
     """True if the build should fail (see :func:`fails`)."""
     return any(fails(f, fail_under_days) for f in findings)
+
+
+SEVERITY_ORDER = {"retired": 0, "critical": 1, "warn": 2, "unknown": 3, "info": 4}
+
+
+def sort_findings(findings: list[Finding]) -> list[Finding]:
+    """Sort in place, worst first, then by file and line; returns the list."""
+    findings.sort(key=lambda f: (SEVERITY_ORDER[f.severity], f.path, f.line))
+    return findings
