@@ -15,7 +15,7 @@ scripts/
 │   └── anthropic.py    Anthropic's Models API (manual only, needs ANTHROPIC_API_KEY)
 ├── sources/            read official pages
 │   ├── tables.py       parse tables and dates out of Markdown / HTML pages
-│   └── watch.py        weekly diff of every official page (report only)
+│   └── watch.py        daily diff of every official page (report only)
 ├── checks/             never write data, only report
 │   ├── guard.py        safety rules that hold a suspicious bot update
 │   ├── crosscheck.py   compare with deprecations.info, LiteLLM and models.dev
@@ -33,6 +33,6 @@ scripts/
 | `python -m scripts.checks.crosscheck` | Compare with third-party model lists |
 | `python -m scripts.checks.guard --base-dir OLD` | Apply the safety rules to a data change |
 
-The weekly workflow (`.github/workflows/sync-models.yml`) runs the sync, watch, cross-check
-and guard steps and opens one bot PR. What it remembers between runs lives in
+The daily workflow (`.github/workflows/sync-models.yml`) runs the sync, watch, cross-check
+and guard steps and opens one bot PR, which merges itself unless it is held or needs review. What it remembers between runs lives in
 `.github/state/`. See [CONTRIBUTING.md](../CONTRIBUTING.md) for the rules each step follows.

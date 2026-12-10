@@ -114,7 +114,7 @@ class Report:
 
     def to_markdown(self, today: date) -> str:
         out = [
-            f"Weekly sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
+            f"Sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
             f"on {today.isoformat()}.",
             "",
             "> OpenRouter's `expiration_date` is when **OpenRouter** stops serving a model. "
@@ -452,7 +452,7 @@ def _sync_provider(
         before is not None
         and dump({**doc, "snapshot_date": json.loads(before)["snapshot_date"]}) == before
     ):
-        return  # no real change: don't bump snapshot_date, so no weekly churn
+        return  # no real change: don't bump snapshot_date, so no churn
     doc["snapshot_date"] = today.isoformat()
     report.files.append(path.name)
     if write:

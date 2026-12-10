@@ -1,7 +1,16 @@
 name: Sync model data
 
-# Weekly: check every source, and open (or update) a single PR. No API keys are needed.
-# Nothing is merged automatically.
+# Daily: check every source and, when anything changed, open (or update) a single PR. No API
+# keys are needed. The PR merges itself once the tests pass, unless a person has to look:
+#
+#   * HOLD (a draft PR): a safety rule below tripped, OpenRouter's response was refused, or
+#     an official page disagrees with most of our data.
+#   * REVIEW: an official page shows a model ID endofmodel has no entry for, which a person
+#     must add (step 3).
+#
+# Installed copies download the registry from main: the CLI, GitHub Action and pre-commit
+# hook pick up a merged sync on their next run (they check at most once a day); the library
+# and runtime guard only with ENDOFMODEL_AUTO_UPDATE=1 or endofmodel.refresh().
 #
 #   1. OpenRouter's public model list (expiry dates for the providers it serves). A response
 #      where too many models vanished at once is refused: nothing is written, and the PR
@@ -11,7 +20,7 @@ name: Sync model data
 #      OpenRouter. A page that disagrees with most of our data (its layout changed) writes
 #      nothing, and the PR is held.
 #   3. Every official page, including changelogs written as prose (scripts/sources/watch.py):
-#      model IDs and dates that appeared or disappeared since last week. Report only.
+#      model IDs and dates that appeared or disappeared since the last run. Report only.
 #   4. Cross-check with deprecations.info, LiteLLM's model file and models.dev (report only:
 #      possibly missing models, dates that differ).
 #   5. Safety rules: a model that disappeared, a retirement date that moved earlier, a
@@ -27,7 +36,7 @@ name: Sync model data
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+    - cron: "0 6 * * *" # every day, 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -65,7 +74,8 @@ jobs:
           --github-output
 
       - name: Watch the official pages for anything else that changed
-        run: python -m scripts.sources.watch --report "$RUNNER_TEMP/pages.md"
+        id: watch
+        run: python -m scripts.sources.watch --report "$RUNNER_TEMP/pages.md" --github-output
 
       - name: Cross-check with deprecations.info, LiteLLM and models.dev
         run: python -m scripts.checks.crosscheck --report "$RUNNER_TEMP/crosscheck.md"
@@ -94,10 +104,11 @@ jobs:
           pytest -q
 
       - name: Open or update PR
+        id: pr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
-          # Same branch as the old weekly workflow, so an open sync PR keeps being updated.
+          # The same branch every run, so an open sync PR keeps being updated.
           branch: bot/openrouter-sync
           delete-branch: true
           add-paths: |
@@ -105,16 +116,34 @@ jobs:
             registry/v1/*.json
             .github/state/page-watch.json
             .github/state/providers-seen.json
-          commit-message: "chore(registry): weekly model data sync"
+          commit-message: "chore(registry): daily model data sync"
           # HOLD when the safety rules flag a change, OpenRouter's response was refused, or an
           # official page disagrees with most of our data (its layout probably changed).
           title: >-
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
-            || steps.pages.outputs.hold == 'true') && 'HOLD: ' || '' }}chore(registry): weekly
-            model data sync
+            || steps.pages.outputs.hold == 'true') && 'HOLD: '
+            || (steps.watch.outputs.review == 'true' && 'REVIEW: ' || '') }}chore(registry):
+            daily model data sync
           # always-true also turns an open sync PR into a draft when a later run raises a
           # HOLD (plain true only applies when the PR is created).
           draft: >-
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
             || steps.pages.outputs.hold == 'true') && 'always-true' || 'false' }}
           body-path: ${{ runner.temp }}/sync-report.md
+
+      # Merge only a clean run: tests passed (the step above), nothing held, no new model
+      # for a person to add. The open sync PR is looked up by branch, not taken from the step
+      # above, so a PR whose merge failed on an earlier run (unchanged since: operation
+      # "none") is merged now. Each run rebuilds the branch from main, so its flags describe
+      # the whole PR. A PR left as a draft by an earlier HOLD is marked ready first.
+      - name: Merge the PR when nothing needs a person
+        if: >-
+          steps.guard.outputs.hold != 'true' && steps.openrouter.outputs.hold != 'true'
+          && steps.pages.outputs.hold != 'true' && steps.watch.outputs.review != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
+        run: |
+          PR=$(gh pr list --head bot/openrouter-sync --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ]; then echo "No open sync PR: nothing to merge."; exit 0; fi
+          gh pr ready "$PR" || true
+          gh pr merge "$PR" --squash --delete-branch

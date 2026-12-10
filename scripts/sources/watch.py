@@ -31,7 +31,7 @@ from html import unescape
 from pathlib import Path
 
 from endofmodel.registry import derived_aliases, normalize
-from scripts.common import DATA_DIR, STATE_DIR, http_get
+from scripts.common import DATA_DIR, STATE_DIR, http_get, write_github_output
 
 STATE = STATE_DIR / "page-watch.json"
 
@@ -219,14 +219,17 @@ def check(pages, state: dict, known: set, get=fetch):
             continue
         old = state.get(url)
         # Only what the report compares: anything that changes every run (a hash of the HTML,
-        # the date) would open a sync PR every week.
+        # the date) would open a sync PR every run.
         state[url] = {
             "provider": provider,
             "ids": sorted(ids),
             "dates": sorted(found_dates),
         }
         if old is None:
+            # No earlier snapshot to compare with: every ID on the page is new to the watch,
+            # so the ones endofmodel lacks still need a person.
             res.first = True
+            res.unknown = {i for i in ids if i not in known and normalize(i)[0] not in known}
             continue
         before_ids, before_dates = set(old.get("ids", [])), set(old.get("dates", []))
         res.new_ids = sorted(ids - before_ids)
@@ -271,6 +274,14 @@ def markdown(results) -> str:
             f"First snapshot recorded for {len(first)} page(s); changes show from next run.",
             "",
         ]
+        for r in first:
+            if r.unknown:
+                out.append(
+                    f"- {r.provider}: [{r.url}]({r.url}) names IDs endofmodel has no entry for: "
+                    + ", ".join(f"`{i}`" for i in sorted(r.unknown))
+                )
+        if any(r.unknown for r in first):
+            out.append("")
     if not (changed or failed or first):
         out += ["No changes since the last run.", ""]
     return "\n".join(out)
@@ -282,6 +293,12 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--report", type=Path, help="also write the report to this file")
     ap.add_argument("--no-save", action="store_true", help="don't update the state file")
+    ap.add_argument(
+        "--github-output",
+        action="store_true",
+        help="write review=true|false to $GITHUB_OUTPUT: true when a page shows a model ID "
+        "endofmodel has no entry for (a person must add it, so the PR isn't merged by itself)",
+    )
     args = ap.parse_args(argv)
 
     state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {}
@@ -293,6 +310,8 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.github_output:
+        write_github_output(any(r.unknown for r in results), "review")
     return 0
 
 

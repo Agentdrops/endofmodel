@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "endofmodel" / "data"  # the hand-curated provider files
 REGISTRY_DIR = ROOT / "registry"  # the published copy installed packages download
-STATE_DIR = ROOT / ".github" / "state"  # what the weekly sync remembers between runs
+STATE_DIR = ROOT / ".github" / "state"  # what the daily sync remembers between runs
 
 USER_AGENT = "endofmodel-maintainer (+https://github.com/Agentdrops/endofmodel)"
 
@@ -33,9 +33,10 @@ def dump(doc: dict) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-def write_github_output(hold: bool) -> None:
-    """Tell the workflow whether to hold the PR (``hold=true|false``), when run in Actions."""
+def write_github_output(flag: bool, name: str = "hold") -> None:
+    """Set a true/false step output for the workflow (``hold=true``: hold the PR), when run
+    in Actions."""
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
         with open(path, "a", encoding="utf-8") as out:
-            out.write(f"hold={'true' if hold else 'false'}\n")
+            out.write(f"{name}={'true' if flag else 'false'}\n")
