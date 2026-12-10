@@ -25,9 +25,10 @@ import re
 
 BEDROCK = "bedrock"
 VERTEX = "vertex"
+AZURE = "azure"
 # Platforms that run their own retirement schedule for other authors' models. Their data is
 # only consulted for IDs written the platform's way, never as a fallback for a bare model ID.
-PLATFORMS = frozenset({BEDROCK, VERTEX})
+PLATFORMS = frozenset({BEDROCK, VERTEX, AZURE})
 
 # Bedrock model vendors (the part before the first dot). Only these make an ID a Bedrock ID,
 # so ordinary dotted strings aren't mistaken for one.
@@ -203,3 +204,52 @@ def vertex_id(model: str, provider: str | None = None) -> tuple | None:
     if not name:
         return None
     return name, hint or _vertex_author(name), _VERTEX_AUTHOR_IDS.get(name, name)
+
+
+# --------------------------------------------------------------------------- Azure
+
+# Microsoft Foundry / Azure OpenAI: its own retirement schedule (learn.microsoft.com model
+# retirement schedule), which differs from the author's. Azure spells a few models its own way.
+_AZURE_AUTHOR_IDS = {"gpt-35-turbo": "gpt-3.5-turbo", "gpt-35-turbo-16k": "gpt-3.5-turbo-16k"}
+_OPENAI_SHAPE = re.compile(
+    r"(gpt-|o\d|chatgpt|codex|text-embedding|dall-e|whisper|tts|davinci|babbage|computer-use|sora)"
+)
+
+
+def _azure_author(name: str) -> tuple:
+    base = name
+    for azure_name, openai_name in _AZURE_AUTHOR_IDS.items():
+        if name == azure_name or name.startswith(azure_name + "-"):
+            base = openai_name + name[len(azure_name) :]
+            break
+    if _OPENAI_SHAPE.match(base):
+        return "openai", base
+    if base.startswith("claude-"):
+        return "anthropic", base
+    if base.startswith(("mistral", "codestral", "ministral", "magistral", "devstral")):
+        return "mistral", base
+    if base.startswith("grok-"):
+        return "xai", base
+    return None, None
+
+
+def azure_id(model: str, provider: str | None = None) -> tuple | None:
+    """``(azure_model_id, author_provider, author_model_id)`` for a model called through Azure
+    (``azure/...``, ``azure_ai/...`` or ``provider="azure"``); ``None`` otherwise.
+
+    Azure calls models by deployment names you choose. A deployment named after its model
+    (``azure/gpt-4o-2024-08-06``) is checked against Azure's schedule; any other name says
+    nothing about the model and is left alone.
+
+    >>> azure_id("azure/gpt-35-turbo-0613")
+    ('gpt-35-turbo-0613', 'openai', 'gpt-3.5-turbo-0613')
+    >>> azure_id("gpt-4o") is None
+    True
+    """
+    s = model.strip().lower()
+    is_azure = (provider or "").lower() in (AZURE, "azure_ai")
+    if s.startswith(("azure/", "azure_ai/")):
+        s, is_azure = s.split("/", 1)[1], True
+    if not is_azure or not s or "/" in s:
+        return None
+    return (s, *_azure_author(s))

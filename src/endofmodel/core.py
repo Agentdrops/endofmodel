@@ -8,7 +8,7 @@ from datetime import date
 from enum import Enum
 
 from .exceptions import ModelExpiringError
-from .platforms import BEDROCK, VERTEX, bedrock_author, bedrock_id, vertex_id
+from .platforms import AZURE, BEDROCK, VERTEX, azure_id, bedrock_author, bedrock_id, vertex_id
 from .registry import Entry, get_registry
 
 BEDROCK_LIFECYCLE_URL = (
@@ -17,10 +17,14 @@ BEDROCK_LIFECYCLE_URL = (
 VERTEX_LIFECYCLE_URL = (
     "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models"
 )
+AZURE_LIFECYCLE_URL = (
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+)
 # name, lifecycle page
 _PLATFORM_INFO = {
     BEDROCK: ("Amazon Bedrock", BEDROCK_LIFECYCLE_URL),
     VERTEX: ("Google Vertex AI", VERTEX_LIFECYCLE_URL),
+    AZURE: ("Microsoft Foundry (Azure)", AZURE_LIFECYCLE_URL),
 }
 
 
@@ -122,10 +126,13 @@ def check(model: str, provider: str | None = None, *, today: date | None = None)
     vertex = vertex_id(model, provider)
     if vertex is not None:
         return _check_platform(model, VERTEX, *vertex, today)
+    azure = azure_id(model, provider)
+    if azure is not None:
+        return _check_platform(model, AZURE, *azure, today)
     registry = get_registry()
     entry = registry.lookup(model, provider)
     if entry is None:
-        unknown_in = registry.unlisted_provider(model, provider)
+        unknown_in = registry.unlisted_provider(model, provider, today)
         if unknown_in:
             return ModelStatus(model=model, status=Status.UNKNOWN, provider=unknown_in)
         return ModelStatus(model=model, status=Status.ACTIVE, provider=provider)

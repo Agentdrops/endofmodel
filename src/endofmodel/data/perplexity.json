@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "provider": "perplexity",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.perplexity.ai/changelog/changelog",
+  "models": [
+    {
+      "ids": [
+        "pplx-7b-chat",
+        "pplx-7b-online"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-05-14",
+      "replacement": null,
+      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "ids": [
+        "llama-3-sonar-small-32k-online",
+        "llama-3-sonar-large-32k-online",
+        "llama-3-sonar-small-32k-chat",
+        "llama-3-sonar-large-32k-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-12",
+      "replacement": null,
+      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "ids": [
+        "llama-3.1-sonar-small-128k-online",
+        "llama-3.1-sonar-large-128k-online",
+        "llama-3.1-sonar-huge-128k-online"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-02-22",
+      "replacement": null,
+      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "ids": [
+        "sonar-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-15",
+      "replacement": "sonar-reasoning-pro",
+      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    }
+  ]
+}

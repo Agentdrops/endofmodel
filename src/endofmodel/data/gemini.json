@@ -407,6 +407,62 @@
       "deprecated_on": null,
       "retires_on": "2026-04-30",
       "replacement": "gemini-robotics-er-2-preview"
+    },
+    {
+      "ids": [
+        "gemini-4-argon"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-15",
+      "replacement": "gemini-4-carbon",
+      "redirects_to": "gemini-4-carbon",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations#gemini-4-models"
+    },
+    {
+      "ids": [
+        "lyria-realtime-exp"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-15",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations#lyria-preview-models",
+      "notes": "No automatic reroute: REST calls return 4xx and Live Music sessions fail."
+    },
+    {
+      "ids": [
+        "imagen-4.0-generate-preview-06-06"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-17",
+      "replacement": "gemini-nano-banana-3",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "imagen-4.0-ultra-generate-preview-06-06"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-17",
+      "replacement": "gemini-nano-banana-3",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "veo-3.0-generate-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-12",
+      "replacement": "gemini-omni-1.2-flash",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "veo-3.0-fast-generate-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-12",
+      "replacement": "gemini-omni-1.2-flash",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations"
     }
   ]
 }

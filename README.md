@@ -370,12 +370,20 @@ provider:
 
 | Provider | Source |
 |---|---|
-| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page. For Anthropic, the list of active models too. |
-| OpenRouter, Mistral, Z.ai, Moonshot, Microsoft, Upstage | Synced every week from OpenRouter's public model list. A bot opens a PR and a human reviews it before merging. |
+| OpenAI, Gemini, Mistral, Cohere, xAI, DeepSeek, Perplexity, AI21, Alibaba (Qwen, Wan) | Copied by hand from each provider's official deprecation page. |
+| Groq, Fireworks AI, Together AI | Copied by hand from each host's official deprecation page or changelog. Hosts retire models on their own dates, so use the host's prefix (`groq/...`, `fireworks_ai/...`, `together_ai/...`) or pass `provider=`. An ID two hosts retire on different dates is not guessed without one. |
+| Microsoft Foundry (Azure OpenAI) | Copied by hand from Microsoft's [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule). Azure sets its own dates. Use `azure/<model>-<version>` (or a deployment named after the model); other deployment names say nothing about the model and are left alone. |
+| Anthropic | Synced every day from Anthropic's Models API (lifecycle stage and dates), plus the list of active models. Replacements are added by hand from the deprecations page. |
+| OpenRouter | Synced every day from OpenRouter's public model API: every model it lists (an ID not on the list shows as unknown), plus expiry dates. Also Z.ai, Moonshot, Microsoft, Upstage and inclusionAI expiries. |
 | Amazon Bedrock | Copied by hand from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
-| Google Vertex AI (partner models) | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) page. Google sets its own dates for Claude on Vertex. |
+| Google Vertex AI | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) and [Gemini model versions](https://docs.cloud.google.com/gemini/platform/models/model-versions) pages. Google sets its own dates on Vertex, for Claude and Gemini alike. |
 
 Each entry links to the official notice, so you can always check the source.
+
+Synced data arrives as a bot PR that a human reviews before merging. Every sync is also
+cross-checked against [deprecations.info](https://deprecations.info) (models it lists that we
+don't, and dates that differ), and held as a draft PR marked HOLD if a model disappeared, a
+retirement date moved earlier, a provider lost entries, or a model list dropped sharply.
 
 ### Getting new data without upgrading
 

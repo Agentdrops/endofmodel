@@ -1,0 +1,2078 @@
+{
+  "$schema": "./schema.json",
+  "provider": "together",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.together.ai/docs/deprecations",
+  "models": [
+    {
+      "ids": [
+        "allenai-olmo-7b-twin-2t"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "allenai/olmo-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "allenai/olmo-7b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "austism/chronos-hermes-13b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-13b-instruct-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-13b-python-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-34b-instruct-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-34b-python-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-70b-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-70b-instruct-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-70b-python-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-7b-instruct-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "codellama/codellama-7b-python-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "cognitivecomputations/dolphin-2.5-mixtral-8x7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-coder-33b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "garage-baind/platypus2-70b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-2b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-7b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "hazyresearch/m2-bert-2k-retrieval-encoder-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "lmsys/vicuna-13b-v1.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "lmsys/vicuna-7b-v1.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-2-13b-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-2-70b-chat-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-2-7b-chat-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-2-7b-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3-8b-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3-70b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "microsoft/phi-2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mistral-7b-instruct-v0.1-json"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mistral-7b-instruct-v0.1-tools"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mixtral-8x22b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nexusflow/nexusraven-v2-13b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-capybara-7b-v1p9"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-2-mistral-7b-dpo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-2-mixtral-8x7b-sft"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-llama-2-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-llama2-13b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "open-orca/mistral-7b-openorca"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "openchat/openchat-3.5-1210"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "phind/phind-codellama-34b-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "prompthero/openjourney"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-0.5b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-0.5b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-1.8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-1.8b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-14b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-14b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-32b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-32b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-4b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-4b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-72b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-7b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "runwayml/stable-diffusion-v1-5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "sg161222/realistic_vision_v3.0_vae"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "snorkelai/snorkel-mistral-pairrm-dpo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "snowflake/snowflake-arctic-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "stabilityai/stable-diffusion-2-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "teknium/openhermes-2-mistral-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "teknium/openhermes-2p5-mistral-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer-codellama-34b-instruct-json"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer-codellama-34b-instruct-tools"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/alpaca-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/evo-1-131k-base"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/evo-1-8k-base"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/gpt-jt-moderation-6b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/llama-2-7b-32k"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/llama-2-7b-32k-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-7b-base"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-7b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-7b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-base-3b-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-chat-3b-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/redpajama-incite-instruct-3b-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/stripedhyena-hessian-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "undi95/remm-slerp-l2-13b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "undi95/toppy-m-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "wavymulder/analog-diffusion"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "whereisai/uae-large-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "wizardlm/wizardcoder-15b-v1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "wizardlm/wizardcoder-python-34b-v1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "wizardlm/wizardlm-13b-v1.2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zero-one-ai/yi-34b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zero-one-ai/yi-34b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zero-one-ai/yi-6b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-08-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/hermes-3-llama-3.1-405b-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-07",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-2-yi-34b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-07",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-110b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-29",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen1.5-72b-chat"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-29",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "bert-base-uncased"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "sentence-transformers/msmarco-bert-base-dot-v5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-guard-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-08",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3-70b-instruct-lite"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-11",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "databricks-dbrx-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwq-32b-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mistral-7b-v0.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-03-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3.1-8b-instruct-turbo-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-04",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-14",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-llama-3-2-1b-instruct-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-meta-llama-3-1-70b-instruct-turbo-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-meta-llama-3-1-8b-instruct-turbo-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-meta-llama-3-70b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-2-13b-chat-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "microsoft-wizardlm-2-8x22b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "upstage-solar-10-7b-instruct-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-04-24",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-llama-3-2-3b-instruct-turbo-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-05-16",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-meta-llama-3-8b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-05-16",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google-gemma-2-9b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google-gemma-2b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gryphe-mythomax-l2-13b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gryphe-mythomax-l2-13b-lite"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai-mixtral-8x22b-instruct-v0-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai-mixtral-8x7b-v0-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer-m2-bert-80m-2k-retrieval"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer-m2-bert-80m-8k-retrieval"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "whereisai-uae-large-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/arcee-blitz"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-07-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/caller"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-07-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/virtuoso-medium-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-07-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-canny"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-depth"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-redux"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1-distill-qwen-1.5b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-2-27b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama-llama-3-3-70b-instruct-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3-8b-chat-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.2-11b-vision-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.2-90b-vision-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-vision-free"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3-8b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nousresearch/nous-hermes-2-mixtral-8x7b-dpo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nvidia/llama-3.1-nemotron-70b-instruct-hf"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "perplexity-ai/r1-1776"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2-72b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2-vl-72b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2.5-14b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1-distill-llama-70b-free"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1-distill-qwen-14b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.3-70b-instruct-turbo-free"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mistral-7b-instruct-v0.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2.5-coder-32b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwq-32b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-13",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/coder-large"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-17",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/maestro-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-17",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee-ai/virtuoso-large"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-17",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "arcee_ai/arcee-spotlight"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-17",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepcogito/cogito-v2-preview-deepseek-671b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-19",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-schnell-free"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-23",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1-distill-llama-70b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-23",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3-70b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-23",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-guard-3-8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-12-23",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2.5-vl-72b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-01-05",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1-0528-tput"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-03",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "baai/bge-large-en-v1.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-4-scout-17b-16e-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3.1-405b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen-qwen2-5-14b-instruct-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2.5-72b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-235b-a22b-fp8-tput"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "salesforce/llama-rank-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/m2-bert-80m-32k-retrieval"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/refuel-llm-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "togethercomputer/refuel-llm-v2-small"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "alibaba-nlp/gte-modernbert-base"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "baai/bge-base-en-v1.5-vllm"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-dev"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-dev-lora"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-kontext-dev"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "marin-community/marin-8b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.2-3b-instruct-turbo-classifier"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-guard-3-11b-vision-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llamaguard-2-8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3.1-70b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/ministral-3-14b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nvidia/nvidia-nemotron-nano-9b-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-next-80b-a3b-thinking"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-vl-32b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-02-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.2-3b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3.1-8b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mixedbread-ai/mxbai-rerank-large-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2-instruct-0905"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2-thinking"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-06",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-4-maverick-17b-128e-instruct-fp8"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-31",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mistral-small-24b-instruct-2501"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-02",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-next-80b-a3b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-02",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zai-org/glm-4.5-air-fp8"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-02",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zai-org/glm-4.7"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-02",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "servicenow-ai/apriel-1.5-15b-thinker"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-03",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "servicenow-ai/apriel-1.6-15b-thinker"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-03",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/mixtral-8x7b-instruct-v0.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-16",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-235b-a22b-thinking-2507"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-16",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-vl-8b-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-16",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-r1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-14",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-v3.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-14",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-coder-next-fp8"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-14",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-21",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-krea-dev"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-coder-480b-a35b-instruct-fp8"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-04",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistralai/voxtral-mini-3b-2507"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-11",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zai-org/glm-5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3.5-397b-a17b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-06-29",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/meta-llama-3-8b-instruct-lite"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-10",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-235b-a22b-instruct-2507-tput"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-10",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "zai-org/glm-5.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-10",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-schnell"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-19",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2.6"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-19",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen2.5-7b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-19",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepcogito/cogito-v2-1-671b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-21",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-3n-e4b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-guard-4-12b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-25",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-v4-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2.7-code"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "pearl-ai/gemma-4-31b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-27",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "google/gemma-4-31b-it"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-15",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "intfloat/multilingual-e5-large-instruct"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-15",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "openai/gpt-oss-20b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-15",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "thinkingmachines/inkling-small"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-15",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-v4-flash-0731"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-3.3-70b-instruct-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-22",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3.8-2.4t-a95b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-04",
+      "replacement": "qwen/qwen3.7-max",
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "minimaxai/minimax-m3"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-07",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "canopylabs/orpheus-3b-0.1-ft"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-01",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-ai/deepseek-v4-pro-0813"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-09",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "openai/gpt-oss-120b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-09",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "thinkingmachines/inkling"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-09",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "together/tev1-4b-experimental"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-09",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "reflection/beam-1.0-501b-a23b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-18",
+      "replacement": "thinkingmachines/inkling-2-small",
+      "notice_url": "https://docs.together.ai/docs/deprecations"
+    }
+  ]
+}

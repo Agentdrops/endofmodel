@@ -39,7 +39,7 @@ from .exceptions import (
     RetiredModelWarning,
     UnknownModelWarning,
 )
-from .platforms import BEDROCK, PLATFORMS, VERTEX
+from .platforms import AZURE, BEDROCK, PLATFORMS, VERTEX
 from .registry import normalize
 
 logger = logging.getLogger("endofmodel")
@@ -50,7 +50,25 @@ _HOST_PROVIDER = {
     "claude.googleapis.com": "anthropic",  # Claude on Google Cloud (Anthropic managed)
     "generativelanguage.googleapis.com": "gemini",
     "openrouter.ai": "openrouter",
+    "api.mistral.ai": "mistral",
+    "api.groq.com": "groq",
+    "api.fireworks.ai": "fireworks",
+    "api.cohere.com": "cohere",
+    "api.cohere.ai": "cohere",
+    "api.x.ai": "xai",
+    "api.deepseek.com": "deepseek",
+    "api.together.xyz": "together",
+    "api.together.ai": "together",
+    "api.perplexity.ai": "perplexity",
+    "dashscope.aliyuncs.com": "qwen",
+    "dashscope-intl.aliyuncs.com": "qwen",
+    "api.ai21.com": "ai21",
 }
+# Microsoft Foundry / Azure OpenAI resources: the body's "model" is a deployment name.
+_AZURE_HOST = re.compile(
+    r"[a-z0-9-]+\.(?:openai\.azure\.com|services\.ai\.azure\.com|cognitiveservices\.azure\.com)"
+)
+_AZURE_DEPLOYMENT = re.compile(r"/openai/deployments/(?P<name>[^/]+)/")
 _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
 # Amazon Bedrock runtime: the model ID (URL-encoded, may be an ARN) is in the path.
 # Hosts per AWS's endpoint rules: commercial and GovCloud (*.amazonaws.com), dual-stack
@@ -207,10 +225,23 @@ def check_served_model(
 # --------------------------------------------------------------------------- request parsing
 
 
+def _body_streams(request: Any) -> bool:
+    try:
+        body = json.loads(request.content or b"{}")
+    except Exception:
+        return False
+    return bool(isinstance(body, dict) and body.get("stream"))
+
+
 def model_from_request(request: Any) -> tuple:
     """Return ``(model, provider_hint, is_streaming)`` for an ``httpx.Request``."""
     host, path = request.url.host, request.url.path
     provider = _HOST_PROVIDER.get(host)
+    if _AZURE_HOST.fullmatch(host):
+        provider = AZURE
+        m = _AZURE_DEPLOYMENT.search(path)
+        if m:
+            return unquote(m["name"]), AZURE, _body_streams(request)
     if _BEDROCK_HOST.fullmatch(host):
         provider = BEDROCK
         m = _BEDROCK_PATH.search(request.url.raw_path.decode("ascii", "replace"))

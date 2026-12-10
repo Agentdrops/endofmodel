@@ -14,7 +14,7 @@ import os
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 from importlib import resources
 from pathlib import Path
@@ -27,7 +27,8 @@ ENV_DIR = "ENDOFMODEL_REGISTRY_DIR"
 # Prefixes used by gateways / SDKs in front of the bare model ID.
 _PROVIDER_ALIASES = {
     "openai": "openai",
-    "azure": "openai",
+    "azure": "azure",
+    "azure_ai": "azure",
     "anthropic": "anthropic",
     "claude": "anthropic",
     "google": "gemini",
@@ -39,8 +40,26 @@ _PROVIDER_ALIASES = {
     # Vertex AI serves several authors' models: the model ID says whose it is.
     "vertex_ai": None,
     "vertex": None,
+    "mistral": "mistral",
+    "mistralai": "mistral",
+    "groq": "groq",
+    "fireworks_ai": "fireworks",
+    "fireworks": "fireworks",
+    "cohere": "cohere",
+    "cohere_chat": "cohere",
+    "xai": "xai",
+    "x-ai": "xai",
+    "deepseek": "deepseek",
+    "together_ai": "together",
+    "together": "together",
+    "perplexity": "perplexity",
+    "dashscope": "qwen",
+    "qwen": "qwen",
+    "ai21": "ai21",
 }
 OPENROUTER = "openrouter"
+# How old OpenRouter's model list may be and still mark unlisted IDs as unknown.
+OPENROUTER_LIST_FRESH = timedelta(days=7)
 
 # Providers whose undated alias always means the same model as the dated snapshot
 # (one snapshot per version). Not OpenAI: "gpt-4o" can point at a newer snapshot than a
@@ -129,7 +148,13 @@ class Registry:
         self.entries: list[Entry] = []
         # Providers that list their active models too: provider -> (ID shape, active IDs).
         self._tracked: dict[str, tuple] = {}
+        # Every model OpenRouter serves (base IDs), from openrouter.json's "active" list.
+        self._openrouter_listed: set = set()
+        self._openrouter_listed_on: date | None = None
         for doc in docs:
+            if doc.get("provider") == OPENROUTER and doc.get("active"):
+                self._openrouter_listed = {m.lower() for m in doc["active"]}
+                self._openrouter_listed_on = _d(doc.get("snapshot_date"))
             if doc.get("id_pattern") and "active" in doc:
                 provider = doc["provider"]
                 active = set()
@@ -165,12 +190,23 @@ class Registry:
         """Regexes for the ID shapes of providers that also list their active models."""
         return [p.pattern for p, _ in self._tracked.values()]
 
-    def unlisted_provider(self, model: str, provider: str | None = None) -> str | None:
+    def unlisted_provider(
+        self, model: str, provider: str | None = None, today: date | None = None
+    ) -> str | None:
         """For an ID with no deprecation entry: the tracked provider whose ID shape it has
         but whose active list doesn't include it, i.e. an *unknown* model. ``None`` if it is
         on an active list, or isn't shaped like any tracked provider's IDs."""
         name, hint = normalize(model)
         provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
+        if provider == OPENROUTER and self._openrouter_listed:
+            # OpenRouter adds models almost daily: only a recent copy of its list can say an
+            # ID isn't on it. With older data, a model released since then is just unseen.
+            listed_on = self._openrouter_listed_on
+            if listed_on is None or (today or date.today()) - listed_on > OPENROUTER_LIST_FRESH:
+                return None
+            full = _openrouter_id(model)
+            spellings = {full, f"openrouter/{full}", _VERSION_DASH.sub(".", full)}
+            return None if spellings & self._openrouter_listed else OPENROUTER
         if provider == OPENROUTER:
             name, hint = normalize(_openrouter_id(model))
             provider = _PROVIDER_ALIASES.get(hint or "", hint)
@@ -194,15 +230,25 @@ class Registry:
             name, hint = normalize(full)
             provider = _PROVIDER_ALIASES.get(hint or "", hint)
         if provider:
-            hit = self._by_id.get((provider, name))
+            # A host's own IDs can carry another author's prefix (Groq's "qwen/qwen3-32b").
+            hit = self._by_id.get((provider, name)) or self._by_id.get(
+                (provider, model.strip().lower())
+            )
             if hit:
                 return hit
+        hits = []
         for p in self.providers:
             if p in PLATFORMS and p != provider:
                 continue  # platform data only for IDs written the platform's way
             hit = self._by_id.get((p, name))
             if hit:
-                return hit
+                hits.append(hit)
+        if hits:
+            # Two hosts with different schedules for the same ID (Groq and Together both
+            # serve meta-llama/llama-guard-4-12b): with no provider given, it's ambiguous.
+            if len({(h.deprecated_on, h.retires_on) for h in hits}) > 1:
+                return None
+            return hits[0]
         # "openai/gpt-5-image" with no provider given: only OpenRouter may know it.
         hit = self._by_id.get((OPENROUTER, full))
         return self._with_author_replacement(hit, full) if hit else None

@@ -17,6 +17,12 @@ registry entries:
   call models through OpenRouter get warned from: OpenRouter can stop serving a model on a
   different day than the provider, or retire variants the provider never had. It follows the
   same add/update/never-delete rules.
+* ``data/openrouter.json`` also has an ``active`` list: **every** model OpenRouter serves
+  today, by base ID (``:free`` and other variants share it). With it, ``check()`` reports an
+  OpenRouter ID that OpenRouter doesn't list as *unknown*. A model that drops off the list is
+  added as retired on OpenRouter, dated the day the sync first saw it missing. If more than
+  ``MAX_VANISHED_SHARE`` of the list vanishes at once (a broken response, most likely),
+  nothing is applied and the report says so.
 
 Standard library only, so it runs anywhere without installing anything.
 
@@ -71,6 +77,9 @@ _VERSION_DASH = re.compile(r"(?<=\d)-(?=\d(?!\d))")
 
 _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
+# More than this share of OpenRouter's list vanishing in one sync is treated as a bad response.
+MAX_VANISHED_SHARE = 0.10
+
 
 @dataclass
 class Report:
@@ -80,14 +89,18 @@ class Report:
     unscheduled: list = field(default_factory=list)  # (provider, id, date) listed, no date now
     curated: list = field(default_factory=list)  # (provider, openrouter_id, or_date, ours)
     files: list = field(default_factory=list)
+    catalog_added: list = field(default_factory=list)  # model IDs newly listed
+    catalog_removed: list = field(default_factory=list)  # model IDs no longer listed
+    catalog_size: int = 0
+    catalog_blocked: str | None = None  # why the catalog change was not applied
 
     @property
     def has_changes(self) -> bool:
-        return bool(self.added or self.changed)
+        return bool(self.added or self.changed or self.catalog_added or self.catalog_removed)
 
     def to_markdown(self, today: date) -> str:
         out = [
-            f"Weekly sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
+            f"Daily sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
             f"on {today.isoformat()}.",
             "",
             "> OpenRouter's `expiration_date` is when **OpenRouter** stops serving a model. "
@@ -130,6 +143,18 @@ class Report:
             "| Provider | Model | Retires on |",
             self.unscheduled,
         )
+        if self.catalog_blocked:
+            out += ["### HOLD: OpenRouter's model list not applied", "", self.catalog_blocked, ""]
+        elif self.catalog_added or self.catalog_removed:
+            out += [f"### OpenRouter's model list: {self.catalog_size} models", ""]
+            if self.catalog_added:
+                out.append(f"- {len(self.catalog_added)} new: " + _ids(self.catalog_added))
+            if self.catalog_removed:
+                out.append(
+                    f"- {len(self.catalog_removed)} no longer listed, recorded as retired on "
+                    "OpenRouter today: " + _ids(self.catalog_removed)
+                )
+            out.append("")
         if self.files:
             out.append("Files updated: " + ", ".join(f"`{f}`" for f in self.files))
         if not (self.has_changes or self.curated or self.unlisted or self.unscheduled):
@@ -138,6 +163,70 @@ class Report:
 
 
 # --------------------------------------------------------------------------- helpers
+
+
+def _ids(ids: list, limit: int = 40) -> str:
+    shown = ", ".join(f"`{i}`" for i in ids[:limit])
+    return shown + (f" and {len(ids) - limit} more" if len(ids) > limit else "")
+
+
+def base_id(openrouter_id: str) -> str:
+    """``"openai/gpt-5:free"`` -> ``"openai/gpt-5"``: variants share a schedule."""
+    return openrouter_id.strip().lower().split(":", 1)[0]
+
+
+def sync_catalog(
+    models: list, data_dir: Path, today: date, report: Report, write: bool = True
+) -> None:
+    """Keep ``openrouter.json``'s ``active`` list equal to OpenRouter's model list, and record
+    models that drop off it as retired on OpenRouter."""
+    path = data_dir / f"{OPENROUTER}.json"
+    doc = load(OPENROUTER, data_dir) or {
+        "$schema": "./schema.json",
+        "provider": OPENROUTER,
+        "snapshot_date": today.isoformat(),
+        "source_url": SOURCE_URL,
+        "models": [],
+    }
+    listed = sorted({base_id(m["id"]) for m in models if m.get("id")})
+    report.catalog_size = len(listed)
+    before = doc.get("active", [])
+    old, new = set(before), set(listed)
+    vanished = sorted(old - new)
+    if old and len(vanished) > max(5, MAX_VANISHED_SHARE * len(old)):
+        report.catalog_blocked = (
+            f"{len(vanished)} of {len(old)} models vanished from OpenRouter's list in one "
+            "sync. That is more likely a broken API response than real retirements, so the "
+            "list was left unchanged. Check https://openrouter.ai/models and re-run."
+        )
+        return
+    report.catalog_added = sorted(new - old) if old else []
+    report.catalog_removed = vanished
+    known = {i.lower() for e in doc["models"] for i in e["ids"]}
+    for mid in vanished:
+        if mid in known:
+            continue  # already has a schedule (it had an expiry date)
+        doc["models"].append(
+            {
+                "ids": [mid],
+                "deprecated_on": None,
+                "retires_on": today.isoformat(),
+                "replacement": None,
+                "notes": (
+                    "No longer in OpenRouter's model list; the sync first saw it missing on "
+                    f"{today.isoformat()}."
+                ),
+            }
+        )
+    if listed == before:
+        return
+    doc["active"] = listed
+    doc["models"].sort(key=_sort_key)
+    doc["snapshot_date"] = today.isoformat()
+    if path.name not in report.files:
+        report.files.append(path.name)
+    if write:
+        path.write_text(dump(doc), encoding="utf-8")
 
 
 def fetch_models(url: str = API_URL) -> list:
@@ -304,6 +393,22 @@ def _sync_provider(
         path.write_text(dump(doc), encoding="utf-8")
 
 
+def hand_curated(data_dir: Path) -> set:
+    """Providers whose data file comes from an official page, not from OpenRouter (Bedrock,
+    Vertex AI, Azure, ...): the sync never writes to them."""
+    out = set()
+    for path in data_dir.glob("*.json"):
+        if path.stem == "schema":
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(doc, dict) and not str(doc.get("source_url", "")).startswith(SOURCE_URL):
+            out.add(doc.get("provider", path.stem))
+    return out
+
+
 def sync(
     models: list, data_dir: Path = DATA_DIR, today: date | None = None, write: bool = True
 ) -> Report:
@@ -312,7 +417,7 @@ def sync(
     found = collect(models)
     _check_curated(found, data_dir, report)
 
-    curated = set(CURATED.values())
+    curated = set(CURATED.values()) | hand_curated(data_dir)
     per_provider: dict = {OPENROUTER: {}}
     for (provider, prefix, bare), exp in found.items():
         per_provider[OPENROUTER][(prefix, bare)] = exp
@@ -334,6 +439,7 @@ def sync(
 
     for provider in sorted(per_provider):
         _sync_provider(provider, per_provider[provider], data_dir, today, report, write)
+    sync_catalog(models, data_dir, today, report, write)
     return report
 
 

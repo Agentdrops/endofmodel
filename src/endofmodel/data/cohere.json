@@ -1,0 +1,116 @@
+{
+  "$schema": "./schema.json",
+  "provider": "cohere",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.cohere.com/docs/deprecations",
+  "models": [
+    {
+      "ids": [
+        "rerank-english-v2.0"
+      ],
+      "deprecated_on": "2024-12-02",
+      "retires_on": "2025-04-30",
+      "replacement": "rerank-v3.5",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "rerank-multilingual-v2.0"
+      ],
+      "deprecated_on": "2024-12-02",
+      "retires_on": "2025-04-30",
+      "replacement": "rerank-v3.5",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "c4ai-aya-expanse-8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-04",
+      "replacement": "command-a-03-2025",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "c4ai-aya-vision-8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-04",
+      "replacement": "command-a-03-2025",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "embed-english-light-v2.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-04",
+      "replacement": "embed-v4.0",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "embed-english-v2.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-04",
+      "replacement": "embed-v4.0",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "embed-multilingual-v2.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-04",
+      "replacement": "embed-v4.0",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "command"
+      ],
+      "deprecated_on": "2025-09-15",
+      "retires_on": null,
+      "replacement": "command-a-03-2025",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "command-light"
+      ],
+      "deprecated_on": "2025-09-15",
+      "retires_on": null,
+      "replacement": "command-a-03-2025",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "command-r-03-2024"
+      ],
+      "deprecated_on": "2025-09-15",
+      "retires_on": null,
+      "replacement": "command-r-08-2024",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "command-r-plus-04-2024"
+      ],
+      "deprecated_on": "2025-09-15",
+      "retires_on": null,
+      "replacement": "command-r-plus-08-2024",
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "summarize"
+      ],
+      "deprecated_on": "2025-09-15",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.cohere.com/docs/deprecations"
+    }
+  ]
+}
