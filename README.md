@@ -26,7 +26,7 @@ different model. **endofmodel** warns you *before* that happens and tells you wh
 - 🔀 **Catches silent redirects**: the model that answered isn't the one you asked for.
 - 🔍 **Blocks retired models in CI**: PR annotations, SARIF, or a pre-commit hook.
 - 📦 **Works offline**: the data ships inside the package. No API key, no network calls.
-- 🧩 **Fits your stack**: OpenAI and Anthropic SDKs, **LiteLLM**, **LangChain**, **OpenRouter**.
+- 🧩 **Fits your stack**: any SDK built on httpx (OpenAI, Anthropic, Azure OpenAI, Groq, Mistral, Cohere, Together, and any OpenAI-compatible API), **LiteLLM**, **LangChain**, **OpenRouter**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Agentdrops/endofmodel/main/docs/assets/how-it-works.svg" alt="endofmodel catches old model IDs at four points: on commit, in pull requests, at startup and on every live API call, all from one built-in registry" width="100%">
@@ -81,7 +81,7 @@ That's the whole setup. The rest of this page goes through each feature in detai
 | Command | What you get |
 |---|---|
 | `pip install endofmodel` | `check`, `scan`, startup checks, CLI. **No dependencies.** |
-| `pip install "endofmodel[guard]"` | + warnings on live OpenAI / Anthropic SDK calls |
+| `pip install "endofmodel[guard]"` | + warnings on live SDK calls (any SDK built on httpx) |
 | `pip install "endofmodel[litellm]"` | + LiteLLM callback |
 | `pip install "endofmodel[langchain]"` | + LangChain callback |
 
@@ -145,6 +145,30 @@ client = AsyncOpenAI(http_client=endofmodel.async_http_client())  # async client
 client = endofmodel.wrap(OpenAI())  # or attach to a client that already exists
 ```
 
+**Every other provider.** The guard hooks into httpx, not into one SDK, so it works with any SDK
+built on httpx. It reads the model from the request and the provider from the API host, so each
+call is checked against that provider's own dates:
+
+```python
+# OpenAI-compatible APIs: xAI, DeepSeek, Groq, Together, Fireworks, Perplexity, Mistral, Qwen...
+client = OpenAI(base_url="https://api.x.ai/v1", http_client=endofmodel.http_client())
+client = OpenAI(base_url="https://api.deepseek.com", http_client=endofmodel.http_client())
+
+# Azure OpenAI / Microsoft Foundry: the deployment name is checked against Azure's own dates
+client = AzureOpenAI(azure_endpoint="https://myres.openai.azure.com", api_version="2024-10-21",
+                     http_client=endofmodel.http_client())
+
+# Native SDKs built on plain httpx: ask for an httpx client
+client = Groq(http_client=endofmodel.http_client(library="httpx"))
+client = cohere.ClientV2(httpx_client=endofmodel.http_client(library="httpx"))
+client = Mistral(client=endofmodel.http_client(library="httpx"))  # from mistralai.client
+client = endofmodel.wrap(Groq())  # or attach to a client that already exists
+```
+
+Hosts it knows: OpenAI, Anthropic, Gemini, Vertex AI, Bedrock, Azure, OpenRouter, Mistral, Groq,
+Fireworks, Together, Cohere, xAI, DeepSeek, Perplexity, Alibaba (DashScope) and AI21. Calls to other
+hosts are still checked by model ID.
+
 You get three kinds of warning:
 
 | Warning | When |
@@ -161,6 +185,9 @@ from endofmodel.integrations.litellm import install
 install()  # every litellm.completion() / acompletion() / Router call is now checked
 ```
 
+It covers every provider LiteLLM supports: `groq/...`, `azure/...`, `xai/...`,
+`together_ai/...` and so on are checked against that provider's own dates.
+
 **LangChain.** Add the callback handler to a model, a single call, or a whole chain:
 
 ```python
@@ -170,6 +197,9 @@ from endofmodel.integrations.langchain import EndOfModelCallbackHandler
 llm = ChatOpenAI(model="gpt-5-mini", callbacks=[EndOfModelCallbackHandler()])
 chain.invoke(inputs, config={"callbacks": [EndOfModelCallbackHandler()]})
 ```
+
+It works with any LangChain chat model (`ChatGroq`, `ChatMistralAI`, `AzureChatOpenAI`,
+`ChatXAI`...): the provider comes from the model's own metadata.
 
 **OpenRouter.** OpenRouter can retire a model on a different day than its author, so it has its
 own data. It's used automatically for calls to `openrouter.ai`, for `provider="openrouter"`, and
@@ -345,7 +375,7 @@ Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 |---|---|
 | `check(model, provider=None)` | Get a `ModelStatus` for one model |
 | `assert_models_ok(models, fail_under_days=0)` | Raise `ModelExpiringError` if any model is retired or retiring soon |
-| `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls |
+| `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls. `library="httpx"` for SDKs that need plain httpx (Groq, Cohere, Mistral) |
 | `wrap(client)` | Attach the same warnings to an existing OpenAI/Anthropic client |
 | `on_event(fn)` | Run `fn(event)` on every new warning |
 | `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError`, and "model not found" for an unrecorded model into `ModelNotFoundError` |

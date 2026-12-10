@@ -356,9 +356,15 @@ def _http_modules() -> list:
     return modules
 
 
-def _http_module(kwargs: dict):
-    """Pick the library for a new client: the one the given transport belongs to, if any."""
+def _http_module(kwargs: dict, library: str | None = None):
+    """Pick the library for a new client: the one asked for, else the one the given transport
+    belongs to, else the preferred one."""
     modules = _http_modules()
+    if library is not None:
+        for mod in modules:
+            if mod.__name__ == library:
+                return mod
+        raise ImportError(f"{library} is not installed: pip install {library}")
     transport = kwargs.get("transport")
     if transport is not None:
         root = type(transport).__module__.split(".")[0]
@@ -375,20 +381,21 @@ def _merge_hooks(existing: dict | None, req: Callable, resp: Callable) -> dict:
     return hooks
 
 
-def http_client(**kwargs: Any):
+def http_client(library: str | None = None, **kwargs: Any):
     """An HTTP client with endofmodel hooks, for ``OpenAI(http_client=...)`` and friends.
 
     Returns an ``httpx2.Client`` when ``httpx2`` is installed (current OpenAI and Anthropic
-    SDKs), otherwise an ``httpx.Client``. Extra kwargs go to the client.
+    SDKs), otherwise an ``httpx.Client``. SDKs that need plain httpx (Groq, Cohere, Mistral)
+    take ``library="httpx"``. Extra kwargs go to the client.
     """
-    mod = _http_module(kwargs)
+    mod = _http_module(kwargs, library)
     kwargs["event_hooks"] = _merge_hooks(kwargs.get("event_hooks"), _on_request, _on_response)
     return mod.Client(**kwargs)
 
 
-def async_http_client(**kwargs: Any):
+def async_http_client(library: str | None = None, **kwargs: Any):
     """Async version of :func:`http_client` (for ``AsyncOpenAI``, ``AsyncAnthropic``...)."""
-    mod = _http_module(kwargs)
+    mod = _http_module(kwargs, library)
     kwargs["event_hooks"] = _merge_hooks(
         kwargs.get("event_hooks"), _on_request_async, _on_response_async
     )
