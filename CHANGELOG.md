@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-10)
 
 - **Gemini on Vertex AI**: Google's own retirement dates for Gemini, Imagen, Veo, embedding and PaLM models on Vertex (from Google's model versions page) are in the `vertex` data. `vertex_ai/gemini-2.5-pro` now retires 2026-10-20 (Vertex), while `gemini-2.5-pro` keeps the Gemini API's 2026-12-01. This restores the Gemini-on-Vertex warnings that 0.4.0 turned into unknown.
 - **New providers**, from each provider's own deprecation page: Microsoft Foundry / Azure OpenAI (343 model IDs, as a platform with its own dates: `azure/gpt-4o-2024-05-13` runs until 2027-01-14 on Azure though OpenAI retired it on 2026-10-23), Groq, Fireworks AI, Together AI, Cohere, xAI, DeepSeek, Perplexity, AI21 and Alibaba Model Studio (Qwen, Wan). Mistral now comes from Mistral's own page instead of OpenRouter. The runtime guard knows their API hosts, and Azure deployment URLs.
