@@ -27,6 +27,7 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          slug: Agentdrops/endofmodel
           files: ./coverage.xml
           fail_ci_if_error: false
       - name: CLI smoke test
