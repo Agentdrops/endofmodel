@@ -109,14 +109,24 @@ def test_a_model_endofmodel_lacks_asks_for_review(tmp_path, monkeypatch):
     out = tmp_path / "github_output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     monkeypatch.setattr(page_watch, "PAGES", PAGES)
-    pages = iter([WEEK1, WEEK2])
     real_check = page_watch.check
     monkeypatch.setattr(
         page_watch,
         "check",
         lambda p, st, known: real_check(p, st, known, get=lambda u: next(pages)),
     )
-    page_watch.main(["--state", str(state), "--github-output"])
-    assert out.read_text() == "review=false\n"  # first run: snapshot only
+    pages = iter([WEEK1, WEEK2, WEEK2])
+    page_watch.main(["--state", str(state), "--github-output"])  # first snapshot
     page_watch.main(["--state", str(state), "--github-output"])
     assert out.read_text().splitlines()[-1] == "review=true"  # gpt-made-up-0009 is new
+    page_watch.main(["--state", str(state), "--github-output"])
+    assert out.read_text().splitlines()[-1] == "review=false"  # nothing new since
+
+
+def test_a_first_snapshot_still_reports_models_endofmodel_lacks():
+    # A newly watched page has no earlier snapshot to compare with: its unknown IDs must
+    # still reach a person, or the daily PR would merge without anyone adding them.
+    res = run({}, WEEK2)  # gpt-made-up-0009 isn't in endofmodel; gpt-4.5-preview is
+    assert res.first and "gpt-made-up-0009" in res.unknown
+    assert "gpt-4.5-preview" not in res.unknown
+    assert "`gpt-made-up-0009`" in page_watch.markdown([res])

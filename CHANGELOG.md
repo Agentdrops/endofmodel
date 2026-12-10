@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Daily data sync that merges itself.** The sync now runs every day (06:00 UTC) instead of every Monday. When anything changed and the tests pass, its PR merges itself, and installed copies download the new data from `main` that day (`endofmodel update`, or automatically with `ENDOFMODEL_AUTO_UPDATE=1`). It waits for a person in two cases: a draft marked **HOLD** when a safety rule trips (a model disappeared, a date moved earlier, a page's layout changed), and **REVIEW** when an official page shows a model ID endofmodel doesn't have yet, which is added by hand (`python -m scripts.sources.watch --github-output` sets `review=true`).
+- **Daily data sync that merges itself.** The sync now runs every day (06:00 UTC) instead of every Monday. When anything changed and the tests pass, its PR merges itself. The CLI, GitHub Action and pre-commit hook pick up the new data on their next run (they check at most once a day); the library and runtime guard only with `ENDOFMODEL_AUTO_UPDATE=1` or `endofmodel.refresh()`. It waits for a person in two cases: a draft marked **HOLD** when a safety rule trips (a model disappeared, a date moved earlier, a page's layout changed), and **REVIEW** when an official page shows a model ID endofmodel doesn't have yet (including on a page watched for the first time), which is added by hand (`python -m scripts.sources.watch --github-output` sets `review=true`).
 
 ## 0.6.0 (2026-12-10)
 

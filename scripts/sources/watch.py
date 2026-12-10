@@ -226,7 +226,10 @@ def check(pages, state: dict, known: set, get=fetch):
             "dates": sorted(found_dates),
         }
         if old is None:
+            # No earlier snapshot to compare with: every ID on the page is new to the watch,
+            # so the ones endofmodel lacks still need a person.
             res.first = True
+            res.unknown = {i for i in ids if i not in known and normalize(i)[0] not in known}
             continue
         before_ids, before_dates = set(old.get("ids", [])), set(old.get("dates", []))
         res.new_ids = sorted(ids - before_ids)
@@ -271,6 +274,14 @@ def markdown(results) -> str:
             f"First snapshot recorded for {len(first)} page(s); changes show from next run.",
             "",
         ]
+        for r in first:
+            if r.unknown:
+                out.append(
+                    f"- {r.provider}: [{r.url}]({r.url}) names IDs endofmodel has no entry for: "
+                    + ", ".join(f"`{i}`" for i in sorted(r.unknown))
+                )
+        if any(r.unknown for r in first):
+            out.append("")
     if not (changed or failed or first):
         out += ["No changes since the last run.", ""]
     return "\n".join(out)

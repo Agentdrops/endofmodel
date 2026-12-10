@@ -422,7 +422,9 @@ changes on changelog-style pages are reported for a person to copy. It also cros
 against [deprecations.info](https://deprecations.info), [LiteLLM's model
 list](https://github.com/BerriAI/litellm) and [models.dev](https://models.dev) (models they list
 that we don't, and dates that differ). All of this arrives as one bot PR, which merges itself
-once the tests pass, so installed copies get the new data the same day. It waits for a person
+once the tests pass. The CLI, GitHub Action and pre-commit hook pick up the new data on their
+next run (see [Getting new data without upgrading](#getting-new-data-without-upgrading)); the
+library and runtime guard only when you opt in. It waits for a person
 instead in two cases: it is held as a draft PR marked HOLD if a model disappeared, a retirement
 date moved earlier, a provider lost entries, or a model list dropped sharply; and it is marked
 REVIEW if an official page shows a model ID endofmodel doesn't have yet, for a person to add.

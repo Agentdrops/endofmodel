@@ -8,7 +8,9 @@ name: Sync model data
 #   * REVIEW: an official page shows a model ID endofmodel has no entry for, which a person
 #     must add (step 3).
 #
-# Installed copies download the registry from main, so a merged sync reaches users that day.
+# Installed copies download the registry from main: the CLI, GitHub Action and pre-commit
+# hook pick up a merged sync on their next run (they check at most once a day); the library
+# and runtime guard only with ENDOFMODEL_AUTO_UPDATE=1 or endofmodel.refresh().
 #
 #   1. OpenRouter's public model list (expiry dates for the providers it serves). A response
 #      where too many models vanished at once is refused: nothing is written, and the PR
@@ -130,17 +132,18 @@ jobs:
           body-path: ${{ runner.temp }}/sync-report.md
 
       # Merge only a clean run: tests passed (the step above), nothing held, no new model
-      # for a person to add. A PR left as a draft by an earlier HOLD is marked ready first:
-      # this run rebuilt the branch from main and found nothing to hold.
+      # for a person to add. The open sync PR is looked up by branch, not taken from the step
+      # above, so a PR whose merge failed on an earlier run (unchanged since: operation
+      # "none") is merged now. Each run rebuilds the branch from main, so its flags describe
+      # the whole PR. A PR left as a draft by an earlier HOLD is marked ready first.
       - name: Merge the PR when nothing needs a person
         if: >-
-          (steps.pr.outputs.pull-request-operation == 'created'
-          || steps.pr.outputs.pull-request-operation == 'updated')
-          && steps.guard.outputs.hold != 'true' && steps.openrouter.outputs.hold != 'true'
+          steps.guard.outputs.hold != 'true' && steps.openrouter.outputs.hold != 'true'
           && steps.pages.outputs.hold != 'true' && steps.watch.outputs.review != 'true'
         env:
           GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
-          PR: ${{ steps.pr.outputs.pull-request-number }}
         run: |
+          PR=$(gh pr list --head bot/openrouter-sync --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ]; then echo "No open sync PR: nothing to merge."; exit 0; fi
           gh pr ready "$PR" || true
           gh pr merge "$PR" --squash --delete-branch

@@ -51,7 +51,7 @@ The `sync-models.yml` workflow (every day at 06:00 UTC, or run it by hand from t
   (Vertex, Azure) add a model only once it retires within 120 days. Try it with
   `python -m scripts.sync.pages --dry-run`.
 - `scripts/sources/watch.py`: fetches every provider's official deprecation page (listed in
-  `PAGES`) and reports model IDs and dates that appeared or disappeared since last week, marking
+  `PAGES`) and reports model IDs and dates that appeared or disappeared since the previous run, marking
   IDs endofmodel has no entry for. The last snapshot is kept in `.github/state/page-watch.json`.
   Report only: read the page and update the data file. To watch a new page, add it to `PAGES`.
   A new model on Anthropic's models overview page goes in `anthropic.json`'s `active` list;
