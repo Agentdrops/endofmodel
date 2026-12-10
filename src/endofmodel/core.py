@@ -151,7 +151,8 @@ def _check_platform(
     from the model author's (Claude Sonnet 4.5: Anthropic 2026-11-30, Bedrock 2027-04-08;
     Claude 3 Haiku: Anthropic 2026-04-20, Vertex 2026-08-23). So the platform's schedule
     decides. With no platform record, the author's schedule is only used to say "active" or
-    to explain an UNKNOWN: it never makes a platform model retired on its own."""
+    to explain an UNKNOWN: it never makes a platform model retired on its own. Azure
+    deployment names unknown to the author are left alone."""
     platform_name, lifecycle_url = _PLATFORM_INFO[platform]
     author = check(author_model, author_provider, today=today) if author_provider else None
     entry = get_registry().platform_entry(platform, base)
@@ -160,6 +161,10 @@ def _check_platform(
         if not status.replacement and author and author.replacement:
             status = replace(status, replacement=author.replacement)
         return status
+    if platform == AZURE and author is not None and author.status is Status.UNKNOWN:
+        # Azure deployment names are user-chosen; only names the author's registry knows
+        # are confirmed model IDs.
+        author = None
     if author is None or author.status is Status.ACTIVE:
         return ModelStatus(model=model, status=Status.ACTIVE, provider=platform)
     if author.status is Status.UNKNOWN:

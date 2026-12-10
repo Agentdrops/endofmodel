@@ -6,6 +6,7 @@ an httpx client.
 """
 
 import json
+import warnings
 
 import pytest
 
@@ -89,6 +90,15 @@ def test_azure_deployment_with_its_own_name_is_left_alone(events):
     )
     # Azure answers with the real model name: not a redirect.
     client.chat.completions.create(model="my-prod-deployment", messages=[])
+    assert events == []
+
+
+def test_azure_claude_deployment_name_is_silent(events):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        status = endofmodel.guard.warn_if_deprecated("azure/claude-prod-1")
+    assert status.status is endofmodel.Status.ACTIVE
+    assert status.provider == "azure"
     assert events == []
 
 

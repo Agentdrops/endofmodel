@@ -317,6 +317,16 @@ def test_azure_uses_azures_own_dates():
     assert check("azure/gpt-35-turbo-0613", today=TODAY).status is Status.RETIRED
     # A deployment name that isn't a model name says nothing about the model.
     assert check("azure/my-prod-deployment", today=TODAY).status is Status.ACTIVE
+    s = check("azure/claude-prod-1", today=TODAY)
+    assert s.status is Status.ACTIVE and s.provider == "azure"
+
+
+def test_azure_known_author_retired_but_no_azure_record_is_unknown():
+    assert check("claude-2.1", today=TODAY).status is Status.RETIRED
+    s = check("azure/claude-2.1", today=TODAY)
+    assert s.status is Status.UNKNOWN and s.provider == "azure"
+    assert "anthropic retired claude-2.1" in s.describe()
+    assert "2025-07-21" in s.describe()
 
 
 def test_azure_guard_reads_deployment_from_url():
