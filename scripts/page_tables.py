@@ -221,7 +221,7 @@ def _column(headers, pattern, exclude=()):
     return None
 
 
-_HEADING = re.compile(r"(?im)^(#{1,6})[ \t]+(.*)$|<h([1-6])[^>]*>(.*?)</h\3>")
+_HEADING = re.compile(r"(?im)^ {0,3}(#{1,6})[ \t]+(.*)$|<h([1-6])[^>]*>(.*?)</h\3>")
 _TUNING = re.compile(r"(?i)fine[- ]?tun|training")
 
 

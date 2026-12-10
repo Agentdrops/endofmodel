@@ -101,15 +101,46 @@ def test_openrouter_entries_use_expiration_date(tmp_path):
         "source_url": "https://openrouter.ai/models",
         "models": [_entry(["a/kept"], "2099-01-01"), _entry(["a/moved"], "2099-01-01")],
     }
-    path = tmp_path / "openrouter.json"
-    path.write_text(json.dumps(doc), encoding="utf-8")
     listed = [
         {"id": "a/kept", "expiration_date": "2099-01-01"},
         {"id": "a/moved", "expiration_date": "2099-06-01"},
     ]
-    res = {r.ids[0]: r for r in v.verify_openrouter(path, listed)}
+    res = {r.ids[0]: r for r in v.verify_openrouter("openrouter", doc["models"], listed)}
     assert res["a/kept"].status == "ok"
     assert res["a/moved"].status == "date"
+
+
+def test_entries_citing_their_own_page_are_checked_there(tmp_path, monkeypatch):
+    # An OpenRouter-synced file with a hand-added entry citing the provider's own page:
+    # that entry is checked against its page, not waved through as gone from OpenRouter.
+    data = tmp_path / "data"
+    data.mkdir()
+    doc = {
+        "provider": "testco",
+        "snapshot_date": "2026-01-01",
+        "source_url": "https://openrouter.ai/models",
+        "models": [
+            _entry(["testco/on-or"], "2099-01-01"),
+            {**_entry(["old-model-1"], "2026-03-01"), "notice_url": "https://example.com/d"},
+            {**_entry(["ghost-model-9"], "2020-01-01"), "notice_url": "https://example.com/d"},
+        ],
+    }
+    (data / "testco.json").write_text(json.dumps(doc), encoding="utf-8")
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url: PAGE)
+    monkeypatch.setattr(
+        v,
+        "_get",
+        lambda url: (
+            json.dumps({"data": [{"id": "testco/on-or", "expiration_date": "2099-01-01"}]}),
+            "",
+        ),
+    )
+    res = {r.ids[0]: r for r in v.verify(data)}
+    assert (res["testco/on-or"].status, res["testco/on-or"].url) == ("ok", v.OPENROUTER_API)
+    assert (res["old-model-1"].status, res["old-model-1"].url) == ("ok", "https://example.com/d")
+    # Past its date and not on OpenRouter: before, that passed as "ok". Now it's checked.
+    assert res["ghost-model-9"].status == "id"
 
 
 def test_date_inside_a_model_id_is_not_a_lifecycle_date(tmp_path, monkeypatch):

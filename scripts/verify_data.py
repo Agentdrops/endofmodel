@@ -238,14 +238,19 @@ def _id_line(block: str, pat: re.Pattern) -> str:
     return block
 
 
-def verify_openrouter(path: Path, models: list) -> list:
-    doc = json.loads(path.read_text(encoding="utf-8"))
+def _from_openrouter(entry: dict, doc: dict) -> bool:
+    """Whether an entry's dates come from OpenRouter: its own notice says so, or, with no
+    notice, its file's source does. A file synced from OpenRouter can hold hand-added
+    entries that cite the provider's own page (inclusionai.json's Ant Ling rows)."""
+    url = entry.get("notice_url") or doc.get("source_url") or ""
+    return str(url).startswith("https://openrouter.ai")
+
+
+def verify_openrouter(provider: str, entries: list, models: list) -> list:
     by_id = {m["id"].lower(): m for m in models}
     out = []
-    for entry in doc.get("models", []):
-        res = Result(
-            doc["provider"], entry["ids"], OPENROUTER_API, entry.get("retires_on"), None, "id"
-        )
+    for entry in entries:
+        res = Result(provider, entry["ids"], OPENROUTER_API, entry.get("retires_on"), None, "id")
         hits = [by_id[i.lower()] for i in entry["ids"] if i.lower() in by_id]
         if not hits:
             # Gone from the list: fine once the expiry has passed (OpenRouter drops it then).
@@ -274,7 +279,9 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
         provider = doc["provider"]
         if only and provider != only:
             continue
-        if str(doc.get("source_url", "")).startswith("https://openrouter.ai"):
+        entries = doc.get("models", [])
+        via_openrouter = [e for e in entries if _from_openrouter(e, doc)]
+        if via_openrouter:
             if models is None:
                 try:
                     body, _ = _get(OPENROUTER_API)
@@ -292,12 +299,13 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
                         "page",
                         str(models)[:120],
                     )
-                    for e in doc.get("models", [])
+                    for e in via_openrouter
                 ]
             else:
-                results += verify_openrouter(path, models)
-            continue
-        for entry in doc.get("models", []):
+                results += verify_openrouter(provider, via_openrouter, models)
+        for entry in entries:
+            if _from_openrouter(entry, doc):
+                continue
             url = (entry.get("notice_url") or doc.get("source_url") or "").split("#")[0]
             try:
                 page = fetch_page(url)

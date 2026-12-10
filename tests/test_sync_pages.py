@@ -143,6 +143,12 @@ def test_fine_tuning_sections_are_skipped():
         "<tr><td>org/b-1</td><td>2026-01-01</td></tr></table>"
     )
     assert [r.ids for r in page_tables.records(html)] == [["org/a-1"]]
+    # A Markdown heading may be indented by up to three spaces.
+    indented = TOGETHER_PAGE.replace("### Fine-tuning", "   ### Fine-tuning")
+    assert [r.ids for r in page_tables.records(indented)] == [
+        ["org/served-model-1"],
+        ["org/served-model-2"],
+    ]
 
 
 def test_sync_adds_new_models_updates_dates_and_never_deletes():
