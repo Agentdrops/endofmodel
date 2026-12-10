@@ -42,7 +42,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-05-30",
-      "replacement": null,
+      "replacement": "qwen3-rerank",
       "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -194,13 +194,29 @@
     {
       "ids": [
         "codeqwen1.5-7b-chat",
-        "nlp-rag-rewrite-one",
-        "sensevoice-v1",
+        "nlp-rag-rewrite-one"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-10",
+      "replacement": "qwen3.7-plus",
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
         "gummy-realtime-v1"
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-10",
       "replacement": null,
+      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+      "ids": [
+        "sensevoice-v1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-10",
+      "replacement": "fun-asr",
       "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
