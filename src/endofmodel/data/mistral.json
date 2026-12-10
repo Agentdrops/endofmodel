@@ -395,12 +395,14 @@
     },
     {
       "ids": [
-        "codestral-2508"
+        "codestral-2508",
+        "codestral-latest"
       ],
       "deprecated_on": "2026-11-30",
       "retires_on": "2026-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the codestral-latest alias with codestral-2508, retiring 2026-12-31, and names no replacement."
     },
     {
       "ids": [
