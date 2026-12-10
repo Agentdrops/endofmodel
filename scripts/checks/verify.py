@@ -176,8 +176,39 @@ _DATED_ID = re.compile(r"[a-z0-9._/]*[a-z][a-z0-9._/-]*-20\d\d-\d\d-\d\d\b", re.
 
 
 def _dates(text: str) -> set:
-    """The dates in ``text``, leaving out those that are part of a model ID."""
-    return set(parse_dates(_DATED_ID.sub(" ", text)))
+    """The dates in ``text``, leaving out those that are part of a model ID.
+
+    A changelog entry under a dated heading ("November 4, 2025", or "April 2024") often
+    leaves the year out ("shut down on December 9th"): such a date is the first one on or
+    after the heading's."""
+    text = _DATED_ID.sub(" ", text)
+    found = set(parse_dates(text))
+    heading = parse_dates(text[:60])
+    month = _MONTH_YEAR.search(text[:60])
+    start = heading[0] if heading else None
+    if start is None and month:
+        start = date(int(month[2]), _MONTHS.index(month[1].lower()[:3]) + 1, 1)
+    if start:
+        for m in _NO_YEAR.finditer(text):
+            month_no = _MONTHS.index(m[1].lower()[:3]) + 1
+            for year in (start.year, start.year + 1):
+                try:
+                    d = date(year, month_no, int(m[2]))
+                except ValueError:
+                    break
+                if d >= start:
+                    found.add(d)
+                    break
+    return found
+
+
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+# "**April 2024**": a changelog heading that names only the month.
+_MONTH_YEAR = re.compile(r"(?i)\b(" + "|".join(_MONTHS) + r")[a-z]* (20\d\d)\b")
+# "December 9th", "May 14": a month and day with no year after them.
+_NO_YEAR = re.compile(
+    r"(?i)\b(" + "|".join(_MONTHS) + r")[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b(?!,? ?\d{4})"
+)
 
 
 # "Release date: August 22, 2024", "launched on 2024-08-22": when a model came out, not a

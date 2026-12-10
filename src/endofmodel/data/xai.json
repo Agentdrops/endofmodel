@@ -121,7 +121,8 @@
       "deprecated_on": "2026-10-14",
       "retires_on": null,
       "replacement": "grok-voice-3.0",
-      "notice_url": "https://docs.x.ai/developers/release-notes"
+      "notice_url": "https://docs.x.ai/developers/release-notes",
+      "notes": "xAI's release notes deprecate grok-voice-2.0 in their October 2026 entry, with Grok Voice 3.0's launch; xAI's announcement (https://x.ai/news/grok-voice-3) dates that launch October 14, 2026."
     },
     {
       "ids": [

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **The data audit reads two more date forms** (maintainers, `python -m scripts.checks.verify`): ordinal dates ("February, 28th, 2026") and changelog dates that leave the year out ("December 9th" under a "November 4, 2025" heading). It now confirms nine more entries: Fish Audio's `speech-1.5` and `speech-1.6`, six Gemini shutdowns and Perplexity's Gemini 2.5 Pro date. The 47 entries it still can't confirm on its own (the page uses a display name such as "Command R", sunsets a whole API, or gives the date as a rule) were checked by hand against their pages: all are correct.
+- `grok-voice-2.0`'s October 14, 2026 deprecation now cites xAI's own announcement (x.ai/news/grok-voice-3); the release notes give only the month.
+
 ## 0.6.0 (2026-12-10)
 
 - **Maintainer tools reorganised** (no change for users): `scripts/` is now a package grouped by job, run as modules from the repo root: `scripts/sync/` (OpenRouter, official pages, Anthropic), `scripts/sources/` (page tables, page watch), `scripts/checks/` (safety rules, cross-checks, data audit), plus `scripts/common.py` for the shared paths and HTTP code. For example `python scripts/sync_pages.py --dry-run` is now `python -m scripts.sync.pages --dry-run`; `scripts/README.md` lists every command. The weekly sync's state files moved to `.github/state/`, and the tools' tests to `tests/maintainer/`.

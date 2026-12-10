@@ -248,3 +248,22 @@ def test_the_html_recheck_keeps_an_entry_without_dates_found_there(tmp_path, mon
     _write(tmp_path, [_entry(["m-1"], None)])
     (res,) = v.verify(tmp_path / "data")
     assert res.status == "no-date" and res.detail.startswith("HTML page")
+
+
+def test_ordinal_dates_and_a_comma_after_the_month_are_read():
+    assert v._dates("deprecated on February, 28th, 2026") == {v.date(2026, 2, 28)}
+    assert v._dates("retires 1st March 2027") == {v.date(2027, 3, 1)}
+
+
+def test_a_date_without_a_year_takes_the_year_of_its_dated_heading():
+    # Gemini's changelog: "## November 4, 2025 ... shut down: * December 9th: - model".
+    assert v._dates("November 4, 2025 shutdown schedule: * December 9th: - x") == {
+        v.date(2025, 11, 4),
+        v.date(2025, 12, 9),
+    }
+    # Perplexity's: "**April 2024** ... as of May 14".
+    assert v.date(2024, 5, 14) in v._dates("**April 2024** as of May 14, models retire")
+    # A heading late in the year: January is the next year's.
+    assert v.date(2026, 1, 5) in v._dates("December 1, 2025: shut down on January 5")
+    # No dated heading: no guess.
+    assert v._dates("shut down on May 14") == set()
