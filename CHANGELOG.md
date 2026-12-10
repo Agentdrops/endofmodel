@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **The data audit reads two more date forms** (maintainers, `python -m scripts.checks.verify`): ordinal dates ("February, 28th, 2026") and changelog dates that leave the year out ("December 9th" under a "November 4, 2025" heading). It now confirms nine more entries: Fish Audio's `speech-1.5` and `speech-1.6`, six Gemini shutdowns and Perplexity's Gemini 2.5 Pro date. The 47 entries it still can't confirm on its own (the page uses a display name such as "Command R", sunsets a whole API, or gives the date as a rule) were checked by hand against their pages: all are correct.
+- **The data audit reads two more date forms** (maintainers, `python -m scripts.checks.verify`): ordinal dates ("February, 28th, 2026") and changelog dates that leave the year out ("December 9th" under a "November 4, 2025" heading). A year-less date takes its year only from a date that opens its section, never from a date in a sentence. It now confirms eight more entries: Fish Audio's `speech-1.5` and `speech-1.6` and six Gemini shutdowns. The 48 entries it still can't confirm on its own (the page uses a display name such as "Command R", sunsets a whole API, or gives the date as a rule) were checked by hand against their pages: all are correct.
 - `grok-voice-2.0`'s October 14, 2026 deprecation now cites xAI's own announcement (x.ai/news/grok-voice-3); the release notes give only the month.
 
 ## 0.6.0 (2026-12-10)

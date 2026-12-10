@@ -267,3 +267,15 @@ def test_a_date_without_a_year_takes_the_year_of_its_dated_heading():
     assert v.date(2026, 1, 5) in v._dates("December 1, 2025: shut down on January 5")
     # No dated heading: no guess.
     assert v._dates("shut down on May 14") == set()
+
+
+def test_only_an_opening_heading_date_dates_a_yearless_one():
+    # A release date in a sentence anchors nothing: May 14 has no year to take.
+    assert v._dates("model-1 launched on January 1, 2025 and shuts down on May 14") == {
+        v.date(2025, 1, 1)
+    }
+    assert v.date(2026, 10, 2) in v._dates("## Date: 2026-09-10 retired on October 2")
+
+
+def test_a_yearless_february_29_takes_the_next_leap_year():
+    assert v.date(2028, 2, 29) in v._dates("## November 1, 2027 shut down on February 29")
