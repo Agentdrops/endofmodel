@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.335da137",
+ "data_version": "2026-12-10.cdbe795c",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -5237,8 +5237,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2025-11-11",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k2.6",
+     "notice_url": "https://web.archive.org/web/20260427094134/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5246,8 +5246,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-01-28",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k2.6",
+     "notice_url": "https://web.archive.org/web/20260427094134/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5255,8 +5255,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-25",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5264,8 +5264,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-25",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5273,8 +5273,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-25",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5282,8 +5282,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-25",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5291,8 +5291,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-25",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5300,8 +5300,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5309,8 +5309,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5318,8 +5318,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5327,8 +5327,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5336,8 +5336,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5345,8 +5345,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5354,8 +5354,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -5363,8 +5363,8 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-31",
-     "replacement": "kimi-k3.1-pro",
-     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+     "replacement": "kimi-k3",
+     "notice_url": "https://web.archive.org/web/20260920103205/https://platform.kimi.ai/docs/models"
     },
     {
      "ids": [
@@ -6704,39 +6704,12 @@
     },
     {
      "ids": [
-      "openai/gpt-5"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-11",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/openai/gpt-5"
-    },
-    {
-     "ids": [
       "openai/gpt-5-image"
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-11",
      "replacement": null,
      "notice_url": "https://openrouter.ai/openai/gpt-5-image"
-    },
-    {
-     "ids": [
-      "openai/gpt-5-mini"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-11",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/openai/gpt-5-mini"
-    },
-    {
-     "ids": [
-      "openai/gpt-5-nano"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-11",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/openai/gpt-5-nano"
     },
     {
      "ids": [
@@ -10336,7 +10309,7 @@
   {
    "provider": "upstage",
    "snapshot_date": "2026-12-10",
-   "source_url": "https://openrouter.ai/models",
+   "source_url": "https://console.upstage.ai/docs/models/history",
    "models": [
     {
      "ids": [
@@ -10373,6 +10346,16 @@
      "deprecated_on": null,
      "retires_on": "2025-10-14",
      "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "groundedness-check-240502",
+      "solar-1-mini-groundedness-check"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-10-21",
+     "replacement": null,
      "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -10424,9 +10407,7 @@
     {
      "ids": [
       "solar-mini-250422",
-      "syn-250326",
-      "solar-mini",
-      "syn"
+      "syn-250326"
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-30",
@@ -10436,14 +10417,34 @@
     {
      "ids": [
       "solar-pro3-260323",
-      "solar-pro2-251215",
+      "solar-pro2-251215"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-30",
+     "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
       "solar-pro3",
       "solar-pro2"
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-30",
      "replacement": "solar-pro-4",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
+     "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+     "notes": "Support ended for these aliases and all of their versions."
+    },
+    {
+     "ids": [
+      "solar-mini",
+      "syn"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-30",
+     "replacement": "solar-mini-4-5",
+     "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+     "notes": "Support ended for these aliases and all of their versions."
     },
     {
      "ids": [
@@ -10495,16 +10496,6 @@
      "deprecated_on": null,
      "retires_on": "2026-12-31",
      "replacement": "solar-embedding-2-query",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-     "ids": [
-      "groundedness-check-240502",
-      "solar-1-mini-groundedness-check"
-     ],
-     "deprecated_on": "2025-10-21",
-     "retires_on": null,
-     "replacement": null,
      "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -11439,6 +11430,18 @@
      "retires_on": null,
      "replacement": "grok-voice-3.0",
      "notice_url": "https://docs.x.ai/developers/release-notes"
+    },
+    {
+     "ids": [
+      "grok-4",
+      "grok-4-fast",
+      "grok-4-1-fast"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-15",
+     "replacement": "grok-4.3",
+     "notice_url": "https://web.archive.org/web/20260512072425/https://docs.x.ai/developers/models",
+     "notes": "Named in the May 2026 retirement banner on xAI's models page; the live pages list only the dated IDs."
     }
    ]
   },

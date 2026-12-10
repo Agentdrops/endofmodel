@@ -2,7 +2,7 @@
   "$schema": "./schema.json",
   "provider": "upstage",
   "snapshot_date": "2026-12-10",
-  "source_url": "https://openrouter.ai/models",
+  "source_url": "https://console.upstage.ai/docs/models/history",
   "models": [
     {
       "ids": [
@@ -39,6 +39,16 @@
       "deprecated_on": null,
       "retires_on": "2025-10-14",
       "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
+        "groundedness-check-240502",
+        "solar-1-mini-groundedness-check"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-21",
+      "replacement": null,
       "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -90,9 +100,7 @@
     {
       "ids": [
         "solar-mini-250422",
-        "syn-250326",
-        "solar-mini",
-        "syn"
+        "syn-250326"
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-30",
@@ -102,14 +110,34 @@
     {
       "ids": [
         "solar-pro3-260323",
-        "solar-pro2-251215",
+        "solar-pro2-251215"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-30",
+      "replacement": "solar-pro-4",
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
         "solar-pro3",
         "solar-pro2"
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-30",
       "replacement": "solar-pro-4",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+      "notes": "Support ended for these aliases and all of their versions."
+    },
+    {
+      "ids": [
+        "solar-mini",
+        "syn"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-30",
+      "replacement": "solar-mini-4-5",
+      "notice_url": "https://console.upstage.ai/docs/resources/changelog",
+      "notes": "Support ended for these aliases and all of their versions."
     },
     {
       "ids": [
@@ -161,16 +189,6 @@
       "deprecated_on": null,
       "retires_on": "2026-12-31",
       "replacement": "solar-embedding-2-query",
-      "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-      "ids": [
-        "groundedness-check-240502",
-        "solar-1-mini-groundedness-check"
-      ],
-      "deprecated_on": "2025-10-21",
-      "retires_on": null,
-      "replacement": null,
       "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {

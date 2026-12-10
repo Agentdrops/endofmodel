@@ -3,6 +3,8 @@
 ## Unreleased
 
 - **Maintainer tools reorganised** (no change for users): `scripts/` is now a package grouped by job, run as modules from the repo root: `scripts/sync/` (OpenRouter, official pages, Anthropic), `scripts/sources/` (page tables, page watch), `scripts/checks/` (safety rules, cross-checks, data audit), plus `scripts/common.py` for the shared paths and HTTP code. For example `python scripts/sync_pages.py --dry-run` is now `python -m scripts.sync.pages --dry-run`; `scripts/README.md` lists every command. The weekly sync's state files moved to `.github/state/`, and the tools' tests to `tests/maintainer/`.
+- **Retirements are per platform, OpenRouter included.** A model called through OpenRouter now only gets OpenRouter's own schedule, as Bedrock, Vertex AI and Azure already did. Before, a model with no OpenRouter date fell back to its author's date. OpenRouter often keeps serving a model through another host after the author retires it: `openai/gpt-5` stays on OpenRouter through Azure after OpenAI retires `gpt-5` on 2026-12-11, so it no longer warns through OpenRouter. Called directly, `gpt-5` still warns with OpenAI's date, and on Azure with Azure's date (2027-02-09).
+- The OpenRouter sync records a date only when **every** provider endpoint of a model leaves on it, read from the model's OpenRouter page. OpenRouter's API sets `expiration_date` as soon as one endpoint has a date. Models only some providers leave (`openai/gpt-5`, `gpt-5-mini`, `gpt-5-nano`) are listed in the bot PR instead of recorded.
 - **Fix: the OpenRouter sync missed every model without text output.** OpenRouter's `/api/v1/models` lists only text-output models unless asked for `output_modalities=all`. The sync now asks for all of them (637 models, not 363), so image, audio and embedding models are no longer reported as unknown, and seven expiring models it missed are now tracked: Microsoft `mai-voice-2`, `mai-voice-2-flash` and `mai-transcribe-1.5`, plus three new providers, Fish Audio (`s1`), Liquid (`d1.2-ultra`) and Nace AI (`drex-v1.5`, `drex-v2.0`).
 - **Third audit against official pages**, about 100 more models, each checked against the page it cites:
   - **AI21** sunset its whole Jamba API on 2026-08-09, so every Jamba model now shows as retired that day. Also adds `jamba-large-1.7` and `jamba-mini-2`.
@@ -16,6 +18,12 @@
   - **OpenRouter**: `anthropic/claude-sonnet-4.5`, which OpenRouter serves until 2027-03-30, longer than Anthropic does, plus nine models no provider serves any more.
 - Fix: four Fireworks models on Azure (`fw-glm-5`, `fw-glm-5.1`, `fw-glm-5.2`, `fw-inkling`) were removed. Azure still serves them on provisioned throughput.
 - Fix: Mistral replacements now use the model IDs from Mistral's deprecations table (for example `mistral-small-2603`, `codestral-2508`), and 28 entries that had none now have one. Old Azure `gpt-35-turbo` versions now point to `gpt-35-turbo-0125`.
+- **Fourth audit against official pages**:
+  - Nace AI retired `drex-v1.5` (2026-11-08) and `drex-v2.0` (2026-11-24) earlier than OpenRouter's 2026-12-15 date, and answers them with `drex-max-v1.2`. Four more retired Drex models are added.
+  - Fish Audio's `s1` and `transcribe-1` are served by `s3-pro` and `transcribe-2-pro` after 2026-12-31.
+  - These two files and Upstage's now cite the vendor's own pages, so the OpenRouter sync no longer overwrites them. The page watch also covers the Fish Audio, Liquid and Nace AI deprecation pages (34 pages).
+  - xAI's bare `grok-4`, `grok-4-fast` and `grok-4-1-fast` aliases retired on 2026-05-15, the same day as the dated IDs.
+  - Replacements now match the cited pages: Vertex `gemini-3-pro-image-preview` → `gemini-3-pro-image`, Gemini `gemini-3.1-flash-image` → `gemini-nano-banana-3`, Moonshot entries → `kimi-k3` (or `kimi-k2.6` for the two older notices), `mai-image-2.5` → `mai-image-2.6`.
 - Fix (maintainers): `python -m scripts.sync.anthropic` looked for its data file in the wrong folder after the reorganisation. A new test checks that every tool's default paths exist.
 
 ## 0.5.1 (2026-12-10)
