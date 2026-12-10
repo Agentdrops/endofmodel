@@ -78,3 +78,17 @@ def test_every_page_is_https_and_listed_once():
     missing = data - providers - set(page_watch.COVERED_ELSEWHERE)
     assert not missing, f"add an official page to page_watch.PAGES for: {sorted(missing)}"
     assert set(page_watch.COVERED_ELSEWHERE) <= data  # no stale exemptions
+
+
+def test_known_ids_include_derived_aliases(tmp_path):
+    (tmp_path / "anthropic.json").write_text(
+        json.dumps(
+            {
+                "provider": "anthropic",
+                "snapshot_date": "2026-01-01",
+                "models": [{"ids": ["claude-x-4-5-20250101"], "retires_on": None}],
+            }
+        )
+    )
+    known = page_watch.known_ids(tmp_path)
+    assert {"claude-x-4-5-20250101", "claude-x-4-5"} <= known

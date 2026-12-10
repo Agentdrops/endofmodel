@@ -48,10 +48,16 @@ def parse_dates(text: str) -> list:
             pass
     for m in _LONG.finditer(low):
         month = [x[:3] for x in _MONTHS].index(m[1][:3]) + 1
-        found.append((m.start(), date(int(m[3]), month, int(m[2]))))
+        try:
+            found.append((m.start(), date(int(m[3]), month, int(m[2]))))
+        except ValueError:  # "February 30, 2027": a typo on the page, not a date
+            pass
     for m in _DAY_FIRST.finditer(low):
         month = [x[:3] for x in _MONTHS].index(m[2][:3]) + 1
-        found.append((m.start(), date(int(m[3]), month, int(m[1]))))
+        try:
+            found.append((m.start(), date(int(m[3]), month, int(m[1]))))
+        except ValueError:
+            pass
     for m in _US_NUMERIC.finditer(low):
         year = int(m[3]) + (2000 if len(m[3]) == 2 else 0)
         try:
@@ -199,7 +205,10 @@ def model_ids_in(cell: str) -> list:
     out = []
     for w in words:
         w = w.strip("()[]*.,;:").lower()
-        if re.fullmatch(r"[a-z0-9][a-z0-9._:@/-]*", w) and re.search(r"\d|-", w) and len(w) > 2:
+        # A backticked word is an ID even without a digit or dash (Cohere's `summarize`);
+        # loose words need one, so plain prose ("Model", "None") isn't taken for an ID.
+        shaped = bool(ticked) or re.search(r"\d|-", w)
+        if re.fullmatch(r"[a-z0-9][a-z0-9._:@/-]*", w) and shaped and len(w) > 2:
             if not re.fullmatch(r"[\d.:-]+", w) and w not in out:
                 out.append(w)
     return out

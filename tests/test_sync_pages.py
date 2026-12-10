@@ -193,6 +193,32 @@ def test_a_page_that_disagrees_with_most_of_our_data_writes_nothing():
     assert rep.added == [("m-new", "2027-02-01")]
 
 
+def test_a_page_with_no_table_or_only_unfamiliar_models_is_held():
+    data = doc([entry([f"m-{i}"], f"2027-01-0{i}") for i in range(1, 7)])
+    before = copy.deepcopy(data)
+    # The page loaded, but its table is gone: the provider would silently stop syncing.
+    rep = sync_pages.sync_page(URL, "openai", {}, "Our models are listed elsewhere.", data, TODAY)
+    assert rep.held and "no deprecation table" in rep.hold_reason
+    # A changed layout yielding only IDs we don't know: too little overlap to trust.
+    rows = "".join(f"| 2027-03-0{i} | `x-{i}` |\n" for i in range(1, 7))
+    page = "| Shutdown date | Model |\n|---|---|\n" + rows
+    rep = sync_pages.sync_page(URL, "openai", {}, page, data, TODAY)
+    assert rep.held and rep.added == [] and data == before
+    assert "shares only 0" in sync_pages.markdown([rep])
+    # A few new models next to known ones are ordinary news.
+    page += "".join(f"| 2027-01-0{i} | `m-{i}` |\n" for i in range(1, 7))
+    rep = sync_pages.sync_page(URL, "openai", {}, page, data, TODAY)
+    assert not rep.held and len(rep.added) == 6
+
+
+def test_impossible_dates_are_skipped_and_backticked_words_are_ids():
+    assert page_tables.parse_dates("February 30, 2027 or 30 February 2027, then 2027-03-01") == [
+        date(2027, 3, 1)
+    ]
+    assert page_tables.model_ids_in("`command`, `summarize`") == ["command", "summarize"]
+    assert page_tables.model_ids_in("None") == []  # a loose word still needs a digit or dash
+
+
 def test_pages_listing_current_models_add_them_only_near_retirement():
     page = (
         "| Model ID | Release date | Retirement date |\n|---|---|---|\n"

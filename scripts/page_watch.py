@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from endofmodel.registry import normalize  # noqa: E402
+from endofmodel.registry import derived_aliases, normalize  # noqa: E402
 
 STATE = ROOT / ".github" / "page-watch.json"
 DATA_DIR = ROOT / "src" / "endofmodel" / "data"
@@ -166,6 +166,8 @@ def known_ids(data_dir: Path = DATA_DIR) -> set:
             for mid in entry.get("ids", []):
                 mid = mid.lower()
                 known |= {mid, mid.split("/")[-1], normalize(mid)[0]}
+                # The undated aliases lookups also answer for (claude-opus-4-5).
+                known |= set(derived_aliases(doc["provider"], mid))
     return known
 
 

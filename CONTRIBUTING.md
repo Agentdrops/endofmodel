@@ -44,8 +44,11 @@ No API keys are needed.
   (listed in `WRITE`) and updates the data files like the OpenRouter sync: a new model with a
   retirement date is added, a changed retirement date is updated, an empty `deprecated_on` or
   `replacement` is filled in. Nothing is deleted and hand-written fields stay. A model listed
-  twice with different dates is reported, not changed. A page that disagrees with more than
-  20% of our data writes nothing and holds the PR. Pages that also list current models
+  twice with different dates is left unchanged, and is reported unless our date is one of
+  them (Bedrock's regional dates use the earliest instead). A page writes nothing and holds the PR when, once at least 5
+  of its models are compared with ours, more than 20% disagree; when it would add 5 or more
+  models but shares fewer than 5 with our data; or when it has no readable table left.
+  Pages that also list current models
   (Vertex, Azure) add a model only once it retires within 120 days. Try it with
   `python scripts/sync_pages.py --dry-run`.
 - `scripts/page_watch.py`: fetches every provider's official deprecation page (listed in
@@ -59,8 +62,9 @@ No API keys are needed.
 - `scripts/data_guard.py`: the safety rules. A missing model, an earlier retirement date, a shrinking provider, a removed file, or loss of more than 10% of an active list puts the PR on HOLD.
   Confirm each listed change on the official page before merging.
 
-Each script takes `--report`, and most take `--input` for a saved response, so you can run
-them locally. `scripts/sync_anthropic.py` (Anthropic's Models API) also exists for anyone with an
+Each script takes `--report`, so you can run it locally. `sync_openrouter.py` and
+`crosscheck.py` also take `--input` (and `crosscheck.py` `--litellm-input` and
+`--modelsdev-input`) to read a saved response instead of fetching it. `scripts/sync_anthropic.py` (Anthropic's Models API) also exists for anyone with an
 `ANTHROPIC_API_KEY`, but the weekly sync doesn't use it.
 
 ## OpenRouter-synced providers

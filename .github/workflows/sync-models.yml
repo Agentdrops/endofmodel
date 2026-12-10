@@ -112,7 +112,9 @@ jobs:
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
             || steps.pages.outputs.hold == 'true') && 'HOLD: ' || '' }}chore(registry): weekly
             model data sync
+          # always-true also turns an open sync PR into a draft when a later run raises a
+          # HOLD (plain true only applies when the PR is created).
           draft: >-
-            ${{ steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
-            || steps.pages.outputs.hold == 'true' }}
+            ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
+            || steps.pages.outputs.hold == 'true') && 'always-true' || 'false' }}
           body-path: ${{ runner.temp }}/sync-report.md

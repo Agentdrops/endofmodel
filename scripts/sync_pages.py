@@ -14,8 +14,11 @@ Safety, on top of ``data_guard.py`` (which holds the PR when a date moves earlie
 
 * A model the page lists twice with different dates is left alone and reported, unless the
   page sets dates by region (Bedrock), where the earliest one counts.
-* If the page disagrees with our data on more than 20% of the models we already have, its
-  layout has probably changed: **that page writes nothing** and the PR is held.
+* If the page disagrees with our data on more than 20% of the models we already have (once
+  at least ``MIN_COMPARED`` are compared), its layout has probably changed: **that page writes
+  nothing** and the PR is held. So is a page with no deprecation table left, and a page
+  that would add ``MIN_COMPARED`` or more models while sharing fewer than ``MIN_COMPARED``
+  with our data: with so little overlap, a changed layout can't be told from news.
 * Pages that also list current models (Vertex's model versions, Azure's schedule) only add a
   model once its retirement is within ``ADD_WITHIN_DAYS``; rows marked "Active" never count.
 
@@ -157,6 +160,7 @@ class PageReport:
     compared: int = 0
     disagree: int = 0
     held: bool = False
+    hold_reason: str = ""
     error: str = ""
 
 
@@ -165,7 +169,11 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
     rep = PageReport(provider, url)
     found = collect(text, provider, opts)
     if not found:
+        # The page loaded but has no table we can read: its layout has probably changed,
+        # and this provider would silently stop being synced.
         rep.error = "no deprecation table found on the page"
+        rep.held = True
+        rep.hold_reason = "no deprecation table found, so its layout has probably changed"
         return rep
     index = {}
     for entry in doc["models"]:
@@ -226,6 +234,18 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
 
     if rep.compared >= MIN_COMPARED and rep.disagree / rep.compared > MAX_DISAGREE:
         rep.held = True
+        rep.hold_reason = (
+            f"the page disagrees with our data on {rep.disagree} of {rep.compared} models, "
+            "so its layout has probably changed"
+        )
+        return rep
+    adds = sum(1 for p in plan if p[0] == "add")
+    if adds >= MIN_COMPARED and rep.compared < MIN_COMPARED:
+        rep.held = True
+        rep.hold_reason = (
+            f"the page would add {adds} models but shares only {rep.compared} with our data, "
+            "too few to tell news from a changed layout"
+        )
         return rep
     for kind, target, model_id, key, old, new in plan:
         if kind == "add":
@@ -283,11 +303,8 @@ def markdown(reports) -> str:
             continue
         out += [f"### {r.provider}: {r.url}", ""]
         if r.held:
-            out.append(
-                f"- **HOLD**: the page disagrees with our data on {r.disagree} of {r.compared} "
-                "models, so its layout has probably changed. Nothing was written from it."
-            )
-        if r.error:
+            out.append(f"- **HOLD**: {r.hold_reason}. Nothing was written from it.")
+        if r.error and not r.held:
             out.append(f"- Not read: {r.error}")
         for model_id, retires in r.added:
             out.append(f"- Added `{model_id}`, retires {retires}")
@@ -320,7 +337,7 @@ def main(argv: list | None = None) -> int:
         args.report.write_text(text, encoding="utf-8")
     hold = any(r.held for r in reports)
     if hold:
-        print("::warning::An official page disagrees with most of our data; PR held.")
+        print("::warning::An official page could not be trusted this week; PR held.")
     if args.github_output and os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
             fh.write(f"hold={'true' if hold else 'false'}\n")

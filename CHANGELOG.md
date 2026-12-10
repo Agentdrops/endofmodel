@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Official page sync, no API keys**: every week the sync reads the deprecation tables on 13 official pages (OpenAI, Anthropic, Gemini, Vertex AI, Bedrock, Azure, Mistral, Groq, Together AI, Cohere, AI21) and writes new deprecated models and changed retirement dates into the bot PR, like the OpenRouter sync (`scripts/sync_pages.py`). A page that disagrees with most of the existing data writes nothing and holds the PR.
-- **Official page watch**: every week the sync reads each provider's official deprecation page (22 pages across all 16 providers with hand-written data) and reports model IDs and dates that appeared or disappeared, marking IDs endofmodel doesn't have yet (`scripts/page_watch.py`).
+- **Official page watch**: every week the sync reads each provider's official deprecation page (31 pages, see below) and reports model IDs and dates that appeared or disappeared, marking IDs endofmodel doesn't have yet (`scripts/page_watch.py`).
 - **Every provider watched**: Z.ai, Moonshot (Kimi), Upstage and inclusionAI (Ant Ling) now have their official pages watched too (31 pages in all); Microsoft's models are covered by the Azure pages. A test fails if a provider's data file has no watched page.
 - **New providers called out**: the bot PR starts with a "New providers" section when a cross-check source lists deprecations for a provider endofmodel doesn't track yet, the first week it does. CONTRIBUTING has the checklist for adding one.
 - **More cross-checks**: besides deprecations.info, the sync compares the data with LiteLLM's model file (over a thousand deprecation dates with source links) and models.dev. Report only.
