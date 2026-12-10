@@ -84,10 +84,13 @@ def test_direct_callers_still_get_the_provider_schedule():
         assert s.retires_on == date(2999, 1, 1)
 
 
-def test_falls_back_to_author_schedule_when_openrouter_has_no_date():
+def test_author_schedule_does_not_apply_through_openrouter():
+    # Retirements are per platform: OpenRouter may keep serving a model through another
+    # host after its author retires it, so with no OpenRouter date it is not retired there.
+    assert check("openai/test-retired-model", "openai").status is Status.RETIRED
     s = check("openai/test-retired-model", "openrouter")
-    assert s.status is Status.RETIRED
-    assert s.provider == "openai"
+    assert s.status is not Status.RETIRED
+    assert s.provider != "openai"
 
 
 def test_openrouter_only_model_found_without_provider():
@@ -146,9 +149,7 @@ def test_scan_finds_openrouter_ids(tmp_path_factory):
 @pytest.mark.parametrize(
     "model, provider",
     [
-        ("anthropic/claude-test-4.5", "openrouter"),  # OpenRouter's spelling, no OR date
-        ("openrouter/anthropic/claude-test-4.5", None),
-        ("anthropic/claude-test-4.5", None),
+        ("anthropic/claude-test-4.5", None),  # OpenRouter's spelling, called directly
         ("claude-test-4-5", None),  # Anthropic's own undated alias
         ("claude-test-4-5-20250101", None),
     ],
@@ -161,7 +162,15 @@ def test_anthropic_ids_resolve_from_openrouter_spelling(model, provider):
 
 
 def test_anthropic_version_in_middle_of_id():
-    assert check("anthropic/claude-test-3.5-haiku", "openrouter").status is Status.RETIRED
+    assert check("anthropic/claude-test-3.5-haiku").status is Status.RETIRED
+
+
+def test_no_openrouter_date_means_no_warning_through_openrouter():
+    for model, provider in [
+        ("anthropic/claude-test-4.5", "openrouter"),
+        ("openrouter/anthropic/claude-test-4.5", None),
+    ]:
+        assert check(model, provider).retires_on is None, model
 
 
 def test_no_prefix_collisions_between_versions():

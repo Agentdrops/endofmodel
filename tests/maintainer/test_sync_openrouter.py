@@ -229,3 +229,38 @@ def test_unchanged_model_list_date_is_refreshed_every_few_days(data_dir):
     md = report.to_markdown(date(2026, 6, 4))
     assert "date was refreshed" in md and "No changes." not in md
     assert sync_mod.REFRESH_LIST_AFTER_DAYS < 7  # every weekly run refreshes it
+
+
+def test_date_kept_only_when_every_endpoint_leaves(data_dir):
+    # Retirements are per platform: openai/gpt-5 stays on OpenRouter through Azure after
+    # OpenAI's endpoint goes, so OpenRouter itself isn't retiring it.
+    pages = {
+        "openai/gpt-5": [None, "2026-12-11"],  # one provider stays
+        "openai/o3": ["2026-12-11", "2026-12-11"],  # every provider leaves
+        "mistralai/mistral-old": None,  # page unreadable: trust the API
+    }
+    models = [
+        m("openai/gpt-5", "2026-12-11"),
+        m("openai/o3", "2026-12-11"),
+        m("mistralai/mistral-old", "2026-09-30"),
+    ]
+    report = sync_mod.sync(models, data_dir, TODAY, endpoints=pages.get)
+    ours = {e["ids"][0]: e["retires_on"] for e in read(data_dir, "openrouter")["models"]}
+    assert ours == {"openai/o3": "2026-12-11", "mistralai/mistral-old": "2026-09-30"}
+    assert report.partly_leaving == [("openai/gpt-5", "2026-12-11")]
+    assert "only some providers leave" in report.to_markdown(TODAY)
+
+
+def test_endpoint_dates_reads_escaped_page_data(monkeypatch):
+    page = (
+        r"{\"deprecation_date\":null,\"variant_deprecation_date\":\"2026-01-01\"},"
+        r"{\"x\":1,\"deprecation_date\":\"2026-12-11T13:00:00.000Z\"}"
+    )
+    monkeypatch.setattr(sync_mod, "http_get", lambda url: (page, "text/html"))
+    assert sync_mod.endpoint_dates("openai/gpt-5") == [None, "2026-12-11"]
+
+    def offline(url):
+        raise OSError("down")
+
+    monkeypatch.setattr(sync_mod, "http_get", offline)
+    assert sync_mod.endpoint_dates("openai/gpt-5") is None

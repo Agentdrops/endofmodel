@@ -44,8 +44,11 @@ def test_current_model_is_silent(callback, events):
 
 def test_openrouter_routing_uses_openrouter_schedule(events):
     cb = EndOfModelLiteLLM()
-    kwargs = {"model": "openai/gpt-5", "litellm_params": {"custom_llm_provider": "openrouter"}}
-    cb.log_pre_api_call("openai/gpt-5", MSG, kwargs)
+    kwargs = {
+        "model": "openai/gpt-4o-2024-05-13",
+        "litellm_params": {"custom_llm_provider": "openrouter"},
+    }
+    cb.log_pre_api_call("openai/gpt-4o-2024-05-13", MSG, kwargs)
     assert events and events[0].status.provider == "openrouter"
 
 

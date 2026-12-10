@@ -46,7 +46,7 @@ from datetime import date
 from pathlib import Path
 
 from endofmodel.registry import derived_aliases
-from scripts.common import DATA_DIR, dump, get_json, write_github_output
+from scripts.common import DATA_DIR, dump, get_json, http_get, write_github_output
 
 # The bare URL lists only models with text output.
 API_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
@@ -96,6 +96,8 @@ class Report:
     catalog_size: int = 0
     catalog_blocked: str | None = None  # why the catalog change was not applied
     list_refreshed: bool = False  # unchanged model list, date refreshed
+    # (openrouter_id, date): only some providers leave on that date; OpenRouter keeps serving it
+    partly_leaving: list = field(default_factory=list)
 
     @property
     def has_changes(self) -> bool:
@@ -148,6 +150,11 @@ class Report:
             "FYI: still listed but OpenRouter dropped the expiry date (kept; check for a reprieve)",
             "| Provider | Model | Retires on |",
             self.unscheduled,
+        )
+        table(
+            "FYI: only some providers leave; OpenRouter keeps serving these (no date recorded)",
+            "| OpenRouter model | Date some providers leave |",
+            self.partly_leaving,
         )
         if self.catalog_blocked:
             out += ["### HOLD: OpenRouter's model list not applied", "", self.catalog_blocked, ""]
@@ -439,9 +446,46 @@ def hand_curated(data_dir: Path) -> set:
     return out
 
 
+_ENDPOINT_DATE = re.compile(r'[,{]\\?"deprecation_date\\?":(null|\\?"\d{4}-\d\d-\d\d)')
+
+
+def endpoint_dates(openrouter_id: str) -> list | None:
+    """The ``deprecation_date`` of each provider endpoint on the model's OpenRouter page
+    (``None`` for an endpoint with no date), or ``None`` when the page can't be read.
+
+    The API's ``expiration_date`` is set as soon as one endpoint has a date, but OpenRouter
+    keeps serving the model through the others (``openai/gpt-5`` stays on Azure after OpenAI
+    retires it). The page shows its "Retiring" banner only when every endpoint is dated.
+    """
+    try:
+        page, _ = http_get(f"{SOURCE_URL.rsplit('/', 1)[0]}/{openrouter_id}")
+    except OSError:
+        return None
+    found = _ENDPOINT_DATE.findall(page)
+    return [None if v == "null" else v.lstrip('\\"') for v in found] or None
+
+
+def keep_whole_model_dates(found: dict, still_served, report: Report) -> None:
+    """Retirements are per platform: drop an OpenRouter date when some provider endpoint
+    has none, i.e. OpenRouter goes on serving the model after that date."""
+    for (provider, prefix, bare), exp in sorted(found.items()):
+        if not exp:
+            continue
+        dates = still_served(f"{prefix}/{bare}")
+        if dates and None in dates:
+            found[(provider, prefix, bare)] = None
+            report.partly_leaving.append((f"{prefix}/{bare}", exp))
+
+
 def sync(
-    models: list, data_dir: Path = DATA_DIR, today: date | None = None, write: bool = True
+    models: list,
+    data_dir: Path = DATA_DIR,
+    today: date | None = None,
+    write: bool = True,
+    endpoints=None,
 ) -> Report:
+    """``endpoints``: optional ``openrouter_id -> [date | None, ...]`` (see
+    :func:`endpoint_dates`); without it the API's ``expiration_date`` is taken as is."""
     today = today or date.today()
     report = Report()
     # A response that looks broken must not change any file, not just the model list.
@@ -450,6 +494,8 @@ def sync(
         report.catalog_blocked = blocked
         return report
     found = collect(models)
+    if endpoints:
+        keep_whole_model_dates(found, endpoints, report)
     _check_curated(found, data_dir, report)
 
     curated = set(CURATED.values()) | hand_curated(data_dir)
@@ -497,7 +543,9 @@ def main(argv: list | None = None) -> int:
     else:
         models = fetch_models()
 
-    report = sync(models, args.data_dir, write=not args.dry_run)
+    # A saved response is replayed as is; a live run checks each provider endpoint too.
+    endpoints = None if args.input else endpoint_dates
+    report = sync(models, args.data_dir, write=not args.dry_run, endpoints=endpoints)
     md = report.to_markdown(date.today())
     if args.report:
         args.report.write_text(md, encoding="utf-8")

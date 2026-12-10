@@ -235,13 +235,11 @@ class Registry:
         provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
         full = _openrouter_id(model)
         if provider == OPENROUTER:
-            # Called through OpenRouter: its own schedule first, then the model author's
-            # (OpenRouter can't keep serving a model its author has shut down).
+            # Called through OpenRouter: only OpenRouter's own schedule counts, like any
+            # platform. It often keeps serving a model through another host after the
+            # author retires it (openai/gpt-5 stays on Azure after OpenAI's 2026-12-11).
             hit = self._by_id.get((OPENROUTER, full))
-            if hit:
-                return self._with_author_replacement(hit, full)
-            name, hint = normalize(full)
-            provider = _PROVIDER_ALIASES.get(hint or "", hint)
+            return self._with_author_replacement(hit, full) if hit else None
         if provider:
             # A host's own IDs can carry another author's prefix (Groq's "qwen/qwen3-32b").
             hit = self._by_id.get((provider, name)) or self._by_id.get(
