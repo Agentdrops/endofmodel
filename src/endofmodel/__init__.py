@@ -13,7 +13,7 @@ Quick start::
 
 from __future__ import annotations
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 from .core import ModelStatus, Status, assert_models_ok, check
 from .exceptions import (
