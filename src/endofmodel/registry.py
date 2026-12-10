@@ -319,6 +319,11 @@ def get_registry() -> Registry:
     return _build()
 
 
+def first_load_may_block() -> bool:
+    """True until the registry is loaded, if loading may download data (auto-update on)."""
+    return not _auto_checked and remote.auto_update_enabled()
+
+
 def data_info() -> remote.DataInfo | None:
     """Which data is in use: bundled or downloaded, its version, and how old it is."""
     return get_registry().info

@@ -18,6 +18,7 @@ error into a clear :class:`ModelRetiredError`, use :func:`translate_errors`.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -40,7 +41,7 @@ from .exceptions import (
     UnknownModelWarning,
 )
 from .platforms import AZURE, BEDROCK, PLATFORMS, VERTEX
-from .registry import normalize
+from .registry import first_load_may_block, normalize
 
 logger = logging.getLogger("endofmodel")
 
@@ -325,6 +326,16 @@ def _on_response(response: Any) -> None:
 
 
 async def _on_request_async(request: Any) -> None:
+    # With auto-update on, the first check may download data (blocking urllib, a few seconds
+    # at most): do that one in a thread so it never stalls the event loop.
+    if first_load_may_block():
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:  # not asyncio (e.g. trio): check inline
+            pass
+        else:
+            await asyncio.to_thread(_on_request, request)
+            return
     _on_request(request)
 
 

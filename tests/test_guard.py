@@ -228,3 +228,32 @@ def test_openai_translate_errors_real_sdk():
 def test_wrap_rejects_unknown_objects():
     with pytest.raises(TypeError):
         endofmodel.wrap(object())
+
+
+@pytest.mark.asyncio
+async def test_first_auto_update_does_not_block_the_event_loop(monkeypatch, events):
+    import asyncio
+    import time
+
+    from endofmodel import registry, remote
+
+    monkeypatch.setenv("ENDOFMODEL_AUTO_UPDATE", "1")
+    monkeypatch.delenv("ENDOFMODEL_OFFLINE")  # refresh() is faked below: no network
+    monkeypatch.setattr(registry, "_auto_checked", False)
+    monkeypatch.setattr(remote, "refresh", lambda *a, **k: time.sleep(0.3))  # slow download
+    ticks = 0
+
+    async def ticker():
+        nonlocal ticks
+        while True:
+            ticks += 1
+            await asyncio.sleep(0.01)
+
+    tick = asyncio.create_task(ticker())
+    client = endofmodel.async_http_client(transport=httpx.MockTransport(_handler()))
+    await client.post(
+        "https://api.openai.com/v1/chat/completions", json={"model": "test-deprecated-model"}
+    )
+    tick.cancel()
+    assert ticks > 10  # the loop kept running during the 0.3 s download
+    assert [e.kind for e in events] == ["deprecated"]
