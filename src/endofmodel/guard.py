@@ -18,6 +18,7 @@ error into a clear :class:`ModelRetiredError`, use :func:`translate_errors`.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -39,8 +40,8 @@ from .exceptions import (
     RetiredModelWarning,
     UnknownModelWarning,
 )
-from .platforms import BEDROCK, PLATFORMS, VERTEX
-from .registry import normalize
+from .platforms import AZURE, BEDROCK, PLATFORMS, VERTEX
+from .registry import first_load_may_block, normalize
 
 logger = logging.getLogger("endofmodel")
 
@@ -50,7 +51,25 @@ _HOST_PROVIDER = {
     "claude.googleapis.com": "anthropic",  # Claude on Google Cloud (Anthropic managed)
     "generativelanguage.googleapis.com": "gemini",
     "openrouter.ai": "openrouter",
+    "api.mistral.ai": "mistral",
+    "api.groq.com": "groq",
+    "api.fireworks.ai": "fireworks",
+    "api.cohere.com": "cohere",
+    "api.cohere.ai": "cohere",
+    "api.x.ai": "xai",
+    "api.deepseek.com": "deepseek",
+    "api.together.xyz": "together",
+    "api.together.ai": "together",
+    "api.perplexity.ai": "perplexity",
+    "dashscope.aliyuncs.com": "qwen",
+    "dashscope-intl.aliyuncs.com": "qwen",
+    "api.ai21.com": "ai21",
 }
+# Microsoft Foundry / Azure OpenAI resources: the body's "model" is a deployment name.
+_AZURE_HOST = re.compile(
+    r"[a-z0-9-]+\.(?:openai\.azure\.com|services\.ai\.azure\.com|cognitiveservices\.azure\.com)"
+)
+_AZURE_DEPLOYMENT = re.compile(r"/openai/deployments/(?P<name>[^/]+)/")
 _GEMINI_PATH = re.compile(r"/models/([^/:]+):(\w+)")
 # Amazon Bedrock runtime: the model ID (URL-encoded, may be an ARN) is in the path.
 # Hosts per AWS's endpoint rules: commercial and GovCloud (*.amazonaws.com), dual-stack
@@ -207,10 +226,23 @@ def check_served_model(
 # --------------------------------------------------------------------------- request parsing
 
 
+def _body_streams(request: Any) -> bool:
+    try:
+        body = json.loads(request.content or b"{}")
+    except Exception:
+        return False
+    return bool(isinstance(body, dict) and body.get("stream"))
+
+
 def model_from_request(request: Any) -> tuple:
     """Return ``(model, provider_hint, is_streaming)`` for an ``httpx.Request``."""
     host, path = request.url.host, request.url.path
     provider = _HOST_PROVIDER.get(host)
+    if _AZURE_HOST.fullmatch(host):
+        provider = AZURE
+        m = _AZURE_DEPLOYMENT.search(path)
+        if m:
+            return unquote(m["name"]), AZURE, _body_streams(request)
     if _BEDROCK_HOST.fullmatch(host):
         provider = BEDROCK
         m = _BEDROCK_PATH.search(request.url.raw_path.decode("ascii", "replace"))
@@ -294,6 +326,16 @@ def _on_response(response: Any) -> None:
 
 
 async def _on_request_async(request: Any) -> None:
+    # With auto-update on, the first check may download data (blocking urllib, a few seconds
+    # at most): do that one in a thread so it never stalls the event loop.
+    if first_load_may_block():
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:  # not asyncio (e.g. trio): check inline
+            pass
+        else:
+            await asyncio.to_thread(_on_request, request)
+            return
     _on_request(request)
 
 
@@ -325,9 +367,15 @@ def _http_modules() -> list:
     return modules
 
 
-def _http_module(kwargs: dict):
-    """Pick the library for a new client: the one the given transport belongs to, if any."""
+def _http_module(kwargs: dict, library: str | None = None):
+    """Pick the library for a new client: the one asked for, else the one the given transport
+    belongs to, else the preferred one."""
     modules = _http_modules()
+    if library is not None:
+        for mod in modules:
+            if mod.__name__ == library:
+                return mod
+        raise ImportError(f"{library} is not installed: pip install {library}")
     transport = kwargs.get("transport")
     if transport is not None:
         root = type(transport).__module__.split(".")[0]
@@ -344,20 +392,21 @@ def _merge_hooks(existing: dict | None, req: Callable, resp: Callable) -> dict:
     return hooks
 
 
-def http_client(**kwargs: Any):
+def http_client(library: str | None = None, **kwargs: Any):
     """An HTTP client with endofmodel hooks, for ``OpenAI(http_client=...)`` and friends.
 
     Returns an ``httpx2.Client`` when ``httpx2`` is installed (current OpenAI and Anthropic
-    SDKs), otherwise an ``httpx.Client``. Extra kwargs go to the client.
+    SDKs), otherwise an ``httpx.Client``. SDKs that need plain httpx (Groq, Cohere, Mistral)
+    take ``library="httpx"``. Extra kwargs go to the client.
     """
-    mod = _http_module(kwargs)
+    mod = _http_module(kwargs, library)
     kwargs["event_hooks"] = _merge_hooks(kwargs.get("event_hooks"), _on_request, _on_response)
     return mod.Client(**kwargs)
 
 
-def async_http_client(**kwargs: Any):
+def async_http_client(library: str | None = None, **kwargs: Any):
     """Async version of :func:`http_client` (for ``AsyncOpenAI``, ``AsyncAnthropic``...)."""
-    mod = _http_module(kwargs)
+    mod = _http_module(kwargs, library)
     kwargs["event_hooks"] = _merge_hooks(
         kwargs.get("event_hooks"), _on_request_async, _on_response_async
     )

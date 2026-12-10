@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "provider": "deepseek",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://api-docs.deepseek.com/updates/",
+  "models": [
+    {
+      "ids": [
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ],
+      "deprecated_on": "2026-04-24",
+      "retires_on": "2026-07-24",
+      "replacement": "deepseek-flash",
+      "notice_url": "https://api-docs.deepseek.com/updates/",
+      "notes": "Fully retired and inaccessible after 2026-07-24 15:59 UTC. DeepSeek named deepseek-v4-flash as the replacement; that was itself retired on 2026-09-10 and now routes to deepseek-flash."
+    },
+    {
+      "ids": [
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ],
+      "deprecated_on": "2026-09-10",
+      "retires_on": "2026-09-10",
+      "replacement": "deepseek-flash",
+      "notice_url": "https://api-docs.deepseek.com/updates/",
+      "redirects_to": "deepseek-flash",
+      "notes": "Retired 2026-09-10; the names are temporarily routed to V4.1 Flash (deepseek-flash). No shutdown date for the names yet."
+    }
+  ]
+}

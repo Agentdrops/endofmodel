@@ -12,3 +12,5 @@ build/
 htmlcov/
 .env
 .DS_Store
+coverage.xml
+.coverage

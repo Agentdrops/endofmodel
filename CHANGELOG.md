@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **Gemini on Vertex AI**: Google's own retirement dates for Gemini, Imagen, Veo, embedding and PaLM models on Vertex (from Google's model versions page) are in the `vertex` data. `vertex_ai/gemini-2.5-pro` now retires 2026-10-20 (Vertex), while `gemini-2.5-pro` keeps the Gemini API's 2026-12-01. This restores the Gemini-on-Vertex warnings that 0.4.0 turned into unknown.
+- **New providers**, from each provider's own deprecation page: Microsoft Foundry / Azure OpenAI (343 model IDs, as a platform with its own dates: `azure/gpt-4o-2024-05-13` runs until 2027-01-14 on Azure though OpenAI retired it on 2026-10-23), Groq, Fireworks AI, Together AI, Cohere, xAI, DeepSeek, Perplexity, AI21 and Alibaba Model Studio (Qwen, Wan). Mistral now comes from Mistral's own page instead of OpenRouter. The runtime guard knows their API hosts, and Azure deployment URLs.
+- **37 older OpenAI models** (davinci, curie, text-davinci-003, gpt-3.5-turbo-0301, gpt-4-vision-preview and more) and **6 Gemini models** (gemini-4-argon, lyria-realtime-exp and preview Imagen and Veo models), found by the cross-check and confirmed on the official pages.
+- **Live-call warnings for every provider**: the guard already worked with any httpx-based SDK; it now knows each new provider's API host, so calls are checked against that provider's dates. LiteLLM (`ai21_chat`) and LangChain (`azure_openai`, Azure endpoints) labels map to the right provider. New `http_client(library="httpx")` for SDKs that reject httpx2 clients (Groq, Cohere, Mistral; tested with their real SDKs). The README shows how to plug it into each SDK.
+- **Every OpenRouter model**: the sync now records OpenRouter's full model list, so a model ID OpenRouter doesn't serve shows as unknown (only while the list is under 7 days old). Models that vanish from it without an existing retirement entry are recorded as retired that day.
+- `scan` no longer reports single-word model IDs (Cohere's `command`, OpenAI's `ada`) found in free text; `check` still knows them. A deprecated model with no retirement date shows as "deprecated, no retirement date yet".
+- Fix: with `ENDOFMODEL_AUTO_UPDATE=1`, the first async call no longer blocks the event loop while fresh data downloads (up to a few seconds); the download runs in a thread.
+- Fix: the OpenRouter sync no longer rewrites hand-curated data files (it re-sorted the Bedrock and Vertex files).
+- **Daily data sync** (maintainers): the sync workflow now runs every day, and also syncs Anthropic's lifecycle dates and active models from the Models API (`scripts/sync_anthropic.py`).
+- **Cross-check** with deprecations.info on every sync (`scripts/crosscheck.py`): models it lists that the data lacks, and dates that differ, appear in the sync PR. It never writes data.
+- **Safety rules** for automatic updates (`scripts/data_guard.py`): a sync where a model disappeared, a retirement date moved earlier, a provider lost entries, a model list dropped by more than 10% or a data file was removed opens as a draft PR marked HOLD.
+
 ## 0.4.1 (2026-12-10)
 
 - README: removed the maintainer release steps, so they no longer show on PyPI. No code or data changes.

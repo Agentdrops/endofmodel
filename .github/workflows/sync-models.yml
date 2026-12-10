@@ -1,19 +1,31 @@
-name: Sync models from OpenRouter
+name: Sync model data
 
-# Weekly: pull model expiry dates from OpenRouter's public models API and open (or update)
-# a single PR with the registry changes. Nothing is merged automatically.
+# Daily: pull model lifecycle data from each source, check it, and open (or update) a single
+# PR with the registry changes. Nothing is merged automatically.
+#
+#   1. Anthropic Models API (official dates; needs the ANTHROPIC_API_KEY secret, else skipped)
+#   2. OpenRouter's public model list (expiry dates for the providers it serves). A response
+#      where too many models vanished at once is refused: nothing is written, and the PR
+#      is held.
+#   3. Cross-check with deprecations.info (report only: possibly missing models, dates
+#      that differ)
+#   4. Safety rules: a model that disappeared, a retirement date that moved earlier, a
+#      provider that shrank, a sharp drop in a model list, or a removed data file holds the
+#      update. The PR is then
+#      opened as a draft titled "HOLD" so it can't be merged by accident.
 #
 # One-time setup:
 #   Settings -> Actions -> General -> Workflow permissions ->
 #     tick "Allow GitHub Actions to create and approve pull requests".
-#   Optional: add a SYNC_PR_TOKEN secret (fine-grained PAT with contents + pull-requests
-#     write). PRs opened with the default GITHUB_TOKEN don't trigger ci.yml; this workflow
-#     runs the tests itself before opening the PR, so that's safe, but a PAT gives you the
-#     normal CI checks on the PR too.
+#   Settings -> Secrets and variables -> Actions:
+#     ANTHROPIC_API_KEY  - any key; the job only lists models (no tokens are used).
+#     SYNC_PR_TOKEN      - optional fine-grained PAT (contents + pull-requests write). PRs
+#                          opened with the default GITHUB_TOKEN don't trigger ci.yml; this
+#                          workflow runs the tests itself, but a PAT gives the PR normal CI.
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+    - cron: "0 6 * * *" # every day 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -35,15 +47,39 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
 
+      - name: Keep a copy of the data before syncing
+        run: cp -r src/endofmodel/data "$RUNNER_TEMP/base-data"
+
+      - name: Sync from Anthropic's Models API
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/sync_anthropic.py --report "$RUNNER_TEMP/anthropic.md"
+
       - name: Sync from OpenRouter
-        run: python scripts/sync_openrouter.py --report "$RUNNER_TEMP/sync-report.md"
+        id: openrouter
+        run: >
+          python scripts/sync_openrouter.py --report "$RUNNER_TEMP/openrouter.md"
+          --github-output
+
+      - name: Cross-check with deprecations.info
+        run: python scripts/crosscheck.py --report "$RUNNER_TEMP/crosscheck.md"
+
+      - name: Safety rules
+        id: guard
+        run: >
+          python scripts/data_guard.py --base-dir "$RUNNER_TEMP/base-data"
+          --report "$RUNNER_TEMP/guard.md" --github-output
 
       - name: Rebuild the published registry (what installed copies download)
         run: python scripts/build_registry.py
 
-      - name: Job summary
+      - name: Write the PR body and job summary
         if: always()
-        run: cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          for f in guard anthropic openrouter crosscheck; do
+            cat "$RUNNER_TEMP/$f.md" 2>/dev/null && echo
+          done > "$RUNNER_TEMP/sync-report.md"
+          cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Validate registry
         run: |
@@ -55,11 +91,16 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
+          # Same branch as the old weekly workflow, so an open sync PR keeps being updated.
           branch: bot/openrouter-sync
           delete-branch: true
           add-paths: |
             src/endofmodel/data/*.json
             registry/v1/*.json
-          commit-message: "chore(registry): sync model expiry dates from OpenRouter"
-          title: "chore(registry): weekly OpenRouter model sync"
+          commit-message: "chore(registry): daily model data sync"
+          # HOLD when the safety rules flag a change, or OpenRouter's response was refused.
+          title: >-
+            ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true')
+            && 'HOLD: ' || '' }}chore(registry): daily model data sync
+          draft: ${{ steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true' }}
           body-path: ${{ runner.temp }}/sync-report.md

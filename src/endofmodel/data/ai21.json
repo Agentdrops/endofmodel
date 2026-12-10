@@ -1,0 +1,53 @@
+{
+  "$schema": "./schema.json",
+  "provider": "ai21",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.ai21.com/docs/jamba-foundation-models",
+  "models": [
+    {
+      "ids": [
+        "jamba-large-1.5-2024-08"
+      ],
+      "deprecated_on": "2025-05-06",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "ids": [
+        "jamba-large-1.6-2025-03"
+      ],
+      "deprecated_on": "2025-08-03",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "ids": [
+        "jamba-mini-1.5-2024-08"
+      ],
+      "deprecated_on": "2025-05-06",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "ids": [
+        "jamba-mini-1.6-2025-03"
+      ],
+      "deprecated_on": "2025-08-03",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "ids": [
+        "jamba-mini-1.7-2025-08"
+      ],
+      "deprecated_on": "2026-02-01",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+    }
+  ]
+}

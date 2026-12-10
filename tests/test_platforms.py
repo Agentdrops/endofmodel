@@ -293,3 +293,121 @@ def test_guard_claude_on_google_cloud_anthropic_managed():
     url = "https://claude.googleapis.com/v1/projects/p/locations/global/workspaces/w/invoke/v1/messages"
     req = httpx.Request("POST", url, json={"model": "claude-3-haiku-20240307"})
     assert model_from_request(req)[:2] == ("claude-3-haiku-20240307", "anthropic")
+
+
+def test_gemini_on_vertex_uses_googles_vertex_dates():
+    # Google's model versions page: gemini-2.5-pro retires 2026-10-20 on Vertex; the Gemini
+    # API's own page says 2026-12-01.
+    s = check("vertex_ai/gemini-2.5-pro", today=date(2026, 10, 1))
+    assert s.provider == "vertex" and s.retires_on == date(2026, 10, 20)
+    assert s.replacement == "gemini-3.8-flash"
+    assert check("gemini-2.5-pro", today=date(2026, 10, 1)).provider == "gemini"
+    for model in ("vertex_ai/gemini-1.5-pro-002", "imagegeneration@006", "vertex_ai/text-bison"):
+        assert check(model, today=TODAY).status is Status.RETIRED, model
+    assert check("text-embedding-005@latest", today=TODAY).status is Status.DEPRECATED
+
+
+def test_azure_uses_azures_own_dates():
+    # Microsoft's schedule: gpt-4o 2024-05-13 runs on most Azure offers until 2027-01-14,
+    # though OpenAI's own API retired it on 2026-10-23.
+    s = check("azure/gpt-4o-2024-05-13", today=TODAY)
+    assert s.provider == "azure" and s.status is Status.DEPRECATED
+    assert s.retires_on == date(2027, 1, 14)
+    assert check("gpt-4o-2024-05-13", today=TODAY).status is Status.RETIRED
+    assert check("azure/gpt-35-turbo-0613", today=TODAY).status is Status.RETIRED
+    # A deployment name that isn't a model name says nothing about the model.
+    assert check("azure/my-prod-deployment", today=TODAY).status is Status.ACTIVE
+    s = check("azure/claude-prod-1", today=TODAY)
+    assert s.status is Status.ACTIVE and s.provider == "azure"
+
+
+def test_azure_known_author_retired_but_no_azure_record_is_unknown():
+    assert check("claude-2.1", today=TODAY).status is Status.RETIRED
+    s = check("azure/claude-2.1", today=TODAY)
+    assert s.status is Status.UNKNOWN and s.provider == "azure"
+    assert "anthropic retired claude-2.1" in s.describe()
+    assert "2025-07-21" in s.describe()
+
+
+def test_azure_guard_reads_deployment_from_url():
+    from endofmodel.guard import model_from_request
+
+    url = (
+        "https://myres.openai.azure.com/openai/deployments/gpt-35-turbo-0613/chat/completions"
+        "?api-version=2024-10-21"
+    )
+    assert model_from_request(httpx.Request("POST", url, json={}))[:2] == (
+        "gpt-35-turbo-0613",
+        "azure",
+    )
+
+
+@pytest.mark.parametrize(
+    "model, provider, status",
+    [
+        ("groq/llama-3.1-70b-versatile", "groq", Status.RETIRED),
+        ("mixtral-8x7b-32768", "groq", Status.RETIRED),
+        ("fireworks_ai/accounts/fireworks/models/gpt-oss-120b", "fireworks", Status.RETIRED),
+        ("rerank-english-v2.0", "cohere", Status.RETIRED),
+        ("cohere/command-r-03-2024", "cohere", Status.DEPRECATED),
+        ("mistral/mistral-large-2407", "mistral", Status.RETIRED),
+        ("xai/grok-3", "xai", Status.REDIRECTED),
+    ],
+)
+def test_more_providers(model, provider, status):
+    s = check(model, today=TODAY)
+    assert (s.provider, s.status) == (provider, status)
+
+
+def test_xai_retired_slugs_redirect():
+    s = check("grok-code-fast-1", today=TODAY)
+    assert s.status is Status.REDIRECTED and s.redirects_to == "grok-build-0.1"
+
+
+def test_scan_ignores_plain_word_model_ids(tmp_path_factory):
+    root = tmp_path_factory.mktemp("words")
+    (root / "ci.yaml").write_text("steps:\n  - command: summarize\n")
+    (root / "app.py").write_text('cfg = {"command": "summarize"}\nM = "command-light"\n')
+    found = [f.status.model for f in scan(root, today=TODAY)]
+    assert found == ["command-light"]
+
+
+def test_id_two_hosts_schedule_differently_needs_the_host():
+    m = "meta-llama/llama-guard-4-12b"
+    groq, together = check("groq/" + m, today=TODAY), check("together_ai/" + m, today=TODAY)
+    assert (groq.provider, together.provider) == ("groq", "together")
+    assert groq.retires_on != together.retires_on
+    assert check(m, today=TODAY).provider is None  # ambiguous without the host
+
+
+@pytest.mark.parametrize(
+    "model, provider, status",
+    [
+        ("deepseek-chat", "deepseek", Status.RETIRED),
+        ("deepseek/deepseek-reasoner", "deepseek", Status.RETIRED),
+        ("llama-3.1-sonar-large-128k-online", "perplexity", Status.RETIRED),
+        ("qwen2-72b-instruct", "qwen", Status.RETIRED),
+        ("jamba-large-1.5-2024-08", "ai21", Status.DEPRECATED),
+    ],
+)
+def test_newest_providers(model, provider, status):
+    s = check(model, today=TODAY)
+    assert (s.provider, s.status) == (provider, status)
+
+
+def test_host_ids_with_an_author_prefix():
+    # Groq's API ID is "qwen/qwen3-32b": the "qwen/" is part of Groq's ID, not a provider.
+    s = check("qwen/qwen3-32b", "groq", today=TODAY)
+    assert s.provider == "groq" and s.status is Status.RETIRED
+
+
+@pytest.mark.parametrize("name", ["claude-prod-1", "claude-eu", "gpt-prod", "mistral-prod"])
+def test_azure_custom_deployment_names_are_not_typos(name):
+    # A deployment can be called anything; only names that are real model IDs are checked.
+    s = check(f"azure/{name}", today=TODAY)
+    assert (s.provider, s.status) == ("azure", Status.ACTIVE)
+
+
+def test_azure_deployment_named_after_a_model_is_still_checked():
+    assert check("azure/claude-sonnet-4-5", today=TODAY).status is not Status.ACTIVE
+    assert check("azure/gpt-35-turbo-0613", today=TODAY).status is Status.RETIRED

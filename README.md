@@ -26,7 +26,7 @@ different model. **endofmodel** warns you *before* that happens and tells you wh
 - 🔀 **Catches silent redirects**: the model that answered isn't the one you asked for.
 - 🔍 **Blocks retired models in CI**: PR annotations, SARIF, or a pre-commit hook.
 - 📦 **Works offline**: the data ships inside the package. No API key, no network calls.
-- 🧩 **Fits your stack**: OpenAI and Anthropic SDKs, **LiteLLM**, **LangChain**, **OpenRouter**.
+- 🧩 **Fits your stack**: any SDK built on httpx (OpenAI, Anthropic, Azure OpenAI, Groq, Mistral, Cohere, Together, and any OpenAI-compatible API), **LiteLLM**, **LangChain**, **OpenRouter**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Agentdrops/endofmodel/main/docs/assets/how-it-works.svg" alt="endofmodel catches old model IDs at four points: on commit, in pull requests, at startup and on every live API call, all from one built-in registry" width="100%">
@@ -81,7 +81,7 @@ That's the whole setup. The rest of this page goes through each feature in detai
 | Command | What you get |
 |---|---|
 | `pip install endofmodel` | `check`, `scan`, startup checks, CLI. **No dependencies.** |
-| `pip install "endofmodel[guard]"` | + warnings on live OpenAI / Anthropic SDK calls |
+| `pip install "endofmodel[guard]"` | + warnings on live SDK calls (any SDK built on httpx) |
 | `pip install "endofmodel[litellm]"` | + LiteLLM callback |
 | `pip install "endofmodel[langchain]"` | + LangChain callback |
 
@@ -145,6 +145,33 @@ client = AsyncOpenAI(http_client=endofmodel.async_http_client())  # async client
 client = endofmodel.wrap(OpenAI())  # or attach to a client that already exists
 ```
 
+**Every other provider.** The guard hooks into httpx, not into one SDK, so it works with any SDK
+built on httpx. It reads the model from the request and the provider from the API host, so each
+call is checked against that provider's own dates:
+
+```python
+# OpenAI-compatible APIs: xAI, DeepSeek, Groq, Together, Fireworks, Perplexity, Mistral, Qwen...
+client = OpenAI(base_url="https://api.x.ai/v1", http_client=endofmodel.http_client())
+client = OpenAI(base_url="https://api.deepseek.com", http_client=endofmodel.http_client())
+
+# Azure OpenAI / Microsoft Foundry: the deployment name is checked against Azure's own dates
+client = AzureOpenAI(
+    azure_endpoint="https://myres.openai.azure.com",
+    api_version="2024-10-21",
+    http_client=endofmodel.http_client(),
+)
+
+# Native SDKs built on plain httpx: ask for an httpx client
+client = Groq(http_client=endofmodel.http_client(library="httpx"))
+client = cohere.ClientV2(httpx_client=endofmodel.http_client(library="httpx"))
+client = Mistral(client=endofmodel.http_client(library="httpx"))  # from mistralai.client
+client = endofmodel.wrap(Groq())  # or attach to a client that already exists
+```
+
+Hosts it knows: OpenAI, Anthropic, Gemini, Vertex AI, Bedrock, Azure, OpenRouter, Mistral, Groq,
+Fireworks, Together, Cohere, xAI, DeepSeek, Perplexity, Alibaba (DashScope) and AI21. Calls to other
+hosts are still checked by model ID.
+
 You get three kinds of warning:
 
 | Warning | When |
@@ -161,6 +188,9 @@ from endofmodel.integrations.litellm import install
 install()  # every litellm.completion() / acompletion() / Router call is now checked
 ```
 
+It covers every provider LiteLLM supports: `groq/...`, `azure/...`, `xai/...`,
+`together_ai/...` and so on are checked against that provider's own dates.
+
 **LangChain.** Add the callback handler to a model, a single call, or a whole chain:
 
 ```python
@@ -170,6 +200,9 @@ from endofmodel.integrations.langchain import EndOfModelCallbackHandler
 llm = ChatOpenAI(model="gpt-5-mini", callbacks=[EndOfModelCallbackHandler()])
 chain.invoke(inputs, config={"callbacks": [EndOfModelCallbackHandler()]})
 ```
+
+It works with any LangChain chat model (`ChatGroq`, `ChatMistralAI`, `AzureChatOpenAI`,
+`ChatXAI`...): the provider comes from the model's own metadata.
 
 **OpenRouter.** OpenRouter can retire a model on a different day than its author, so it has its
 own data. It's used automatically for calls to `openrouter.ai`, for `provider="openrouter"`, and
@@ -345,7 +378,7 @@ Exit codes for `scan`: `0` passed, `1` the gate failed, `2` usage error.
 |---|---|
 | `check(model, provider=None)` | Get a `ModelStatus` for one model |
 | `assert_models_ok(models, fail_under_days=0)` | Raise `ModelExpiringError` if any model is retired or retiring soon |
-| `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls |
+| `http_client()` / `async_http_client()` | Create an HTTP client that warns on live SDK calls. `library="httpx"` for SDKs that need plain httpx (Groq, Cohere, Mistral) |
 | `wrap(client)` | Attach the same warnings to an existing OpenAI/Anthropic client |
 | `on_event(fn)` | Run `fn(event)` on every new warning |
 | `translate_errors(model=None)` | Turn a retired model's 404 into `ModelRetiredError`, and "model not found" for an unrecorded model into `ModelNotFoundError` |
@@ -370,12 +403,20 @@ provider:
 
 | Provider | Source |
 |---|---|
-| OpenAI, Anthropic, Gemini | Copied by hand from each provider's official deprecation page. For Anthropic, the list of active models too. |
-| OpenRouter, Mistral, Z.ai, Moonshot, Microsoft, Upstage | Synced every week from OpenRouter's public model list. A bot opens a PR and a human reviews it before merging. |
+| OpenAI, Gemini, Mistral, Cohere, xAI, DeepSeek, Perplexity, AI21, Alibaba (Qwen, Wan) | Copied by hand from each provider's official deprecation page. |
+| Groq, Fireworks AI, Together AI | Copied by hand from each host's official deprecation page or changelog. Hosts retire models on their own dates, so use the host's prefix (`groq/...`, `fireworks_ai/...`, `together_ai/...`) or pass `provider=`. An ID two hosts retire on different dates is not guessed without one. |
+| Microsoft Foundry (Azure OpenAI) | Copied by hand from Microsoft's [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule). Azure sets its own dates. Use `azure/<model>-<version>` (or a deployment named after the model); other deployment names say nothing about the model and are left alone. |
+| Anthropic | Synced every day from Anthropic's Models API (lifecycle stage and dates), plus the list of active models. Replacements are added by hand from the deprecations page. |
+| OpenRouter | Synced every day from OpenRouter's public model API: every model it lists (an ID not on the list shows as unknown), plus expiry dates. Also Z.ai, Moonshot, Microsoft, Upstage and inclusionAI expiries. |
 | Amazon Bedrock | Copied by hand from AWS's [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. Bedrock sets its own dates, which can differ from the model author's. |
-| Google Vertex AI (partner models) | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) page. Google sets its own dates for Claude on Vertex. |
+| Google Vertex AI | Copied by hand from Google's [partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models) and [Gemini model versions](https://docs.cloud.google.com/gemini/platform/models/model-versions) pages. Google sets its own dates on Vertex, for Claude and Gemini alike. |
 
 Each entry links to the official notice, so you can always check the source.
+
+Synced data arrives as a bot PR that a human reviews before merging. Every sync is also
+cross-checked against [deprecations.info](https://deprecations.info) (models it lists that we
+don't, and dates that differ), and held as a draft PR marked HOLD if a model disappeared, a
+retirement date moved earlier, a provider lost entries, or a model list dropped sharply.
 
 ### Getting new data without upgrading
 

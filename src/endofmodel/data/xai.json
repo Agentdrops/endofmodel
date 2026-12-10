@@ -1,0 +1,115 @@
+{
+  "$schema": "./schema.json",
+  "provider": "xai",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+  "models": [
+    {
+      "ids": [
+        "grok-3"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-4-0709"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-4-1-fast-non-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-4-1-fast-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-4-fast-non-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-4-fast-reasoning"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-4.3",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-4.3"
+    },
+    {
+      "ids": [
+        "grok-code-fast-1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": null,
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-build-0.1"
+    },
+    {
+      "ids": [
+        "grok-imagine-image-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-15",
+      "replacement": "grok-imagine-image-2.0",
+      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "redirects_to": "grok-imagine-image-quality"
+    },
+    {
+      "ids": [
+        "grok-voice-transcribe-1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-10-02",
+      "replacement": "grok-voice-transcribe-2.0",
+      "notice_url": "https://docs.x.ai/developers/release-notes"
+    },
+    {
+      "ids": [
+        "grok-imagine-image-quality"
+      ],
+      "deprecated_on": "2026-09-02",
+      "retires_on": "2026-11-02",
+      "replacement": "grok-imagine-image-2.0",
+      "notice_url": "https://docs.x.ai/developers/migration/imagine-image-quality-nov-2"
+    },
+    {
+      "ids": [
+        "grok-build-0.1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-19",
+      "replacement": null,
+      "notice_url": "https://docs.x.ai/developers/release-notes"
+    }
+  ]
+}

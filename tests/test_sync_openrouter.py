@@ -139,7 +139,7 @@ def test_no_churn_when_nothing_changed(data_dir):
     models = [m("z-ai/glm-a", "2026-09-01")]
     sync_mod.sync(models, data_dir, TODAY)
     before = (data_dir / "zai.json").read_text()
-    report = sync_mod.sync(models, data_dir, date(2026, 6, 8))
+    report = sync_mod.sync(models, data_dir, date(2026, 6, 2))
     assert (data_dir / "zai.json").read_text() == before  # snapshot_date not bumped
     assert report.files == []
     assert "No changes." in report.to_markdown(TODAY)
@@ -223,3 +223,17 @@ def test_curated_check_does_not_confuse_versions(data_dir):
     )
     # 4.5 agrees; 4 is a different model, not a prefix match of 4-5
     assert report.curated == [("anthropic", "anthropic/claude-opus-4", "2026-12-01", None)]
+
+
+def test_unchanged_model_list_date_is_refreshed_every_few_days(data_dir):
+    # endofmodel trusts the list for 7 days: refresh its date before then, but not daily.
+    models = [m("z-ai/glm-a", "2026-09-01")]
+    sync_mod.sync(models, data_dir, TODAY)
+    listed_on = lambda: json.loads((data_dir / "openrouter.json").read_text())["snapshot_date"]  # noqa: E731
+    assert sync_mod.sync(models, data_dir, date(2026, 6, 3)).files == []
+    assert listed_on() == TODAY.isoformat()
+    report = sync_mod.sync(models, data_dir, date(2026, 6, 4))
+    assert report.files == ["openrouter.json"] and listed_on() == "2026-06-04"
+    md = report.to_markdown(date(2026, 6, 4))
+    assert "date was refreshed" in md and "No changes." not in md
+    assert sync_mod.REFRESH_LIST_AFTER_DAYS < 7

@@ -1,0 +1,359 @@
+{
+  "$schema": "./schema.json",
+  "provider": "groq",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://console.groq.com/docs/deprecations",
+  "models": [
+    {
+      "ids": [
+        "llama-3.2-11b-text-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-28",
+      "replacement": "llama-3.2-11b-vision-preview",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llava-v1.5-7b-4096-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-10-28",
+      "replacement": "llama-3.2-11b-vision-preview",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.2-90b-text-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2024-11-25",
+      "replacement": "llama-3.2-90b-vision-preview",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gemma-7b-it"
+      ],
+      "deprecated_on": "2024-12-11",
+      "retires_on": "2024-12-18",
+      "replacement": "gemma2-9b-it",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama3-groq-70b-8192-tool-use-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-01-06",
+      "replacement": "llama-3.3-70b-versatile",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama3-groq-8b-8192-tool-use-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-01-06",
+      "replacement": "llama-3.3-70b-versatile",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.1-70b-specdec"
+      ],
+      "deprecated_on": "2024-12-06",
+      "retires_on": "2025-01-24",
+      "replacement": "llama-3.3-70b-specdec",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.1-70b-versatile"
+      ],
+      "deprecated_on": "2024-12-06",
+      "retires_on": "2025-01-24",
+      "replacement": "llama-3.3-70b-versatile",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mixtral-8x7b-32768"
+      ],
+      "deprecated_on": "2025-03-05",
+      "retires_on": "2025-03-20",
+      "replacement": "mistral-saba-24b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-r1-distill-llama-70b-specdec"
+      ],
+      "deprecated_on": "2025-03-17",
+      "retires_on": "2025-03-24",
+      "replacement": "deepseek-r1-distill-llama-70b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-r1-distill-qwen-32b"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "qwen-qwq-32b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.2-11b-vision-preview"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.2-1b-preview"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "llama-3.1-8b-instant",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.2-3b-preview"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "llama-3.1-8b-instant",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.2-90b-vision-preview"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.3-70b-specdec"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen-2.5-32b"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "qwen-qwq-32b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen-2.5-coder-32b"
+      ],
+      "deprecated_on": "2025-04-07",
+      "retires_on": "2025-04-14",
+      "replacement": "qwen-qwq-32b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-guard-3-8b"
+      ],
+      "deprecated_on": "2025-05-09",
+      "retires_on": "2025-06-06",
+      "replacement": "meta-llama/llama-guard-4-12b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen-qwq-32b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-07-14",
+      "replacement": "qwen/qwen3-32b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "mistral-saba-24b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-07-30",
+      "replacement": "qwen/qwen3-32b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "distil-whisper-large-v3-en"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-08-23",
+      "replacement": "whisper-large-v3-turbo",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama3-70b-8192"
+      ],
+      "deprecated_on": "2025-05-31",
+      "retires_on": "2025-08-30",
+      "replacement": "llama-3.3-70b-versatile",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama3-8b-8192"
+      ],
+      "deprecated_on": "2025-05-31",
+      "retires_on": "2025-08-30",
+      "replacement": "llama-3.1-8b-instant",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "deepseek-r1-distill-llama-70b"
+      ],
+      "deprecated_on": "2025-09-02",
+      "retires_on": "2025-10-02",
+      "replacement": "llama-3.3-70b-versatile",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gemma2-9b-it"
+      ],
+      "deprecated_on": "2025-08-08",
+      "retires_on": "2025-10-08",
+      "replacement": "llama-3.1-8b-instant",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2-instruct"
+      ],
+      "deprecated_on": "2025-09-10",
+      "retires_on": "2025-10-10",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "playai-tts"
+      ],
+      "deprecated_on": "2025-12-23",
+      "retires_on": "2025-12-31",
+      "replacement": "canopylabs/orpheus-v1-english",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "playai-tts-arabic"
+      ],
+      "deprecated_on": "2025-12-23",
+      "retires_on": "2025-12-31",
+      "replacement": "canopylabs/orpheus-arabic-saudi",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-guard-4-12b"
+      ],
+      "deprecated_on": "2026-02-10",
+      "retires_on": "2026-03-05",
+      "replacement": "openai/gpt-oss-safeguard-20b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-4-maverick-17b-128e-instruct"
+      ],
+      "deprecated_on": "2026-02-20",
+      "retires_on": "2026-03-09",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "moonshotai/kimi-k2-instruct-0905"
+      ],
+      "deprecated_on": "2026-03-23",
+      "retires_on": "2026-04-15",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "meta-llama/llama-4-scout-17b-16e-instruct"
+      ],
+      "deprecated_on": "2026-06-17",
+      "retires_on": "2026-07-17",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3-32b"
+      ],
+      "deprecated_on": "2026-06-17",
+      "retires_on": "2026-07-17",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.1-8b-instant"
+      ],
+      "deprecated_on": "2026-06-17",
+      "retires_on": "2026-08-16",
+      "replacement": "openai/gpt-oss-20b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "llama-3.3-70b-versatile"
+      ],
+      "deprecated_on": "2026-06-17",
+      "retires_on": "2026-08-16",
+      "replacement": "openai/gpt-oss-120b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "qwen/qwen3.6-27b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-09-14",
+      "replacement": "qwen/qwen3.8-27b",
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "groq/compound"
+      ],
+      "deprecated_on": "2026-08-24",
+      "retires_on": "2026-09-21",
+      "replacement": null,
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "ids": [
+        "groq/compound-mini"
+      ],
+      "deprecated_on": "2026-08-24",
+      "retires_on": "2026-09-21",
+      "replacement": null,
+      "notice_url": "https://console.groq.com/docs/deprecations"
+    }
+  ]
+}

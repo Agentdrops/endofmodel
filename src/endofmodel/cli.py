@@ -123,7 +123,9 @@ def _print_text(findings: list, failed: bool, days: int, emit) -> None:
         return
     for f in findings:
         s = f.status
-        if s.status is Status.DEPRECATED:
+        if s.status is Status.DEPRECATED and s.retires_on is None:
+            when = "deprecated, no retirement date yet"
+        elif s.status is Status.DEPRECATED:
             when = f"retires {s.retires_on} ({s.days_left}d)"
         elif s.status is Status.UNKNOWN and s.note:
             when = f"unknown: {s.note}"

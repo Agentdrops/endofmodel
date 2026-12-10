@@ -111,9 +111,16 @@ class Finding:
         return "info"
 
 
+_PLAIN_WORD = re.compile(r"[a-z]+")
+
+
 def _pattern() -> re.Pattern:
     registry = get_registry()
-    ids = sorted(registry.all_ids(), key=len, reverse=True)
+    # A model named with one plain word (Cohere's "command", OpenAI's old "ada") is too common
+    # a word to find in free text; check() still knows it.
+    ids = sorted(
+        (i for i in registry.all_ids() if not _PLAIN_WORD.fullmatch(i)), key=len, reverse=True
+    )
     # Exact IDs first, then the ID shapes of providers whose active models are tracked, so an
     # ID on none of their lists is still found (and reported as unknown).
     alternation = "|".join(

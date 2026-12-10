@@ -97,8 +97,23 @@ def test_openrouter_only_model_found_without_provider():
     assert check("test-or-only-model").status is Status.ACTIVE  # bare ID is ambiguous
 
 
-def test_unknown_model_through_openrouter_is_active():
-    assert check("someone/brand-new-model", "openrouter").is_ok
+def test_unlisted_openrouter_model_is_unknown_while_the_list_is_fresh():
+    from datetime import timedelta
+
+    from endofmodel.registry import get_registry
+
+    listed_on = get_registry()._openrouter_listed_on
+    fresh, stale = listed_on + timedelta(days=1), listed_on + timedelta(days=30)
+    assert check("someone/brand-new-model", "openrouter", today=fresh).status is Status.UNKNOWN
+    assert check("openrouter/openai/gpt-5.6-sool", today=fresh).status is Status.UNKNOWN
+    # Listed, in OpenRouter's spelling or the author's dashed one, with or without a variant.
+    for model in (
+        "openrouter/anthropic/claude-opus-5.5",
+        "openrouter/anthropic/claude-opus-5-5:free",
+    ):
+        assert check(model, today=fresh).status is Status.ACTIVE, model
+    # A month-old list can't tell a typo from a model released since: no warning.
+    assert check("someone/brand-new-model", "openrouter", today=stale).is_ok
 
 
 def test_guard_uses_openrouter_schedule_for_openrouter_host(events):

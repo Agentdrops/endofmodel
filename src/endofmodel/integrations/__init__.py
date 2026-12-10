@@ -12,7 +12,7 @@ from __future__ import annotations
 import logging
 from urllib.parse import urlparse
 
-from ..guard import _HOST_PROVIDER, check_served_model, warn_if_deprecated
+from ..guard import _AZURE_HOST, _HOST_PROVIDER, check_served_model, warn_if_deprecated
 from ..registry import _PROVIDER_ALIASES
 
 logger = logging.getLogger("endofmodel")
@@ -20,7 +20,8 @@ logger = logging.getLogger("endofmodel")
 # Framework provider names -> registry providers.
 _FRAMEWORK_PROVIDERS = {
     "text-completion-openai": "openai",
-    "azure_openai": "openai",
+    "azure_openai": "azure",
+    "ai21_chat": "ai21",
     "google_genai": "gemini",
     "google_vertexai": "gemini",
     "google_anthropic_vertex": "anthropic",
@@ -40,9 +41,10 @@ def provider_from_url(url: str | None) -> str | None:
     if not url or not isinstance(url, str):
         return None
     try:
-        return _HOST_PROVIDER.get(urlparse(url).hostname or "")
+        host = urlparse(url).hostname or ""
     except ValueError:
         return None
+    return "azure" if _AZURE_HOST.fullmatch(host) else _HOST_PROVIDER.get(host)
 
 
 def report_request(model: str | None, provider: str | None) -> None:

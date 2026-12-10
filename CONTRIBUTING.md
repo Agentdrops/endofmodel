@@ -33,10 +33,25 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
 
 **Copy IDs and dates exactly from the official page.** Never use news articles or memory.
 
+## The daily sync
+
+The daily `sync-models.yml` workflow runs these scripts and opens one bot PR with the result:
+
+- `scripts/sync_anthropic.py`: lifecycle dates and the active list in `anthropic.json`, from
+  Anthropic's Models API (needs `ANTHROPIC_API_KEY`). It never deletes entries and keeps
+  hand-added fields; add `replacement` for new entries during review.
+- `scripts/sync_openrouter.py`: see below.
+- `scripts/crosscheck.py`: compares the data with deprecations.info. Report only.
+- `scripts/data_guard.py`: the safety rules. A missing model, an earlier retirement date, a shrinking provider, a removed file, or loss of more than 10% of an active list puts the PR on HOLD.
+  Confirm each listed change on the official page before merging.
+
+Each script takes `--input` (where it fetches) and `--report`, so you can run it locally on a
+saved response.
+
 ## OpenRouter-synced providers
 
-Files other than `openai.json`, `anthropic.json` and `gemini.json` are maintained by
-`scripts/sync_openrouter.py`, which the weekly `sync-models.yml` workflow runs. You can still
+Files other than `openai.json`, `anthropic.json`, `gemini.json`, `bedrock.json` and
+`vertex.json` are maintained by `scripts/sync_openrouter.py`. You can still
 edit them by hand: the sync only adds entries and updates `retires_on`, and it keeps
 `replacement`, `deprecated_on`, `redirects_to`, `notes` and `notice_url`. Filling in
 `replacement` is the most useful review step on a sync PR. Run it locally with:

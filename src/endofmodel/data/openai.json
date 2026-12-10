@@ -758,6 +758,339 @@
       "deprecated_on": "2023-06-13",
       "retires_on": "2025-06-06",
       "replacement": "gpt-4o"
+    },
+    {
+      "ids": [
+        "ada"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "babbage-002",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "babbage"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "babbage-002",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-cushman-001"
+      ],
+      "deprecated_on": "2023-03-20",
+      "retires_on": "2023-03-23",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-cushman-002"
+      ],
+      "deprecated_on": "2023-03-20",
+      "retires_on": "2023-03-23",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-davinci-001"
+      ],
+      "deprecated_on": "2023-03-20",
+      "retires_on": "2023-03-23",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-davinci-002"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-davinci-edit-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-search-ada-code-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-search-ada-text-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-search-babbage-code-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "code-search-babbage-text-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "curie"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "davinci-002",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "davinci"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "davinci-002",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-3.5-turbo-0301"
+      ],
+      "deprecated_on": "2023-06-13",
+      "retires_on": "2024-09-13",
+      "replacement": "gpt-3.5-turbo",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-3.5-turbo-0613"
+      ],
+      "deprecated_on": "2023-11-06",
+      "retires_on": "2024-09-13",
+      "replacement": "gpt-3.5-turbo",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-3.5-turbo-16k-0613"
+      ],
+      "deprecated_on": "2023-11-06",
+      "retires_on": "2024-09-13",
+      "replacement": "gpt-3.5-turbo",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4-1106-vision-preview"
+      ],
+      "deprecated_on": "2024-06-06",
+      "retires_on": "2024-12-06",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4-vision-preview"
+      ],
+      "deprecated_on": "2024-06-06",
+      "retires_on": "2024-12-06",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-ada-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-babbage-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-curie-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-davinci-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-davinci-002"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-davinci-003"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-3.5-turbo-instruct",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-davinci-edit-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "gpt-4o",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-ada-doc-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-ada-query-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-babbage-doc-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-babbage-query-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-curie-doc-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-curie-query-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-davinci-doc-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-search-davinci-query-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-similarity-ada-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-similarity-babbage-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-similarity-curie-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "text-similarity-davinci-001"
+      ],
+      "deprecated_on": "2023-07-06",
+      "retires_on": "2024-01-04",
+      "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
     }
   ]
 }

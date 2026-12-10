@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "inclusionai",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "ling-3.0-flash-vl",
+        "inclusionai/ling-3.0-flash-vl"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-15",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-flash-vl"
+    }
+  ]
+}
