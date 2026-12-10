@@ -200,7 +200,7 @@ def sync_catalog(
             "list was left unchanged. Check https://openrouter.ai/models and re-run."
         )
         return
-    report.catalog_added = sorted(new - old) if old else []
+    report.catalog_added = sorted(new - old)
     report.catalog_removed = vanished
     known = {i.lower() for e in doc["models"] for i in e["ids"]}
     for mid in vanished:
