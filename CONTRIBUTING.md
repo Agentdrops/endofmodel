@@ -42,8 +42,7 @@ The daily `sync-models.yml` workflow runs these scripts and opens one bot PR wit
   hand-added fields; add `replacement` for new entries during review.
 - `scripts/sync_openrouter.py`: see below.
 - `scripts/crosscheck.py`: compares the data with deprecations.info. Report only.
-- `scripts/data_guard.py`: the safety rules. A model that disappeared, a retirement date that
-  moved earlier, a provider that shrank or a removed file makes the PR a draft marked HOLD.
+- `scripts/data_guard.py`: the safety rules. A missing model, an earlier retirement date, a shrinking provider, a removed file, or loss of more than 10% of an active list puts the PR on HOLD.
   Confirm each listed change on the official page before merging.
 
 Each script takes `--input` (where it fetches) and `--report`, so you can run it locally on a
