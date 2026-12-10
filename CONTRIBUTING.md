@@ -34,9 +34,9 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
 
 **Copy IDs and dates exactly from the official page.** Never use news articles or memory.
 
-## The weekly sync
+## The daily sync
 
-The weekly `sync-models.yml` workflow (Mondays 06:00 UTC, or run it by hand from the Actions tab) runs these tools and opens one bot PR with the result. No API keys are needed. [`scripts/README.md`](scripts/README.md) maps every tool and command.
+The `sync-models.yml` workflow (every day at 06:00 UTC, or run it by hand from the Actions tab) runs these tools and, when anything changed, opens one bot PR with the result. No API keys are needed. The PR merges itself once the tests pass, unless it is held (a draft marked HOLD: a safety rule tripped, or a page's layout changed) or marked REVIEW (an official page shows a model ID endofmodel doesn't have yet: add it by hand, then merge). Report-only findings (the cross-check, dates on changelog pages) stay in the merged PR's description. [`scripts/README.md`](scripts/README.md) maps every tool and command.
 
 - `scripts/sync/openrouter.py`: see below.
 - `scripts/sync/pages.py`: reads the tables on each provider's official deprecation page
@@ -51,7 +51,7 @@ The weekly `sync-models.yml` workflow (Mondays 06:00 UTC, or run it by hand from
   (Vertex, Azure) add a model only once it retires within 120 days. Try it with
   `python -m scripts.sync.pages --dry-run`.
 - `scripts/sources/watch.py`: fetches every provider's official deprecation page (listed in
-  `PAGES`) and reports model IDs and dates that appeared or disappeared since last week, marking
+  `PAGES`) and reports model IDs and dates that appeared or disappeared since the previous run, marking
   IDs endofmodel has no entry for. The last snapshot is kept in `.github/state/page-watch.json`.
   Report only: read the page and update the data file. To watch a new page, add it to `PAGES`.
   A new model on Anthropic's models overview page goes in `anthropic.json`'s `active` list;
@@ -65,8 +65,8 @@ Each tool takes `--report`, so you can run it locally. `scripts.sync.openrouter`
 `scripts.checks.crosscheck` also take `--input` (and the cross-check `--litellm-input` and
 `--modelsdev-input`) to read a saved response instead of fetching it.
 `python -m scripts.checks.verify` audits every entry against the page it cites (not part of
-the weekly run). `scripts/sync/anthropic.py` (Anthropic's Models API) also exists for anyone
-with an `ANTHROPIC_API_KEY`, but the weekly sync doesn't use it.
+the daily run). `scripts/sync/anthropic.py` (Anthropic's Models API) also exists for anyone
+with an `ANTHROPIC_API_KEY`, but the daily sync doesn't use it.
 
 ## OpenRouter-synced providers
 
@@ -82,9 +82,9 @@ python -m scripts.sync.openrouter --dry-run
 
 ## Add a provider
 
-**How you find out about one.** The weekly bot PR includes a **New providers** section when
+**How you find out about one.** The daily bot PR includes a **New providers** section when
 deprecations.info, LiteLLM or models.dev list deprecations for a provider endofmodel doesn't
-track, the first week they do (`.github/state/providers-seen.json` remembers the rest). Not every
+track, the first time they do (`.github/state/providers-seen.json` remembers the rest). Not every
 name is a real API provider (coding plans, resellers, regional copies): add the ones people
 call directly.
 
@@ -93,7 +93,7 @@ call directly.
 1. `src/endofmodel/data/<provider>.json` with the same schema, copied from the official
    deprecation page. `source_url` is that page.
 2. That page in `PAGES` in `scripts/sources/watch.py` (the `.md` copy if the site serves an up-to-date one; Google Cloud's Markdown copies lag the live pages, so its pages are read as HTML), so
-   the weekly run watches it. If the provider has no page of its own, add it to
+   the daily run watches it. If the provider has no page of its own, add it to
    `COVERED_ELSEWHERE` with the reason.
 3. If the page has a table with a model column and a shutdown or retirement date column, add
    it to `WRITE` in `scripts/sync/pages.py` too, so new deprecations land in the bot PR on
@@ -127,8 +127,8 @@ registry/v1/           published copy of the data, rebuilt by python -m scripts.
 scripts/               maintainer tools: sync/, sources/, checks/ (see scripts/README.md)
 tests/                 package tests; tests/maintainer/ covers the tools in scripts/
 examples/              runnable examples, checked by tests/test_examples.py
-.github/workflows/     CI, release to PyPI, weekly data sync, Action self-test
-.github/state/         what the weekly sync remembers between runs
+.github/workflows/     CI, release to PyPI, daily data sync, Action self-test
+.github/state/         what the daily sync remembers between runs
 ```
 
 ## Ground rules

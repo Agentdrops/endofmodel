@@ -117,7 +117,7 @@ def test_unlisted_openrouter_model_is_unknown_while_the_list_is_fresh():
         assert check(model, today=fresh).status is Status.ACTIVE, model
     # A month-old list can't tell a typo from a model released since: no warning.
     assert check("someone/brand-new-model", "openrouter", today=stale).is_ok
-    # The sync is weekly and merged by hand: a 10-day-old list still counts, 15 days doesn't.
+    # A held sync PR can wait for a person: a 10-day-old list still counts, 15 days doesn't.
     ten, fifteen = listed_on + timedelta(days=10), listed_on + timedelta(days=15)
     assert check("someone/brand-new-model", "openrouter", today=ten).status is Status.UNKNOWN
     assert check("someone/brand-new-model", "openrouter", today=fifteen).is_ok

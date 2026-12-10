@@ -1,4 +1,4 @@
-"""The weekly watch of official deprecation pages (no API keys)."""
+"""The daily watch of official deprecation pages (no API keys)."""
 
 import json
 
@@ -100,3 +100,33 @@ def test_page_update_dates_and_site_navigation_are_not_page_content():
     text = page_watch.page_text(raw)
     assert "deepseek-v4.1-flash-1017" not in page_watch.model_ids(text)
     assert page_watch.dates(text) == {"2027-03-01"}
+
+
+def test_a_model_endofmodel_lacks_asks_for_review(tmp_path, monkeypatch):
+    # The daily PR merges itself unless review=true: a page showing an ID we have no entry
+    # for needs a person to add it.
+    state = tmp_path / "state.json"
+    out = tmp_path / "github_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(page_watch, "PAGES", PAGES)
+    real_check = page_watch.check
+    monkeypatch.setattr(
+        page_watch,
+        "check",
+        lambda p, st, known: real_check(p, st, known, get=lambda u: next(pages)),
+    )
+    pages = iter([WEEK1, WEEK2, WEEK2])
+    page_watch.main(["--state", str(state), "--github-output"])  # first snapshot
+    page_watch.main(["--state", str(state), "--github-output"])
+    assert out.read_text().splitlines()[-1] == "review=true"  # gpt-made-up-0009 is new
+    page_watch.main(["--state", str(state), "--github-output"])
+    assert out.read_text().splitlines()[-1] == "review=false"  # nothing new since
+
+
+def test_a_first_snapshot_still_reports_models_endofmodel_lacks():
+    # A newly watched page has no earlier snapshot to compare with: its unknown IDs must
+    # still reach a person, or the daily PR would merge without anyone adding them.
+    res = run({}, WEEK2)  # gpt-made-up-0009 isn't in endofmodel; gpt-4.5-preview is
+    assert res.first and "gpt-made-up-0009" in res.unknown
+    assert "gpt-4.5-preview" not in res.unknown
+    assert "`gpt-made-up-0009`" in page_watch.markdown([res])
