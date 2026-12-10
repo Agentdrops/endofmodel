@@ -205,7 +205,14 @@ def sync_catalog(
     known = {i.lower() for e in doc["models"] for i in e["ids"]}
     for mid in vanished:
         if mid in known:
-            continue  # already has a schedule (it had an expiry date)
+            entry = next(
+                e for e in doc["models"] if mid in {i.lower() for i in e["ids"]}
+            )
+            if not entry.get("retires_on") or entry["retires_on"] > today.isoformat():
+                entry["retires_on"] = today.isoformat()
+                if entry.get("deprecated_on") and entry["deprecated_on"] > today.isoformat():
+                    entry["deprecated_on"] = today.isoformat()
+            continue
         doc["models"].append(
             {
                 "ids": [mid],
