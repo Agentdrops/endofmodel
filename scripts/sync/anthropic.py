@@ -34,19 +34,16 @@ import json
 import os
 import sys
 import urllib.parse
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from scripts.common import get_json
+from scripts.common import DATA_DIR, get_json
 
 API_URL = "https://api.anthropic.com/v1/models"
 API_VERSION = "2023-06-01"
 NOTICE_URL = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
-DATA_FILE = (
-    Path(__file__).resolve().parent.parent / "src" / "endofmodel" / "data" / "anthropic.json"
-)
+DATA_FILE = DATA_DIR / "anthropic.json"
 
 
 @dataclass

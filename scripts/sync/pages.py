@@ -2,15 +2,15 @@
 """Sync model retirement dates from each provider's official deprecation page. No API keys.
 
 For every page in ``WRITE`` (pages with real tables), this reads each row's model ID,
-retirement date, deprecation date and replacement (``page_tables.py``) and updates the
-provider's data file the way ``sync_openrouter.py`` does for OpenRouter:
+retirement date, deprecation date and replacement (``scripts/sources/tables.py``) and updates the
+provider's data file the way ``scripts/sync/openrouter.py`` does for OpenRouter:
 
 * **New model** with a retirement date: added, with ``notice_url`` set to the page.
 * **Known model** whose retirement date on the page differs: ``retires_on`` updated. An
   empty ``deprecated_on`` or ``replacement`` is filled in. Hand-written fields stay.
 * Nothing is ever deleted.
 
-Safety, on top of ``data_guard.py`` (which holds the PR when a date moves earlier):
+Safety, on top of ``scripts/checks/guard.py`` (which holds the PR when a date moves earlier):
 
 * A model the page lists twice with different dates is left alone and reported, unless the
   page sets dates by region (Bedrock), where the earliest one counts.
@@ -23,7 +23,7 @@ Safety, on top of ``data_guard.py`` (which holds the PR when a date moves earlie
   model once its retirement is within ``ADD_WITHIN_DAYS``; rows marked "Active" never count.
 
 Changelog pages written as prose (Fireworks, Perplexity, xAI, DeepSeek) are not read here;
-``page_watch.py`` reports what changes on them.
+``scripts/sources/watch.py`` reports what changes on them.
 
 Usage::
 
