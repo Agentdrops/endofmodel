@@ -6,6 +6,132 @@
   "models": [
     {
       "ids": [
+        "gemini-2.5-pro-exp-03-25"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-06-26",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#06-26-2025"
+    },
+    {
+      "ids": [
+        "gemini-1.5-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-09-29",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+      "ids": [
+        "gemini-1.5-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-09-29",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+      "ids": [
+        "gemini-1.5-flash-8b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-09-29",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-preview-native-audio-dialog"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-20",
+      "replacement": "gemini-2.5-flash-native-audio-preview-09-2025",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-20-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-exp-native-audio-thinking-dialog"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-20",
+      "replacement": "gemini-2.5-flash-native-audio-preview-09-2025",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-20-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-exp-image-generation"
+      ],
+      "deprecated_on": "2025-11-11",
+      "retires_on": "2025-11-14",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-11-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.5-flash-lite-preview-06-17"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-11-18",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-thinking-exp"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-02",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-thinking-exp-01-21"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-02",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-thinking-exp-1219"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-02",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-flash-exp"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-09",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-pro-exp"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-09",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
+        "gemini-2.0-pro-exp-02-05"
+      ],
+      "deprecated_on": "2025-11-04",
+      "retires_on": "2025-12-09",
+      "replacement": null,
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+      "ids": [
         "gemini-3.1-flash-lite"
       ],
       "deprecated_on": null,
@@ -505,6 +631,15 @@
       "replacement": "antigravity-preview-09-2026",
       "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations",
       "notes": "Gemini managed agent (Interactions API), not a model."
+    },
+    {
+      "ids": [
+        "gemini-3.1-flash-image"
+      ],
+      "deprecated_on": "2026-10-06",
+      "retires_on": null,
+      "replacement": "gemini-nano-banana-2.1",
+      "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026"
     }
   ]
 }

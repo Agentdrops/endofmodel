@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "fish-audio",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "s1",
+        "fish-audio/s1"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/fish-audio/s1"
+    }
+  ]
+}

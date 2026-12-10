@@ -1,9 +1,144 @@
 {
   "$schema": "./schema.json",
   "provider": "moonshot",
-  "snapshot_date": "2026-12-02",
-  "source_url": "https://openrouter.ai/models",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://platform.kimi.ai/docs/models",
   "models": [
+    {
+      "ids": [
+        "kimi-thinking-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-11-11",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-latest"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-01-28",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2-0905-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2-0711-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2-turbo-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2-thinking"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2-thinking-turbo"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-25",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "kimi-k2.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-8k"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-32k"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-128k"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-auto"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-8k-vision-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-32k-vision-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+      "ids": [
+        "moonshot-v1-128k-vision-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-31",
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
     {
       "ids": [
         "kimi-k2-0905",
@@ -13,6 +148,36 @@
       "retires_on": "2026-12-02",
       "replacement": null,
       "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+    },
+    {
+      "ids": [
+        "kimi-k2.6"
+      ],
+      "deprecated_on": "2026-10-31",
+      "retires_on": null,
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+    },
+    {
+      "ids": [
+        "kimi-k2.7-code"
+      ],
+      "deprecated_on": "2026-10-31",
+      "retires_on": null,
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+    },
+    {
+      "ids": [
+        "kimi-k2.7-code-highspeed"
+      ],
+      "deprecated_on": "2026-10-31",
+      "retires_on": null,
+      "replacement": "kimi-k3.1-pro",
+      "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
     }
   ]
 }

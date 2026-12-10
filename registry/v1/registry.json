@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.c0871172",
+ "data_version": "2026-12-10.31ed1416",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -13,45 +13,74 @@
       "jamba-large-1.5-2024-08"
      ],
      "deprecated_on": "2025-05-06",
-     "retires_on": null,
+     "retires_on": "2026-08-09",
      "replacement": null,
-     "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
      "ids": [
       "jamba-large-1.6-2025-03"
      ],
      "deprecated_on": "2025-08-03",
-     "retires_on": null,
+     "retires_on": "2026-08-09",
      "replacement": null,
-     "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
      "ids": [
       "jamba-mini-1.5-2024-08"
      ],
      "deprecated_on": "2025-05-06",
-     "retires_on": null,
+     "retires_on": "2026-08-09",
      "replacement": null,
-     "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
      "ids": [
       "jamba-mini-1.6-2025-03"
      ],
      "deprecated_on": "2025-08-03",
-     "retires_on": null,
+     "retires_on": "2026-08-09",
      "replacement": null,
-     "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
      "ids": [
       "jamba-mini-1.7-2025-08"
      ],
      "deprecated_on": "2026-02-01",
-     "retires_on": null,
+     "retires_on": "2026-08-09",
      "replacement": null,
-     "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+    },
+    {
+     "ids": [
+      "jamba-large-1.7-2025-07",
+      "jamba-large-1.7",
+      "jamba-large"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-09",
+     "replacement": null,
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+    },
+    {
+     "ids": [
+      "jamba-mini-2-2026-01",
+      "jamba-mini-2",
+      "jamba-mini"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-09",
+     "replacement": null,
+     "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+     "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     }
    ]
   },
@@ -484,7 +513,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2025-02-13",
-     "replacement": "gpt-4o-mini",
+     "replacement": "gpt-35-turbo-0125",
      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -493,7 +522,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2025-02-13",
-     "replacement": "gpt-4o-mini",
+     "replacement": "gpt-35-turbo-0125",
      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models#azure-openai"
     },
     {
@@ -2718,50 +2747,10 @@
     },
     {
      "ids": [
-      "fw-glm-5"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-06-02",
-     "replacement": null,
-     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-     "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-     "ids": [
-      "fw-glm-5.1"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-08-07",
-     "replacement": null,
-     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-     "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-     "ids": [
-      "fw-glm-5.2"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-10-08",
-     "replacement": "fw-glm-5.3",
-     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-     "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-     "ids": [
       "fw-glm-5.2-fast"
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-29",
-     "replacement": null,
-     "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
-     "notes": "Fireworks on Azure, pay-per-token."
-    },
-    {
-     "ids": [
-      "fw-inkling"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-09-25",
      "replacement": null,
      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog#pay-per-token",
      "notes": "Fireworks on Azure, pay-per-token."
@@ -2770,7 +2759,7 @@
   },
   {
    "provider": "bedrock",
-   "snapshot_date": "2026-12-09",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
    "models": [
     {
@@ -2851,6 +2840,51 @@
      "retires_on": "2027-01-08",
      "replacement": null,
      "notes": "Regions: us-east-1, us-east-2, us-west-2. Public extended access from 2026-10-08."
+    },
+    {
+     "ids": [
+      "mistral.ministral-3-14b-instruct"
+     ],
+     "deprecated_on": "2026-10-25",
+     "retires_on": "2027-04-25",
+     "replacement": null,
+     "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-14b-3-0.html"
+    },
+    {
+     "ids": [
+      "mistral.ministral-3-8b-instruct"
+     ],
+     "deprecated_on": "2026-10-25",
+     "retires_on": "2027-04-25",
+     "replacement": null,
+     "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3-8b.html"
+    },
+    {
+     "ids": [
+      "mistral.ministral-3-3b-instruct"
+     ],
+     "deprecated_on": "2026-10-25",
+     "retires_on": "2027-04-25",
+     "replacement": null,
+     "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3b.html"
+    },
+    {
+     "ids": [
+      "moonshotai.kimi-k2.5"
+     ],
+     "deprecated_on": "2026-10-25",
+     "retires_on": "2027-04-25",
+     "replacement": null,
+     "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k2-5.html"
+    },
+    {
+     "ids": [
+      "zai.glm-5"
+     ],
+     "deprecated_on": "2026-10-25",
+     "retires_on": "2027-04-25",
+     "replacement": null,
+     "notice_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5.html"
     },
     {
      "ids": [
@@ -3416,7 +3450,8 @@
     },
     {
      "ids": [
-      "accounts/fireworks/models/glm-5p2"
+      "accounts/fireworks/models/glm-5p2",
+      "accounts/fireworks/routers/glm-5p2-fast"
      ],
      "deprecated_on": "2026-09-12",
      "retires_on": "2026-09-25",
@@ -3476,6 +3511,140 @@
      "retires_on": null,
      "replacement": "accounts/fireworks/models/qwen3p7-plus",
      "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/inkling"
+     ],
+     "deprecated_on": "2026-10-19",
+     "retires_on": "2026-11-20",
+     "replacement": "accounts/fireworks/models/muse-spark-open",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/routers/kimi-k2p6-turbo"
+     ],
+     "deprecated_on": "2026-08-27",
+     "retires_on": "2026-08-27",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/routers/kimi-k2p6-fast"
+     ],
+     "deprecated_on": "2026-08-27",
+     "retires_on": "2026-08-27",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/deepseek-v4-flash"
+     ],
+     "deprecated_on": "2026-08-14",
+     "retires_on": null,
+     "replacement": "accounts/fireworks/models/deepseek-v4-flash-0731",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/minimax-m2p5"
+     ],
+     "deprecated_on": "2026-06-17",
+     "retires_on": null,
+     "replacement": "accounts/fireworks/models/minimax-m2p7",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/deepseek-v3p1"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/deepseek-v3p2"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/glm-4p7"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/glm-5p1",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/glm-5"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/glm-5p1",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/qwen3-8b"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/gpt-oss-20b",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/qwen3-vl-30b-a3b-thinking"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/qwen3-vl-30b-a3b-instruct"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/kimi-k2p6",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+     "ids": [
+      "accounts/fireworks/models/llama-v3p3-70b-instruct"
+     ],
+     "deprecated_on": "2026-05-14",
+     "retires_on": "2026-05-14",
+     "replacement": "accounts/fireworks/models/gpt-oss-120b",
+     "notice_url": "https://docs.fireworks.ai/updates/changelog"
+    }
+   ]
+  },
+  {
+   "provider": "fish-audio",
+   "snapshot_date": "2026-12-10",
+   "source_url": "https://openrouter.ai/models",
+   "models": [
+    {
+     "ids": [
+      "s1",
+      "fish-audio/s1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/fish-audio/s1"
     }
    ]
   },
@@ -3484,6 +3653,132 @@
    "snapshot_date": "2026-12-10",
    "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
    "models": [
+    {
+     "ids": [
+      "gemini-2.5-pro-exp-03-25"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-06-26",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#06-26-2025"
+    },
+    {
+     "ids": [
+      "gemini-1.5-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-09-29",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+     "ids": [
+      "gemini-1.5-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-09-29",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+     "ids": [
+      "gemini-1.5-flash-8b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-09-29",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#09-29-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.5-flash-preview-native-audio-dialog"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-10-20",
+     "replacement": "gemini-2.5-flash-native-audio-preview-09-2025",
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-20-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.5-flash-exp-native-audio-thinking-dialog"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-10-20",
+     "replacement": "gemini-2.5-flash-native-audio-preview-09-2025",
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-20-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-flash-exp-image-generation"
+     ],
+     "deprecated_on": "2025-11-11",
+     "retires_on": "2025-11-14",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-11-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.5-flash-lite-preview-06-17"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-11-18",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-flash-thinking-exp"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-02",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-flash-thinking-exp-01-21"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-02",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-flash-thinking-exp-1219"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-02",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-flash-exp"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-09",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-pro-exp"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-09",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
+    {
+     "ids": [
+      "gemini-2.0-pro-exp-02-05"
+     ],
+     "deprecated_on": "2025-11-04",
+     "retires_on": "2025-12-09",
+     "replacement": null,
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#11-04-2025"
+    },
     {
      "ids": [
       "gemini-3.1-flash-lite"
@@ -3985,6 +4280,15 @@
      "replacement": "antigravity-preview-09-2026",
      "notice_url": "https://ai.google.dev/gemini-api/docs/deprecations",
      "notes": "Gemini managed agent (Interactions API), not a model."
+    },
+    {
+     "ids": [
+      "gemini-3.1-flash-image"
+     ],
+     "deprecated_on": "2026-10-06",
+     "retires_on": null,
+     "replacement": "gemini-nano-banana-2.1",
+     "notice_url": "https://ai.google.dev/gemini-api/docs/changelog#10-06-2026"
     }
    ]
   },
@@ -4395,10 +4699,57 @@
    ]
   },
   {
-   "provider": "microsoft",
-   "snapshot_date": "2026-12-02",
+   "provider": "liquid",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://openrouter.ai/models",
    "models": [
+    {
+     "ids": [
+      "d1.2-ultra",
+      "liquid/d1.2-ultra"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-11",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/liquid/d1.2-ultra"
+    }
+   ]
+  },
+  {
+   "provider": "microsoft",
+   "snapshot_date": "2026-12-10",
+   "source_url": "https://openrouter.ai/models",
+   "models": [
+    {
+     "ids": [
+      "mai-transcribe-1.5",
+      "microsoft/mai-transcribe-1.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-22",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-transcribe-1.5"
+    },
+    {
+     "ids": [
+      "mai-voice-2",
+      "microsoft/mai-voice-2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-voice-2"
+    },
+    {
+     "ids": [
+      "mai-voice-2-flash",
+      "microsoft/mai-voice-2-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-voice-2-flash"
+    },
     {
      "ids": [
       "phi-4",
@@ -4431,7 +4782,7 @@
      ],
      "deprecated_on": "2024-11-30",
      "retires_on": "2025-03-30",
-     "replacement": null,
+     "replacement": "ministral-8b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4440,7 +4791,7 @@
      ],
      "deprecated_on": "2024-11-30",
      "retires_on": "2025-03-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4449,7 +4800,7 @@
      ],
      "deprecated_on": "2024-11-30",
      "retires_on": "2025-03-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4467,7 +4818,7 @@
      ],
      "deprecated_on": "2024-12-02",
      "retires_on": "2025-06-16",
-     "replacement": "codestral",
+     "replacement": "codestral-2508",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4494,7 +4845,7 @@
      ],
      "deprecated_on": "2024-11-30",
      "retires_on": "2025-06-16",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4503,7 +4854,7 @@
      ],
      "deprecated_on": "2025-06-10",
      "retires_on": "2025-09-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4512,7 +4863,7 @@
      ],
      "deprecated_on": "2025-11-06",
      "retires_on": "2025-11-30",
-     "replacement": "codestral",
+     "replacement": "codestral-2508",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4548,7 +4899,7 @@
      ],
      "deprecated_on": "2025-10-31",
      "retires_on": "2025-11-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4557,7 +4908,7 @@
      ],
      "deprecated_on": "2025-10-31",
      "retires_on": "2025-11-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4566,7 +4917,7 @@
      ],
      "deprecated_on": "2025-11-06",
      "retires_on": "2025-11-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4575,7 +4926,7 @@
      ],
      "deprecated_on": "2025-11-06",
      "retires_on": "2025-11-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4584,7 +4935,7 @@
      ],
      "deprecated_on": "2025-11-06",
      "retires_on": "2025-11-30",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4593,7 +4944,7 @@
      ],
      "deprecated_on": "2025-12-02",
      "retires_on": "2025-12-31",
-     "replacement": null,
+     "replacement": "ministral-3b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4602,7 +4953,7 @@
      ],
      "deprecated_on": "2025-12-02",
      "retires_on": "2025-12-31",
-     "replacement": null,
+     "replacement": "ministral-8b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4611,7 +4962,7 @@
      ],
      "deprecated_on": "2025-12-02",
      "retires_on": "2025-12-31",
-     "replacement": null,
+     "replacement": "mistral-ocr-4-1",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4620,7 +4971,7 @@
      ],
      "deprecated_on": "2025-12-02",
      "retires_on": "2025-12-31",
-     "replacement": null,
+     "replacement": "ministral-14b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4638,7 +4989,7 @@
      ],
      "deprecated_on": "2026-03-31",
      "retires_on": "2026-04-30",
-     "replacement": null,
+     "replacement": "ministral-8b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4656,7 +5007,7 @@
      ],
      "deprecated_on": "2026-02-27",
      "retires_on": "2026-05-31",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4674,7 +5025,7 @@
      ],
      "deprecated_on": "2026-02-27",
      "retires_on": "2026-05-31",
-     "replacement": null,
+     "replacement": "mistral-ocr-4-1",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4710,7 +5061,7 @@
      ],
      "deprecated_on": "2026-03-31",
      "retires_on": "2026-06-30",
-     "replacement": null,
+     "replacement": "mistral-moderation-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4737,7 +5088,7 @@
      ],
      "deprecated_on": "2026-04-30",
      "retires_on": "2026-07-31",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4746,7 +5097,7 @@
      ],
      "deprecated_on": "2026-04-30",
      "retires_on": "2026-07-31",
-     "replacement": null,
+     "replacement": "mistral-small-2603",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4756,7 +5107,7 @@
      ],
      "deprecated_on": "2026-05-22",
      "retires_on": "2026-07-31",
-     "replacement": null,
+     "replacement": "ministral-8b-2512",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4792,7 +5143,7 @@
      ],
      "deprecated_on": "2026-09-29",
      "retires_on": "2026-09-30",
-     "replacement": null,
+     "replacement": "mistral-ocr-4-1",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4802,7 +5153,7 @@
      ],
      "deprecated_on": "2026-09-29",
      "retires_on": "2026-10-31",
-     "replacement": null,
+     "replacement": "zai-glm-5-3",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4820,7 +5171,7 @@
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
-     "replacement": null,
+     "replacement": "mistral-large-4-0",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4829,7 +5180,7 @@
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
-     "replacement": null,
+     "replacement": "mistral-large-4-0",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4838,7 +5189,7 @@
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
-     "replacement": null,
+     "replacement": "voxtral-mini-transcribe-3-0",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4847,7 +5198,7 @@
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
-     "replacement": null,
+     "replacement": "voxtral-mini-transcribe-realtime-3-0",
      "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -4856,16 +5207,151 @@
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
-     "replacement": null,
+     "replacement": "voxtral-mini-tts-3-0",
      "notice_url": "https://docs.mistral.ai/models"
     }
    ]
   },
   {
    "provider": "moonshot",
-   "snapshot_date": "2026-12-02",
-   "source_url": "https://openrouter.ai/models",
+   "snapshot_date": "2026-12-10",
+   "source_url": "https://platform.kimi.ai/docs/models",
    "models": [
+    {
+     "ids": [
+      "kimi-thinking-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-11-11",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-latest"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-01-28",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260505102058/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2-0905-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-25",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2-0711-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-25",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2-turbo-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-25",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2-thinking"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-25",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2-thinking-turbo"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-25",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "kimi-k2.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-8k"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-32k"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-128k"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-auto"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-8k-vision-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-32k-vision-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
+    {
+     "ids": [
+      "moonshot-v1-128k-vision-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-31",
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://web.archive.org/web/20260923034613/https://platform.kimi.ai/docs/models"
+    },
     {
      "ids": [
       "kimi-k2-0905",
@@ -4875,6 +5361,63 @@
      "retires_on": "2026-12-02",
      "replacement": null,
      "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+    },
+    {
+     "ids": [
+      "kimi-k2.6"
+     ],
+     "deprecated_on": "2026-10-31",
+     "retires_on": null,
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+    },
+    {
+     "ids": [
+      "kimi-k2.7-code"
+     ],
+     "deprecated_on": "2026-10-31",
+     "retires_on": null,
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+    },
+    {
+     "ids": [
+      "kimi-k2.7-code-highspeed"
+     ],
+     "deprecated_on": "2026-10-31",
+     "retires_on": null,
+     "replacement": "kimi-k3.1-pro",
+     "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+    }
+   ]
+  },
+  {
+   "provider": "nace-ai",
+   "snapshot_date": "2026-12-10",
+   "source_url": "https://openrouter.ai/models",
+   "models": [
+    {
+     "ids": [
+      "drex-v1.5",
+      "nace-ai/drex-v1.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-15",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-v1.5"
+    },
+    {
+     "ids": [
+      "drex-v2.0",
+      "nace-ai/drex-v2.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-15",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
     }
    ]
   },
@@ -5980,6 +6523,95 @@
    "models": [
     {
      "ids": [
+      "inclusionai/ming-image-0.1-design"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-12",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/inclusionai/ming-image-0.1-design",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "inclusionai/ling-3.0-flash-fin"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-flash-fin",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "inclusionai/ling-3.0-flash-sante"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-13",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-flash-sante",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "moonshotai/kimi-k2-thinking"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-24",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-thinking",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "microsoft/mai-image-2.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-27",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "microsoft/mai-image-2.5-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-27",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-image-2.5-pro",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "moonshotai/kimi-k2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-29",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "inclusionai/ling-3.0-tiny"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-30",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-tiny",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "moonshotai/kimi-k2-0905"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-02",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
+    },
+    {
+     "ids": [
       "upstage/solar-mini4"
      ],
      "deprecated_on": null,
@@ -5987,6 +6619,25 @@
      "replacement": "upstage/solar-mini-4-5",
      "redirects_to": "upstage/solar-mini-4-5",
      "notice_url": "https://openrouter.ai/upstage/solar-mini4"
+    },
+    {
+     "ids": [
+      "mistralai/devstral-2512"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-05",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/mistralai/devstral-2512",
+     "notes": "No provider has served it since this date."
+    },
+    {
+     "ids": [
+      "liquid/d1.2-ultra"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-11",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/liquid/d1.2-ultra"
     },
     {
      "ids": [
@@ -6062,6 +6713,60 @@
     },
     {
      "ids": [
+      "nace-ai/drex-v1.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-15",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-v1.5"
+    },
+    {
+     "ids": [
+      "nace-ai/drex-v2.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-15",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
+    },
+    {
+     "ids": [
+      "microsoft/mai-transcribe-1.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-22",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-transcribe-1.5"
+    },
+    {
+     "ids": [
+      "fish-audio/s1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/fish-audio/s1"
+    },
+    {
+     "ids": [
+      "microsoft/mai-voice-2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-voice-2"
+    },
+    {
+     "ids": [
+      "microsoft/mai-voice-2-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/microsoft/mai-voice-2-flash"
+    },
+    {
+     "ids": [
       "microsoft/phi-4"
      ],
      "deprecated_on": null,
@@ -6077,15 +6782,6 @@
      "retires_on": "2026-12-31",
      "replacement": null,
      "notice_url": "https://openrouter.ai/mistralai/codestral-2508"
-    },
-    {
-     "ids": [
-      "moonshotai/kimi-k2-0905"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-02",
-     "replacement": null,
-     "notice_url": "https://openrouter.ai/moonshotai/kimi-k2-0905"
     },
     {
      "ids": [
@@ -6116,12 +6812,39 @@
     },
     {
      "ids": [
+      "openai/gpt-image-2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-02-10",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-image-2"
+    },
+    {
+     "ids": [
+      "anthropic/claude-sonnet-4.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-03-30",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/anthropic/claude-sonnet-4.5"
+    },
+    {
+     "ids": [
       "mistralai/mistral-medium-3-5"
      ],
      "deprecated_on": null,
      "retires_on": "2027-04-30",
      "replacement": "mistralai/mistral-large-4-0",
      "notice_url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
+    },
+    {
+     "ids": [
+      "mistralai/voxtral-mini-transcribe"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-04-30",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/mistralai/voxtral-mini-transcribe"
     }
    ],
    "active": [
@@ -6131,11 +6854,22 @@
     "aion-labs/aion-3.5",
     "aion-labs/aion-3.5-mini",
     "aion-labs/aion-rp-llama-3.1-8b",
+    "alibaba/happyhorse-1.0",
+    "alibaba/happyhorse-1.1",
+    "alibaba/happywan",
+    "alibaba/happywan-prime",
+    "alibaba/wan-3.0",
+    "alibaba/wan-3.0-prime",
     "amazon/ergo-1.0",
     "amazon/nova-2-lite-v1",
     "amazon/nova-lite-v1",
     "amazon/nova-micro-v1",
     "amazon/nova-pro-v1",
+    "amazon/rerank-v1",
+    "amazon/titan-embed-image-v1",
+    "amazon/titan-embed-text-v1",
+    "amazon/titan-embed-text-v2",
+    "antdigital/lingdt-decision-fast-1.0",
     "anthropic/claude-fable-5",
     "anthropic/claude-fable-5.1",
     "anthropic/claude-fable-5.2",
@@ -6155,18 +6889,74 @@
     "anthropic/claude-sonnet-4.6",
     "anthropic/claude-sonnet-5",
     "anthropic/claude-sonnet-5.5",
+    "assemblyai/assemblyai-tts-1",
+    "assemblyai/assemblyai-tts-1-1",
+    "assemblyai/universal-3-5-pro",
+    "assemblyai/universal-3-6-pro",
+    "baai/bge-base-en-v1.5",
+    "baai/bge-large-en-v1.5",
+    "baai/bge-m3",
     "baidu/ernie-5.5-flash-preview",
     "baidu/ernie-light-dt-1.0-intl",
+    "baseten/bison-1",
+    "baseten/elephant-1",
+    "baseten/groundhog-1",
+    "baseten/joey-1",
+    "baseten/mammoth-1",
+    "black-forest-labs/flux-3-1-image",
+    "black-forest-labs/flux-3-1-video",
+    "black-forest-labs/flux-3-image",
+    "black-forest-labs/flux-3-image-klein",
+    "black-forest-labs/flux-3-video",
+    "black-forest-labs/flux-video-edit",
+    "black-forest-labs/flux-video-upscale",
+    "black-forest-labs/flux.2-flex",
+    "black-forest-labs/flux.2-klein-4b",
+    "black-forest-labs/flux.2-max",
+    "black-forest-labs/flux.2-pro",
     "bytedance-seed/seed-2-1-turbo",
     "bytedance-seed/seed-2.0-lite",
     "bytedance-seed/seed-2.0-mini",
+    "bytedance-seed/seed-audio-1-0",
+    "bytedance-seed/seed-audio-1-5",
+    "bytedance-seed/seed-tts-3-0",
+    "bytedance-seed/seedream-4.5",
+    "bytedance-seed/seedream-5-0-flash",
+    "bytedance-seed/seedream-5-0-lite",
+    "bytedance-seed/seedream-5-0-pro",
+    "bytedance-seed/seedream-5-5",
+    "bytedance/seedance-2.0",
+    "bytedance/seedance-2.0-fast",
+    "bytedance/seedance-2.0-mini",
+    "bytedance/seedance-2.5",
+    "bytedance/seedance-2.5-flash",
     "bytedance/ui-tars-1.5-7b",
+    "canopylabs/orpheus-3b-0.1-ft",
+    "cloudflare/clairic",
+    "cloudflare/clef",
+    "cloudflare/clef-flash",
+    "cloudflare/clef-omni",
     "cognitivecomputations/dolphin-mistral-24b-venice-edition",
     "cohere/command-a",
     "cohere/command-a-plus",
     "cohere/command-r-08-2024",
     "cohere/command-r-plus-08-2024",
     "cohere/command-r7b-12-2024",
+    "cohere/embed-5-fast",
+    "cohere/embed-5-pro",
+    "cohere/embed-english-v3.0",
+    "cohere/embed-multilingual-v3.0",
+    "cohere/embed-v4",
+    "cohere/rerank-4-fast",
+    "cohere/rerank-4-pro",
+    "cohere/rerank-5-fast",
+    "cohere/rerank-5-pro",
+    "cohere/rerank-v3.5",
+    "cohere/transcribe-2",
+    "cohere/transcribe-2-nano",
+    "deepgram/aura-2",
+    "deepgram/flux-tts",
+    "deepgram/nova-3",
     "deepseek/deepseek-chat",
     "deepseek/deepseek-chat-v3-0324",
     "deepseek/deepseek-chat-v3.1",
@@ -6181,11 +6971,34 @@
     "deepseek/deepseek-v4-pro-0813",
     "deepseek/deepseek-v4.1-flash",
     "deepseek/deepseek-v4.1-flash-1017",
+    "elevenlabs/eleven-flash-v2",
+    "elevenlabs/eleven-flash-v2.5",
+    "elevenlabs/eleven-multilingual-v2",
+    "elevenlabs/eleven-turbo-v2",
+    "elevenlabs/eleven-turbo-v2.5",
+    "elevenlabs/eleven-v3",
+    "elevenlabs/eleven-v3-conversational",
+    "elevenlabs/eleven-v4",
+    "elevenlabs/eleven-v4-turbo",
+    "elevenlabs/scribe-v2",
+    "elevenlabs/scribe-v2-medical",
     "elorian/glimpse",
     "fireworks/ember-1",
+    "fish-audio/drama-3",
+    "fish-audio/s1",
+    "fish-audio/s2-pro",
+    "fish-audio/s2.1-pro",
+    "fish-audio/s2.1-pro-free",
+    "fish-audio/s3-pro",
+    "fish-audio/transcribe-1",
+    "fish-audio/transcribe-1-pro",
+    "fish-audio/transcribe-2-pro",
+    "google/chirp-3",
     "google/gemini-2.5-flash-image",
     "google/gemini-2.5-flash-lite",
+    "google/gemini-2.5-flash-tts",
     "google/gemini-2.5-pro-preview",
+    "google/gemini-2.5-pro-tts",
     "google/gemini-3-flash-preview",
     "google/gemini-3-pro-image",
     "google/gemini-3-pro-image-preview",
@@ -6194,17 +7007,25 @@
     "google/gemini-3.1-flash-lite",
     "google/gemini-3.1-flash-lite-image",
     "google/gemini-3.1-flash-lite-preview",
+    "google/gemini-3.1-flash-tts-preview",
     "google/gemini-3.1-pro-preview",
     "google/gemini-3.1-pro-preview-customtools",
     "google/gemini-3.5-flash",
     "google/gemini-3.5-flash-lite",
+    "google/gemini-3.5-transcribe",
     "google/gemini-3.6-flash",
     "google/gemini-3.7-flash",
     "google/gemini-3.8-flash",
+    "google/gemini-3.8-flash-lite-tts",
+    "google/gemini-3.8-flash-tts",
     "google/gemini-4-argon",
     "google/gemini-4-carbon",
     "google/gemini-4-hydrogen",
     "google/gemini-4-neon",
+    "google/gemini-decision-1",
+    "google/gemini-embedding-001",
+    "google/gemini-embedding-2",
+    "google/gemini-embedding-2-preview",
     "google/gemini-nano-banana-2.1",
     "google/gemini-nano-banana-3",
     "google/gemini-omni-1.1-flash",
@@ -6217,7 +7038,19 @@
     "google/gemma-4-31b-it",
     "google/lyria-3-clip-preview",
     "google/lyria-3-pro-preview",
+    "google/veo-3.1",
+    "google/veo-3.1-fast",
+    "google/veo-3.1-lite",
     "gryphe/mythomax-l2-13b",
+    "hexgrad/kokoro-82m",
+    "heygen/avatar-iv",
+    "heygen/heygen-avatar-6",
+    "heygen/heygen-avatar-6-turbo",
+    "heygen/heygen-decision-1",
+    "heygen/heygen-decision-1-turbo",
+    "heygen/heygen-video-1",
+    "heygen/heygen-voice-1",
+    "heygen/heygen-voice-1-turbo",
     "ibm-granite/granite-4.2-8b",
     "inclusionai/ling-3.0-flash",
     "inclusionai/ling-3.0-flash-vl",
@@ -6227,7 +7060,19 @@
     "inclusionai/lingsante-3.1-air-vl",
     "inference-net/schematron-v2-small",
     "inference-net/schematron-v2-turbo",
+    "intfloat/e5-base-v2",
+    "intfloat/e5-large-v2",
+    "intfloat/multilingual-e5-large",
+    "jaredpalmer/kev-4b",
+    "krea/k3-edit",
+    "krea/krea-2-large",
+    "krea/krea-2-medium",
+    "krea/krea-2-medium-turbo",
     "kt/midm-k-3.0-pro",
+    "liquid/d1-ultra",
+    "liquid/d1.2",
+    "liquid/d1.2-ultra",
+    "liquid/d1.3-ultra",
     "liquid/lfm-2.5-24b-a2b",
     "liquid/lfm-3-1.7b",
     "meta-llama/llama-3.1-70b-instruct",
@@ -6240,23 +7085,48 @@
     "meta/muse-ember",
     "meta/muse-ember-1.1",
     "meta/muse-glimmer-30b",
+    "meta/muse-image",
     "meta/muse-spark-1.1",
     "meta/muse-spark-1.2",
     "meta/muse-spark-1.2-contributor",
     "meta/muse-spark-1.3",
     "meta/muse-spark-1.3-contributor",
     "meta/muse-spark-open",
+    "meta/muse-voice-transcribe-1.0",
     "meta/muse-wonder",
+    "microsoft/azure-llm-speech",
+    "microsoft/mai-image-2.6",
+    "microsoft/mai-image-2.6-flash",
+    "microsoft/mai-image-2.7",
+    "microsoft/mai-image-2.7-flash",
+    "microsoft/mai-transcribe-1.5",
+    "microsoft/mai-transcribe-2",
+    "microsoft/mai-transcribe-2.5",
+    "microsoft/mai-voice-2",
+    "microsoft/mai-voice-2-flash",
+    "microsoft/mai-voice-2.1",
+    "microsoft/mai-voice-2.1-flash",
+    "microsoft/microsoft-decision-1",
+    "microsoft/microsoft-decision-1.1",
     "microsoft/phi-4",
+    "minimax/hailuo-2.3",
+    "minimax/hailuo-3",
+    "minimax/hailuo-3-max",
+    "minimax/minimax-h3-image",
+    "minimax/minimax-h3-image-highspeed",
     "minimax/minimax-m2.5",
     "minimax/minimax-m2.7",
     "minimax/minimax-m3",
     "minimax/minimax-m3.1-flash",
     "minimax/minimax-m4",
+    "minimax/speech-2.8-hd",
+    "minimax/speech-2.8-turbo",
     "mistralai/codestral-2508",
+    "mistralai/codestral-embed-2505",
     "mistralai/ministral-14b-2512",
     "mistralai/ministral-3b-2512",
     "mistralai/ministral-8b-2512",
+    "mistralai/mistral-embed-2312",
     "mistralai/mistral-large-2512",
     "mistralai/mistral-large-4-0",
     "mistralai/mistral-medium-3-5",
@@ -6266,7 +7136,24 @@
     "mistralai/mistral-small-3.1-24b-instruct",
     "mistralai/mistral-small-3.2-24b-instruct",
     "mistralai/pixtral-large-2502",
+    "mistralai/voxtral-mini-3b-2507",
+    "mistralai/voxtral-mini-transcribe",
+    "mistralai/voxtral-mini-transcribe-3-0",
+    "mistralai/voxtral-mini-tts-2603",
+    "mistralai/voxtral-mini-tts-3-0",
     "mistralai/voxtral-small-24b-2507",
+    "mistralai/voxtral-small-24b-2507-stt",
+    "mistralai/voxtral-small-transcribe-3-0",
+    "mongodb/rerank-2.5",
+    "mongodb/rerank-2.5-lite",
+    "mongodb/rerank-3",
+    "mongodb/rerank-3-lite",
+    "mongodb/voyage-4",
+    "mongodb/voyage-4-large",
+    "mongodb/voyage-4-lite",
+    "mongodb/voyage-code-4",
+    "mongodb/voyage-multimodal-3.5",
+    "moondream/parakeet-ultra",
     "moonshotai/kimi-k2.5",
     "moonshotai/kimi-k2.6",
     "moonshotai/kimi-k2.7-code",
@@ -6274,14 +7161,25 @@
     "moonshotai/kimi-k3.1-pro",
     "morph/morph-v3-fast",
     "morph/morph-v3-large",
+    "morph/reflex",
     "motif-technologies/motif-3",
+    "nace-ai/drex-max",
+    "nace-ai/drex-max-finance",
+    "nace-ai/drex-v1.5",
+    "nace-ai/drex-v2.0",
     "nousresearch/hermes-4-405b",
     "nvidia/nemotron-3-nano-30b-a3b",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "nvidia/nemotron-3-super-120b-a12b",
     "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b",
+    "nvidia/nemotron-3.5-embed-1b",
+    "nvidia/nemotron-3.5-embed-8b",
     "nvidia/nemotron-3.5-lightning",
+    "nvidia/nemotron-3.5-rerank-8b",
     "nvidia/nemotron-3.5-super-vl",
+    "nvidia/nemotron-3.5-transcribe",
+    "nvidia/parakeet-tdt-0.6b-v3",
     "nvidia/switchyard",
     "openai/gpt-4.1",
     "openai/gpt-4.1-mini",
@@ -6292,6 +7190,8 @@
     "openai/gpt-4o-2024-11-20",
     "openai/gpt-4o-mini",
     "openai/gpt-4o-mini-2024-07-18",
+    "openai/gpt-4o-mini-transcribe",
+    "openai/gpt-4o-transcribe",
     "openai/gpt-5",
     "openai/gpt-5-image",
     "openai/gpt-5-mini",
@@ -6323,6 +7223,7 @@
     "openai/gpt-6-astra",
     "openai/gpt-6-astra-pro",
     "openai/gpt-6-luna",
+    "openai/gpt-6-luna-decisions",
     "openai/gpt-6-luna-pro",
     "openai/gpt-6-sol",
     "openai/gpt-6-sol-pro",
@@ -6337,11 +7238,23 @@
     "openai/gpt-audio",
     "openai/gpt-audio-mini",
     "openai/gpt-chat-latest",
+    "openai/gpt-image-2",
+    "openai/gpt-image-2.5-flare",
+    "openai/gpt-image-2.5-sunburst",
+    "openai/gpt-image-2.6-flare",
+    "openai/gpt-image-2.6-sunburst",
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "openai/gpt-oss-safeguard-20b",
+    "openai/gpt-transcribe",
     "openai/o3",
     "openai/o3-pro",
+    "openai/text-embedding-3-large",
+    "openai/text-embedding-3-small",
+    "openai/text-embedding-ada-002",
+    "openai/whisper-1",
+    "openai/whisper-large-v3",
+    "openai/whisper-large-v3-turbo",
     "openrouter/auto",
     "openrouter/auto-beta",
     "openrouter/auto-code",
@@ -6349,9 +7262,18 @@
     "openrouter/free",
     "openrouter/fusion",
     "openrouter/pareto-code",
+    "parallel/decisions-fast",
     "particle-ai/particle-1",
     "perceptron/perceptron-mk1",
     "perceptron/perceptron-mk1.5",
+    "perplexity/pplx-decider-flash-v1.2",
+    "perplexity/pplx-decider-flash-v1.3",
+    "perplexity/pplx-decider-v1.2",
+    "perplexity/pplx-decider-v1.3",
+    "perplexity/pplx-embed-v1-0.6b",
+    "perplexity/pplx-embed-v1-4b",
+    "perplexity/pplx-embed-v2-context-0.6b",
+    "perplexity/pplx-embed-v2-context-9b",
     "perplexity/sonar",
     "perplexity/sonar-deep-research",
     "perplexity/sonar-pro",
@@ -6361,6 +7283,17 @@
     "prism-ml/ternary-bonsai-2-9b",
     "qwen/qwen-2.5-72b-instruct",
     "qwen/qwen-2.5-coder-32b-instruct",
+    "qwen/qwen-audio-3.0-tts-flash",
+    "qwen/qwen-audio-3.0-tts-plus",
+    "qwen/qwen-audio-3.1-asr-flash",
+    "qwen/qwen-audio-3.1-asr-flash-filetrans",
+    "qwen/qwen-audio-3.1-tts-flash",
+    "qwen/qwen-audio-3.1-tts-next",
+    "qwen/qwen-audio-3.1-tts-plus",
+    "qwen/qwen-image-2.1-pro",
+    "qwen/qwen-image-2.1-turbo",
+    "qwen/qwen-image-3",
+    "qwen/qwen-image-3-pro",
     "qwen/qwen-plus",
     "qwen/qwen2.5-vl-72b-instruct",
     "qwen/qwen3-14b",
@@ -6368,11 +7301,18 @@
     "qwen/qwen3-30b-a3b",
     "qwen/qwen3-30b-a3b-instruct-2507",
     "qwen/qwen3-32b",
+    "qwen/qwen3-asr-0.6b",
+    "qwen/qwen3-asr-1.7b",
     "qwen/qwen3-coder",
     "qwen/qwen3-coder-30b-a3b-instruct",
     "qwen/qwen3-coder-flash",
     "qwen/qwen3-coder-next",
+    "qwen/qwen3-embedding-4b",
+    "qwen/qwen3-embedding-8b",
     "qwen/qwen3-next-80b-a3b-instruct",
+    "qwen/qwen3-reranker-0.6b",
+    "qwen/qwen3-reranker-8b",
+    "qwen/qwen3-tts-1.7b",
     "qwen/qwen3-vl-235b-a22b-instruct",
     "qwen/qwen3-vl-30b-a3b-instruct",
     "qwen/qwen3-vl-8b-instruct",
@@ -6400,38 +7340,84 @@
     "qwen/qwen4-35b-a3b",
     "qwen/qwen4-max",
     "radixark/daisyrose-27b",
+    "recraft/recraft-v2",
+    "recraft/recraft-v3",
+    "recraft/recraft-v4",
+    "recraft/recraft-v4-pro",
+    "recraft/recraft-v4-pro-vector",
+    "recraft/recraft-v4-styles",
+    "recraft/recraft-v4-styles-pro",
+    "recraft/recraft-v4-styles-pro-vector",
+    "recraft/recraft-v4-styles-vector",
+    "recraft/recraft-v4-vector",
+    "recraft/recraft-v4.1",
+    "recraft/recraft-v4.1-flash",
+    "recraft/recraft-v4.1-flash-v2",
+    "recraft/recraft-v4.1-pro",
+    "recraft/recraft-v4.1-pro-vector",
+    "recraft/recraft-v4.1-utility",
+    "recraft/recraft-v4.1-utility-pro",
+    "recraft/recraft-v4.1-vector",
     "recursive/flint-v1.1",
     "reflection/beam-1.0-501b-a23b",
     "rekaai/reka-edge",
     "rekaai/reka-flash-3",
     "relace/relace-apply-3",
     "relace/relace-search",
+    "respan/span-01",
+    "respan/span-01-lite",
+    "respan/span-02",
     "ricursiveai/ripple-65b-preview",
+    "runway/aleph-2",
+    "runway/gen-4.5",
     "sakana/fugu-max",
     "sakana/fugu-ultra",
     "sakana/fugu-ultra-v2",
     "sakana/sakana-namazu",
     "sao10k/l3-lunaris-8b",
+    "scaledown/classify-1",
     "scaledown/extract",
     "scaledown/summarize",
     "scaledown/toolcall",
+    "sentence-transformers/all-minilm-l12-v2",
+    "sentence-transformers/all-minilm-l6-v2",
+    "sentence-transformers/all-mpnet-base-v2",
+    "sentence-transformers/multi-qa-mpnet-base-dot-v1",
+    "sentence-transformers/paraphrase-minilm-l6-v2",
+    "sesame/csm-1b",
+    "sourceful/riverflow-v2-fast",
+    "sourceful/riverflow-v2-pro",
+    "sourceful/riverflow-v2.5-fast",
+    "sourceful/riverflow-v2.5-pro",
+    "sourceful/riverflow-v2.6-pro",
+    "speechify/simba-3.5",
     "stepfun/step-3.7-flash",
     "stepfun/step-5",
+    "tbc/mischief-1",
+    "tencent/hy-image-v3.5-preview",
     "tencent/hy-mt2-1.8b",
     "tencent/hy-mt2-30b-a3b",
     "tencent/hy-mt2-7b",
+    "tencent/hy-world-2.1-panorama",
     "tencent/hy3",
     "tencent/hy4",
     "tencent/hy4-flash",
     "thedrummer/cydonia-24b-v4.1",
     "thedrummer/skyfall-36b-v2",
     "thedrummer/unslopnemo-12b",
+    "thenlper/gte-base",
+    "thenlper/gte-large",
     "thinkingmachines/inkling",
     "thinkingmachines/inkling-2-mini",
     "thinkingmachines/inkling-2-small",
     "thinkingmachines/inkling-small",
     "tngtech/deepseek-r1t2-chimera",
+    "togethercomputer/tev1-4b-experimental",
+    "typesafe/jev-1.13",
+    "typesafe/jev-1.14",
     "typesafe/jev-router",
+    "upstage/solar-decide",
+    "upstage/solar-decide-flash",
     "upstage/solar-mini-4-5",
     "upstage/solar-pro-4-contributor",
     "upstage/solar-pro4",
@@ -6442,6 +7428,12 @@
     "x-ai/grok-4.5",
     "x-ai/grok-4.6",
     "x-ai/grok-4.7",
+    "x-ai/grok-imagine-image-2.0",
+    "x-ai/grok-imagine-video",
+    "x-ai/grok-imagine-video-1.5",
+    "x-ai/grok-imagine-video-1.5-lite",
+    "x-ai/grok-stt-2.0",
+    "x-ai/grok-voice-tts-1.0",
     "xiaomi/mimo-v2.6-flash",
     "xiaomi/mimo-v2.6-flash-mopd",
     "xiaomi/mimo-v2.6-pro",
@@ -6476,6 +7468,8 @@
     "~google/gemini-hydrogen-latest",
     "~google/gemini-neon-latest",
     "~google/gemini-pro-latest",
+    "~liquid/d1-latest",
+    "~liquid/d1-ultra-latest",
     "~moonshotai/kimi-latest",
     "~moonshotai/kimi-pro-latest",
     "~openai/gpt-astra-latest",
@@ -6483,7 +7477,10 @@
     "~openai/gpt-mini-latest",
     "~openai/gpt-sol-latest",
     "~openai/gpt-terra-latest",
+    "~perplexity/pplx-decider-flash-latest",
+    "~perplexity/pplx-decider-latest",
     "~recursive/flint-latest",
+    "~typesafe/jev-latest",
     "~unbiased/pareto-latest",
     "~x-ai/grok-latest",
     "~z-ai/glm-flash-latest",
@@ -7074,7 +8071,7 @@
      ],
      "deprecated_on": "2026-11-30",
      "retires_on": "2027-03-01",
-     "replacement": null,
+     "replacement": "qwen3.7-text-embedding",
      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -8357,6 +9354,25 @@
     },
     {
      "ids": [
+      "black-forest-labs/flux.1-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-10-31",
+     "replacement": "black-forest-labs/flux.1.1-pro",
+     "redirects_to": "black-forest-labs/flux.1.1-pro",
+     "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.1-canny-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-10-31",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+     "ids": [
       "deepseek-ai/deepseek-r1-distill-llama-70b-free"
      ],
      "deprecated_on": null,
@@ -8512,6 +9528,17 @@
     },
     {
      "ids": [
+      "zai-org/glm-4.6"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-01-29",
+     "replacement": "zai-org/glm-4.7",
+     "redirects_to": "zai-org/glm-4.7",
+     "notice_url": "https://docs.together.ai/docs/changelog",
+     "notes": "Redirected since 2026-01-29; glm-4.7 itself was removed 2026-04-02."
+    },
+    {
+     "ids": [
       "deepseek-ai/deepseek-r1-0528-tput"
      ],
      "deprecated_on": null,
@@ -8620,7 +9647,8 @@
     },
     {
      "ids": [
-      "baai/bge-base-en-v1.5-vllm"
+      "baai/bge-base-en-v1.5-vllm",
+      "baai/bge-base-en-v1.5"
      ],
      "deprecated_on": null,
      "retires_on": "2026-02-25",
@@ -8701,7 +9729,8 @@
     },
     {
      "ids": [
-      "mistralai/ministral-3-14b-instruct"
+      "mistralai/ministral-3-14b-instruct",
+      "mistralai/ministral-3-14b-instruct-2512"
      ],
      "deprecated_on": null,
      "retires_on": "2026-02-25",
@@ -8872,6 +9901,15 @@
     },
     {
      "ids": [
+      "minimaxai/minimax-m2.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-01",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+     "ids": [
       "deepseek-ai/deepseek-r1"
      ],
      "deprecated_on": null,
@@ -8921,7 +9959,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-06-04",
-     "replacement": null,
+     "replacement": "minimaxai/minimax-m2.7",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -8939,7 +9977,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-06-22",
-     "replacement": null,
+     "replacement": "zai-org/glm-5.2",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -8948,8 +9986,17 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-06-29",
-     "replacement": null,
+     "replacement": "minimaxai/minimax-m3",
      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "liquidai/lfm2-24b-a2b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-09",
+     "replacement": "liquidai/lfm2.5-8b-a1b",
+     "notice_url": "https://docs.together.ai/docs/changelog"
     },
     {
      "ids": [
@@ -8977,6 +10024,33 @@
      "retires_on": "2026-07-10",
      "replacement": null,
      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "minimaxai/minimax-m2.7"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-28",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.2-i2v-a14b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-29",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.2-t2v-a14b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-29",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/changelog"
     },
     {
      "ids": [
@@ -9038,7 +10112,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-08-27",
-     "replacement": null,
+     "replacement": "deepseek-ai/deepseek-v4-pro-0813",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9110,7 +10184,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-22",
-     "replacement": null,
+     "replacement": "deepseek-ai/deepseek-v4.1-flash-1017",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9119,7 +10193,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-22",
-     "replacement": null,
+     "replacement": "meta-models/muse-glimmer-30b",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9137,7 +10211,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-11-07",
-     "replacement": null,
+     "replacement": "minimaxai/minimax-m3.1-flash",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9146,7 +10220,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-01",
-     "replacement": null,
+     "replacement": "hexgrad/kokoro-82m",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9155,7 +10229,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-09",
-     "replacement": null,
+     "replacement": "deepseek-ai/deepseek-v4.1-flash-1017",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9164,7 +10238,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-09",
-     "replacement": null,
+     "replacement": "zai-org/glm-5.3-flash",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9173,7 +10247,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-09",
-     "replacement": null,
+     "replacement": "thinkingmachines/inkling-2-small",
      "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -9203,83 +10277,12 @@
    "models": [
     {
      "ids": [
-      "solar-mini-4",
-      "solar-mini4",
-      "upstage/solar-mini4"
+      "solar-mini-ja-250123",
+      "solar-mini-ja-240612"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-03",
+     "retires_on": "2025-04-10",
      "replacement": "solar-mini-4-5",
-     "redirects_to": "solar-mini-4-5",
-     "notice_url": "https://console.upstage.ai/docs/models/history",
-     "notes": "From 2026-12-03 (KST) the solar-mini-4 and solar-mini4 aliases point to solar-mini-4-5."
-    },
-    {
-     "ids": [
-      "solar-mini-4-260922",
-      "solar-mini4-260922"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-30",
-     "replacement": "solar-mini-4-5",
-     "notice_url": "https://console.upstage.ai/docs/models/history",
-     "notes": "Fully deprecated 2026-12-30 (KST); requests return an error after that date."
-    },
-    {
-     "ids": [
-      "solar-mini-4-5-preview"
-     ],
-     "deprecated_on": "2026-12-03",
-     "retires_on": "2026-12-03",
-     "replacement": "solar-mini-4-5",
-     "redirects_to": "solar-mini-4-5",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-     "ids": [
-      "solar-open2"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-08-12",
-     "replacement": null,
-     "notice_url": "https://console.upstage.ai/docs/models/history",
-     "notes": "Closed beta; API serving ended 2026-08-12. Open weights remain on Hugging Face."
-    },
-    {
-     "ids": [
-      "solar-pro3-260323",
-      "solar-pro2-251215"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-10-30",
-     "replacement": "solar-pro-4",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-     "ids": [
-      "solar-pro3-260126"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-04-30",
-     "replacement": "solar-pro-4",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-     "ids": [
-      "solar-pro2-250909"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2025-12-29",
-     "replacement": "solar-pro-4",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
-    },
-    {
-     "ids": [
-      "solar-pro2-250710"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2025-10-14",
-     "replacement": "solar-pro-4",
      "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -9302,18 +10305,65 @@
     },
     {
      "ids": [
-      "solar-pro-241126"
+      "solar-pro2-250710"
      ],
      "deprecated_on": null,
-     "retires_on": null,
+     "retires_on": "2025-10-14",
      "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-pro2-250909"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-12-29",
+     "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-pro3-260126"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-04-30",
+     "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-pro2-fast"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-03",
+     "replacement": null,
+     "notice_url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+     "ids": [
+      "solar-pro3-rngd"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-03",
+     "replacement": null,
+     "notice_url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+     "ids": [
+      "solar-open2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-08-12",
+     "replacement": null,
      "notice_url": "https://console.upstage.ai/docs/models/history",
-     "notes": "Upstage lists it as deprecated with no date."
+     "notes": "Closed beta; API serving ended 2026-08-12. Open weights remain on Hugging Face."
     },
     {
      "ids": [
       "solar-mini-250422",
-      "syn-250326"
+      "syn-250326",
+      "solar-mini",
+      "syn"
      ],
      "deprecated_on": null,
      "retires_on": "2026-10-30",
@@ -9322,12 +10372,66 @@
     },
     {
      "ids": [
-      "solar-mini-ja-250123",
-      "solar-mini-ja-240612"
+      "solar-pro3-260323",
+      "solar-pro2-251215",
+      "solar-pro3",
+      "solar-pro2"
      ],
      "deprecated_on": null,
-     "retires_on": "2025-04-10",
+     "retires_on": "2026-10-30",
+     "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-mini-4",
+      "solar-mini4",
+      "upstage/solar-mini4"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-03",
      "replacement": "solar-mini-4-5",
+     "redirects_to": "solar-mini-4-5",
+     "notice_url": "https://console.upstage.ai/docs/models/history",
+     "notes": "From 2026-12-03 (KST) the solar-mini-4 and solar-mini4 aliases point to solar-mini-4-5."
+    },
+    {
+     "ids": [
+      "solar-mini-4-5-preview"
+     ],
+     "deprecated_on": "2026-12-03",
+     "retires_on": "2026-12-03",
+     "replacement": "solar-mini-4-5",
+     "redirects_to": "solar-mini-4-5",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-mini-4-260922",
+      "solar-mini4-260922"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-30",
+     "replacement": "solar-mini-4-5",
+     "notice_url": "https://console.upstage.ai/docs/models/history",
+     "notes": "Fully deprecated 2026-12-30 (KST); requests return an error after that date."
+    },
+    {
+     "ids": [
+      "solar-embedding-1-large-passage"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": "solar-embedding-2-passage",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "solar-embedding-1-large-query"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": "solar-embedding-2-query",
      "notice_url": "https://console.upstage.ai/docs/models/history"
     },
     {
@@ -9343,20 +10447,22 @@
     },
     {
      "ids": [
-      "solar-embedding-1-large-query"
+      "solar-pro-241126"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-31",
-     "replacement": "solar-embedding-2-query",
-     "notice_url": "https://console.upstage.ai/docs/models/history"
+     "retires_on": null,
+     "replacement": "solar-pro-4",
+     "notice_url": "https://console.upstage.ai/docs/models/history",
+     "notes": "Upstage lists it as deprecated with no date."
     },
     {
      "ids": [
-      "solar-embedding-1-large-passage"
+      "groundedness-check-240502",
+      "solar-1-mini-groundedness-check"
      ],
-     "deprecated_on": null,
-     "retires_on": "2026-12-31",
-     "replacement": "solar-embedding-2-passage",
+     "deprecated_on": "2025-10-21",
+     "retires_on": null,
+     "replacement": null,
      "notice_url": "https://console.upstage.ai/docs/models/history"
     }
    ]
@@ -9503,6 +10609,168 @@
     },
     {
      "ids": [
+      "gemini-2.0-flash-image-generation-preview"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-product-recontext-preview-06-30"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-2.0-edit-preview-0627"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-ingredients-preview"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "gemini-2.5-flash-image-generation-preview"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-generate-preview-05-20"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "imagen-4.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-generate-preview-06-06"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "imagen-4.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-ultra-generate-preview-06-06"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "imagen-4.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-fast-generate-preview-05-20"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "imagen-4.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "virtual-try-on-preview-08-04"
+     ],
+     "deprecated_on": "2026-02-17",
+     "retires_on": "2026-03-19",
+     "replacement": "virtual-try-on-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#February_17_2026"
+    },
+    {
+     "ids": [
+      "veo-3.0-generate-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-3.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-3.0-fast-generate-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-2.0-generate-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-2.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-2.0-generate-exp"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-2.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-001-preview-0815"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-2.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-001-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-2.0-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-3.1-generate-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-3.1-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
+      "veo-3.1-fast-generate-preview"
+     ],
+     "deprecated_on": "2026-03-03",
+     "retires_on": "2026-04-02",
+     "replacement": "veo-3.1-fast-generate-001",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_03_2026"
+    },
+    {
+     "ids": [
       "claude-3-7-sonnet-20250219",
       "claude-3-7-sonnet"
      ],
@@ -9537,74 +10805,110 @@
       "imagegeneration-003",
       "imagegeneration-002"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "gemini-2.5-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026",
      "notes": "Written imagegeneration@00N."
     },
     {
      "ids": [
       "imagen-3.0-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "gemini-2.5-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "imagen-3.0-generate-002"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "gemini-2.5-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "imagen-4.0-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "gemini-2.5-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "imagen-4.0-ultra-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "gemini-2.5-flash-image",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "veo-2.0-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "veo-3.1-generate-001",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "veo-3.0-fast-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "veo-3.1-fast-generate-001",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
       "veo-3.0-generate-001"
      ],
-     "deprecated_on": null,
+     "deprecated_on": "2026-03-24",
      "retires_on": "2026-06-30",
      "replacement": "veo-3.1-generate-001",
-     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+     "ids": [
+      "imagen-4.0-fast-generate-001"
+     ],
+     "deprecated_on": "2026-03-24",
+     "retires_on": "2026-06-30",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+     "ids": [
+      "imagen-3.0-fast-generate-001"
+     ],
+     "deprecated_on": "2026-03-24",
+     "retires_on": "2026-06-30",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+     "ids": [
+      "imagen-3.0-capability-001"
+     ],
+     "deprecated_on": "2026-03-24",
+     "retires_on": "2026-06-30",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
+    },
+    {
+     "ids": [
+      "imagen-3.0-capability-002"
+     ],
+     "deprecated_on": "2026-03-24",
+     "retires_on": "2026-06-30",
+     "replacement": "gemini-2.5-flash-image",
+     "notice_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#March_24_2026"
     },
     {
      "ids": [
@@ -9615,6 +10919,60 @@
      "retires_on": "2026-07-05",
      "replacement": null,
      "notes": "Anthropic's API retired it on 2026-02-19."
+    },
+    {
+     "ids": [
+      "gemini-2.5-flash-lite-preview-09-2025"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-09",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_09_2026"
+    },
+    {
+     "ids": [
+      "gemini-3.1-flash-lite-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-07-09",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_09_2026"
+    },
+    {
+     "ids": [
+      "gemini-3.1-flash-image-preview"
+     ],
+     "deprecated_on": "2026-05-28",
+     "retires_on": "2026-07-17",
+     "replacement": "gemini-3.1-flash-image",
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+    },
+    {
+     "ids": [
+      "gemini-3-pro-image-preview"
+     ],
+     "deprecated_on": "2026-05-28",
+     "retires_on": "2026-07-17",
+     "replacement": "gemini-3.1-flash-image",
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_17_2026"
+    },
+    {
+     "ids": [
+      "xai/grok-4.1-fast-reasoning"
+     ],
+     "deprecated_on": "2026-07-08",
+     "retires_on": "2026-08-20",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_08_2026"
+    },
+    {
+     "ids": [
+      "xai/grok-4.1-fast-non-reasoning"
+     ],
+     "deprecated_on": "2026-07-08",
+     "retires_on": "2026-08-20",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#July_08_2026"
     },
     {
      "ids": [

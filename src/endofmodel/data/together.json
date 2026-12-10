@@ -1248,6 +1248,25 @@
     },
     {
       "ids": [
+        "black-forest-labs/flux.1-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-31",
+      "replacement": "black-forest-labs/flux.1.1-pro",
+      "redirects_to": "black-forest-labs/flux.1.1-pro",
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
+        "black-forest-labs/flux.1-canny-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-31",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
         "deepseek-ai/deepseek-r1-distill-llama-70b-free"
       ],
       "deprecated_on": null,
@@ -1403,6 +1422,17 @@
     },
     {
       "ids": [
+        "zai-org/glm-4.6"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-01-29",
+      "replacement": "zai-org/glm-4.7",
+      "redirects_to": "zai-org/glm-4.7",
+      "notice_url": "https://docs.together.ai/docs/changelog",
+      "notes": "Redirected since 2026-01-29; glm-4.7 itself was removed 2026-04-02."
+    },
+    {
+      "ids": [
         "deepseek-ai/deepseek-r1-0528-tput"
       ],
       "deprecated_on": null,
@@ -1511,7 +1541,8 @@
     },
     {
       "ids": [
-        "baai/bge-base-en-v1.5-vllm"
+        "baai/bge-base-en-v1.5-vllm",
+        "baai/bge-base-en-v1.5"
       ],
       "deprecated_on": null,
       "retires_on": "2026-02-25",
@@ -1592,7 +1623,8 @@
     },
     {
       "ids": [
-        "mistralai/ministral-3-14b-instruct"
+        "mistralai/ministral-3-14b-instruct",
+        "mistralai/ministral-3-14b-instruct-2512"
       ],
       "deprecated_on": null,
       "retires_on": "2026-02-25",
@@ -1763,6 +1795,15 @@
     },
     {
       "ids": [
+        "minimaxai/minimax-m2.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-05-01",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
         "deepseek-ai/deepseek-r1"
       ],
       "deprecated_on": null,
@@ -1812,7 +1853,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-06-04",
-      "replacement": null,
+      "replacement": "minimaxai/minimax-m2.7",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -1830,7 +1871,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-06-22",
-      "replacement": null,
+      "replacement": "zai-org/glm-5.2",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -1839,8 +1880,17 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-06-29",
-      "replacement": null,
+      "replacement": "minimaxai/minimax-m3",
       "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "liquidai/lfm2-24b-a2b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-09",
+      "replacement": "liquidai/lfm2.5-8b-a1b",
+      "notice_url": "https://docs.together.ai/docs/changelog"
     },
     {
       "ids": [
@@ -1868,6 +1918,33 @@
       "retires_on": "2026-07-10",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "minimaxai/minimax-m2.7"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-28",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
+        "wan-ai/wan2.2-i2v-a14b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-29",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
+        "wan-ai/wan2.2-t2v-a14b"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-07-29",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
     },
     {
       "ids": [
@@ -1929,7 +2006,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-08-27",
-      "replacement": null,
+      "replacement": "deepseek-ai/deepseek-v4-pro-0813",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2001,7 +2078,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-22",
-      "replacement": null,
+      "replacement": "deepseek-ai/deepseek-v4.1-flash-1017",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2010,7 +2087,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-22",
-      "replacement": null,
+      "replacement": "meta-models/muse-glimmer-30b",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2028,7 +2105,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-07",
-      "replacement": null,
+      "replacement": "minimaxai/minimax-m3.1-flash",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2037,7 +2114,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-01",
-      "replacement": null,
+      "replacement": "hexgrad/kokoro-82m",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2046,7 +2123,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-09",
-      "replacement": null,
+      "replacement": "deepseek-ai/deepseek-v4.1-flash-1017",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2055,7 +2132,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-09",
-      "replacement": null,
+      "replacement": "zai-org/glm-5.3-flash",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -2064,7 +2141,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-09",
-      "replacement": null,
+      "replacement": "thinkingmachines/inkling-2-small",
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
     {

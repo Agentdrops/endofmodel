@@ -9,45 +9,74 @@
         "jamba-large-1.5-2024-08"
       ],
       "deprecated_on": "2025-05-06",
-      "retires_on": null,
+      "retires_on": "2026-08-09",
       "replacement": null,
-      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
       "ids": [
         "jamba-large-1.6-2025-03"
       ],
       "deprecated_on": "2025-08-03",
-      "retires_on": null,
+      "retires_on": "2026-08-09",
       "replacement": null,
-      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
       "ids": [
         "jamba-mini-1.5-2024-08"
       ],
       "deprecated_on": "2025-05-06",
-      "retires_on": null,
+      "retires_on": "2026-08-09",
       "replacement": null,
-      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
       "ids": [
         "jamba-mini-1.6-2025-03"
       ],
       "deprecated_on": "2025-08-03",
-      "retires_on": null,
+      "retires_on": "2026-08-09",
       "replacement": null,
-      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     },
     {
       "ids": [
         "jamba-mini-1.7-2025-08"
       ],
       "deprecated_on": "2026-02-01",
-      "retires_on": null,
+      "retires_on": "2026-08-09",
       "replacement": null,
-      "notice_url": "https://docs.ai21.com/docs/jamba-foundation-models"
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+    },
+    {
+      "ids": [
+        "jamba-large-1.7-2025-07",
+        "jamba-large-1.7",
+        "jamba-large"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-09",
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
+    },
+    {
+      "ids": [
+        "jamba-mini-2-2026-01",
+        "jamba-mini-2",
+        "jamba-mini"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-08-09",
+      "replacement": null,
+      "notice_url": "https://docs.ai21.com/august-deprecation-notice",
+      "notes": "AI21 sunset the whole Jamba API on 2026-08-09."
     }
   ]
 }

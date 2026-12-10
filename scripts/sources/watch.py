@@ -100,10 +100,14 @@ PAGES = [
 ]
 
 # Providers with a data file but no page of their own in PAGES, and why. Every other data file
-# must have at least one page above (tests/test_page_watch.py checks this).
+# must have at least one page above (tests/maintainer/test_page_watch.py checks this).
 COVERED_ELSEWHERE = {
     "openrouter": "synced from OpenRouter's public model API (scripts/sync/openrouter.py)",
     "microsoft": "Microsoft's own models (Phi, MAI) retire through Azure Foundry: the azure pages",
+    # Hosts with no deprecations page of their own; their dates come from OpenRouter's API.
+    "fish-audio": "no deprecations page; synced from OpenRouter's model API",
+    "liquid": "no deprecations page; synced from OpenRouter's model API",
+    "nace-ai": "no deprecations page; synced from OpenRouter's model API",
 }
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9._:@/-]{2,90}")

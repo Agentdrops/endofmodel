@@ -36,7 +36,8 @@ from pathlib import Path
 from scripts.common import DATA_DIR, http_get
 from scripts.sources.tables import parse_dates
 
-OPENROUTER_API = "https://openrouter.ai/api/v1/models"
+# The bare URL lists only models with text output.
+OPENROUTER_API = "https://openrouter.ai/api/v1/models?output_modalities=all"
 _cache: dict = {}
 
 

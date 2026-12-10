@@ -48,7 +48,8 @@ from pathlib import Path
 
 from scripts.common import DATA_DIR, get_json
 
-API_URL = "https://openrouter.ai/api/v1/models"
+# The bare URL lists only models with text output.
+API_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
 SOURCE_URL = "https://openrouter.ai/models"
 
 # OpenRouter author prefix -> registry provider that is curated by hand from official pages.

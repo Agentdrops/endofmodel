@@ -19,7 +19,7 @@
       ],
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
-      "replacement": null,
+      "replacement": "ministral-8b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -28,7 +28,7 @@
       ],
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -37,7 +37,7 @@
       ],
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -55,7 +55,7 @@
       ],
       "deprecated_on": "2024-12-02",
       "retires_on": "2025-06-16",
-      "replacement": "codestral",
+      "replacement": "codestral-2508",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -82,7 +82,7 @@
       ],
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-06-16",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -91,7 +91,7 @@
       ],
       "deprecated_on": "2025-06-10",
       "retires_on": "2025-09-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -100,7 +100,7 @@
       ],
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
-      "replacement": "codestral",
+      "replacement": "codestral-2508",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -136,7 +136,7 @@
       ],
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -145,7 +145,7 @@
       ],
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -154,7 +154,7 @@
       ],
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -163,7 +163,7 @@
       ],
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -172,7 +172,7 @@
       ],
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -181,7 +181,7 @@
       ],
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
-      "replacement": null,
+      "replacement": "ministral-3b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -190,7 +190,7 @@
       ],
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
-      "replacement": null,
+      "replacement": "ministral-8b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -199,7 +199,7 @@
       ],
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
-      "replacement": null,
+      "replacement": "mistral-ocr-4-1",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -208,7 +208,7 @@
       ],
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
-      "replacement": null,
+      "replacement": "ministral-14b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -226,7 +226,7 @@
       ],
       "deprecated_on": "2026-03-31",
       "retires_on": "2026-04-30",
-      "replacement": null,
+      "replacement": "ministral-8b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -244,7 +244,7 @@
       ],
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -262,7 +262,7 @@
       ],
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
-      "replacement": null,
+      "replacement": "mistral-ocr-4-1",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -298,7 +298,7 @@
       ],
       "deprecated_on": "2026-03-31",
       "retires_on": "2026-06-30",
-      "replacement": null,
+      "replacement": "mistral-moderation-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -325,7 +325,7 @@
       ],
       "deprecated_on": "2026-04-30",
       "retires_on": "2026-07-31",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -334,7 +334,7 @@
       ],
       "deprecated_on": "2026-04-30",
       "retires_on": "2026-07-31",
-      "replacement": null,
+      "replacement": "mistral-small-2603",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -344,7 +344,7 @@
       ],
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
-      "replacement": null,
+      "replacement": "ministral-8b-2512",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -380,7 +380,7 @@
       ],
       "deprecated_on": "2026-09-29",
       "retires_on": "2026-09-30",
-      "replacement": null,
+      "replacement": "mistral-ocr-4-1",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -390,7 +390,7 @@
       ],
       "deprecated_on": "2026-09-29",
       "retires_on": "2026-10-31",
-      "replacement": null,
+      "replacement": "zai-glm-5-3",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -408,7 +408,7 @@
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "mistral-large-4-0",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -417,7 +417,7 @@
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "mistral-large-4-0",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -426,7 +426,7 @@
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "voxtral-mini-transcribe-3-0",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -435,7 +435,7 @@
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "voxtral-mini-transcribe-realtime-3-0",
       "notice_url": "https://docs.mistral.ai/models"
     },
     {
@@ -444,7 +444,7 @@
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "voxtral-mini-tts-3-0",
       "notice_url": "https://docs.mistral.ai/models"
     }
   ]

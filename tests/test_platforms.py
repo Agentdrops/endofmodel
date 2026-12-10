@@ -396,7 +396,7 @@ def test_id_two_hosts_schedule_differently_needs_the_host():
         ("deepseek/deepseek-reasoner", "deepseek", Status.RETIRED),
         ("llama-3.1-sonar-large-128k-online", "perplexity", Status.RETIRED),
         ("qwen2-72b-instruct", "qwen", Status.RETIRED),
-        ("jamba-large-1.5-2024-08", "ai21", Status.DEPRECATED),
+        ("jamba-large-1.5-2024-08", "ai21", Status.RETIRED),
     ],
 )
 def test_newest_providers(model, provider, status):

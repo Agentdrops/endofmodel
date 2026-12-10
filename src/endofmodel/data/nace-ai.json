@@ -1,0 +1,28 @@
+{
+  "$schema": "./schema.json",
+  "provider": "nace-ai",
+  "snapshot_date": "2026-12-10",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "drex-v1.5",
+        "nace-ai/drex-v1.5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-15",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/nace-ai/drex-v1.5"
+    },
+    {
+      "ids": [
+        "drex-v2.0",
+        "nace-ai/drex-v2.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-15",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
+    }
+  ]
+}

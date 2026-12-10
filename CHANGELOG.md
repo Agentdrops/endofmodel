@@ -3,6 +3,20 @@
 ## Unreleased
 
 - **Maintainer tools reorganised** (no change for users): `scripts/` is now a package grouped by job, run as modules from the repo root: `scripts/sync/` (OpenRouter, official pages, Anthropic), `scripts/sources/` (page tables, page watch), `scripts/checks/` (safety rules, cross-checks, data audit), plus `scripts/common.py` for the shared paths and HTTP code. For example `python scripts/sync_pages.py --dry-run` is now `python -m scripts.sync.pages --dry-run`; `scripts/README.md` lists every command. The weekly sync's state files moved to `.github/state/`, and the tools' tests to `tests/maintainer/`.
+- **Fix: the OpenRouter sync missed every model without text output.** OpenRouter's `/api/v1/models` lists only text-output models unless asked for `output_modalities=all`. The sync now asks for all of them (637 models, not 363), so image, audio and embedding models are no longer reported as unknown, and seven expiring models it missed are now tracked: Microsoft `mai-voice-2`, `mai-voice-2-flash` and `mai-transcribe-1.5`, plus three new providers, Fish Audio (`s1`), Liquid (`d1.2-ultra`) and Nace AI (`drex-v1.5`, `drex-v2.0`).
+- **Third audit against official pages**, about 100 more models, each checked against the page it cites:
+  - **AI21** sunset its whole Jamba API on 2026-08-09, so every Jamba model now shows as retired that day. Also adds `jamba-large-1.7` and `jamba-mini-2`.
+  - **Gemini API**: 15 shut-down models from the changelog (Gemini 1.5, 2.0 experimental and thinking models, early 2.5 previews), and `gemini-3.1-flash-image` (deprecated).
+  - **Vertex AI**: 26 image, video and preview endpoints from the release notes, plus Grok 4.1 on Vertex.
+  - **Bedrock**: five models now in Legacy that end on 2027-04-25: Ministral 3 (3B, 8B, 14B), Kimi K2.5 and GLM 5.
+  - **Moonshot**: 15 retired models (Kimi K2 previews, `kimi-k2.5`, `kimi-latest`, all `moonshot-v1` models), plus K2.6 and K2.7 Code (deprecated, retiring by end of December).
+  - **Together AI**: 8 models from the changelog, and replacements for 11 entries.
+  - **Fireworks**: 13 models.
+  - **Upstage**: the `solar-pro3`, `solar-pro2`, `solar-mini` and `syn` aliases.
+  - **OpenRouter**: `anthropic/claude-sonnet-4.5`, which OpenRouter serves until 2027-03-30, longer than Anthropic does, plus nine models no provider serves any more.
+- Fix: four Fireworks models on Azure (`fw-glm-5`, `fw-glm-5.1`, `fw-glm-5.2`, `fw-inkling`) were removed. Azure still serves them on provisioned throughput.
+- Fix: Mistral replacements now use the model IDs from Mistral's deprecations table (for example `mistral-small-2603`, `codestral-2508`), and 28 entries that had none now have one. Old Azure `gpt-35-turbo` versions now point to `gpt-35-turbo-0125`.
+- Fix (maintainers): `python -m scripts.sync.anthropic` looked for its data file in the wrong folder after the reorganisation. A new test checks that every tool's default paths exist.
 
 ## 0.5.1 (2026-12-10)
 
