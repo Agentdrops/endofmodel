@@ -46,13 +46,16 @@ def _get(url: str) -> tuple[str, str]:
     return http_get(url, timeout=40)
 
 
-def fetch_page(url: str) -> str:
-    """Page text: the site's Markdown copy when it serves one, else the HTML."""
+def fetch_page(url: str, markdown: bool = True) -> str:
+    """Page text: the site's Markdown copy when it serves one (and ``markdown``), else the HTML."""
     url = url.split("#")[0]
-    if url in _cache:
-        return _cache[url]
+    key = url if markdown else ("html", url)
+    if key in _cache:
+        return _cache[key]
     text = None
-    candidates = [url.rstrip("/") + ".md", url + ".md.txt"] if not url.endswith(".md") else []
+    candidates = []
+    if markdown and not url.endswith(".md"):
+        candidates = [url.rstrip("/") + ".md", url + ".md.txt"]
     for cand in [*candidates, url]:
         try:
             body, ctype = _get(cand)
@@ -64,7 +67,7 @@ def fetch_page(url: str) -> str:
         break
     if text is None:
         raise OSError(f"could not load {url}")
-    _cache[url] = text
+    _cache[key] = text
     return text
 
 
@@ -79,8 +82,11 @@ def _row(text: str, cells: int) -> str:
 
 
 def blocks(text: str) -> list:
-    """The page cut into units that belong together: table rows, list items, paragraphs."""
-    text = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", text)
+    """The page cut into units that belong together: table rows, list items, paragraphs.
+
+    The site's navigation is dropped: a sidebar names models (Google Cloud's does) that
+    would otherwise pair with dates elsewhere on the page."""
+    text = re.sub(r"(?is)<(script|style|noscript|svg|nav)\b[^>]*>.*?</\1>", " ", text)
     out = []
     for tr in re.findall(r"(?is)<tr.*?</tr>", text):
         out.append(_row(_plain(tr), len(re.findall(r"(?i)<t[dh][\s>]", tr))))
@@ -174,6 +180,19 @@ def _dates(text: str) -> set:
     return set(parse_dates(_DATED_ID.sub(" ", text)))
 
 
+# "Release date: August 22, 2024", "launched on 2024-08-22": when a model came out, not a
+# lifecycle date. A model card listing only that is no evidence about retirement dates.
+_RELEASED = re.compile(
+    r"(?i)\b(?:release|launch)(?:d|ed)?(?:\s+date)?(?:\s+on)?\W{0,8}"
+    r"(?:[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
+)
+
+
+def _lifecycle_dates(text: str) -> set:
+    """The dates in ``text`` that aren't release dates."""
+    return _dates(_RELEASED.sub(" ", text))
+
+
 def _flat(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
@@ -183,7 +202,8 @@ def check_entry(provider: str, entry: dict, page_blocks: list, url: str) -> Resu
 
     A block doesn't count if it contains a smaller block (the ID's own table row, list item
     or notice) that names the ID with dates, none of them the entry's: then the matching
-    date belongs to some other model in the same section.
+    date belongs to some other model in the same section. A release date alone doesn't
+    make a block the ID's own row: it says when the model came out, not when it retires.
     """
     retires = entry.get("retires_on")
     deprecated = entry.get("deprecated_on")
@@ -211,7 +231,8 @@ def check_entry(provider: str, entry: dict, page_blocks: list, url: str) -> Resu
                 if want and want <= dates and not any(r in flat for r in own_rows):
                     res.status, res.detail = "ok", f"row ({len(b)} chars): {b[:160]}"
                     return res
-                if not dates & want:  # names the ID with dates, none of them ours
+                if not dates & want and _lifecycle_dates(b):
+                    # Names the ID with lifecycle dates, none of them ours.
                     own_rows.append(_flat(_id_line(b, pat)))
     if not found_id:
         res.detail = "none of the IDs is on the page"
@@ -317,11 +338,37 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
                     )
                 )
                 continue
-            key = ("blocks", url)
-            if key not in _cache:
-                _cache[key] = blocks(page)
-            results.append(check_entry(provider, entry, _cache[key], url))
+            res = check_entry(provider, entry, _blocks(page), url)
+            if res.status not in ("ok", "no-date"):
+                res = _recheck_on_html(provider, entry, page, url) or res
+            results.append(res)
     return results
+
+
+def _blocks(page: str) -> list:
+    key = ("blocks", page)
+    if key not in _cache:
+        _cache[key] = blocks(page)
+    return _cache[key]
+
+
+def _recheck_on_html(provider: str, entry: dict, page: str, url: str) -> Result | None:
+    """The entry checked against the page's HTML, when that confirms it (``ok``, or
+    ``no-date`` for an entry without dates whose ID the HTML has).
+
+    A site's Markdown copy can lag its HTML by days (Google Cloud's did in Dec 2026), so an
+    entry the Markdown copy doesn't confirm gets a second look at the live page."""
+    try:
+        html_page = fetch_page(url, markdown=False)
+    except Exception:
+        return None
+    if html_page == page:
+        return None
+    res = check_entry(provider, entry, _blocks(html_page), url)
+    if res.status not in ("ok", "no-date"):
+        return None
+    res.detail = "HTML page (its Markdown copy differs): " + res.detail
+    return res
 
 
 def markdown(results: list) -> str:

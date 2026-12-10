@@ -35,7 +35,7 @@ def _entry(ids, retires, deprecated=None):
 def _run(tmp_path, monkeypatch, models):
     _write(tmp_path, models)
     v._cache.clear()
-    monkeypatch.setattr(v, "fetch_page", lambda url: PAGE)
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: PAGE)
     return {r.ids[0]: r for r in v.verify(tmp_path / "data")}
 
 
@@ -123,7 +123,7 @@ def test_entries_citing_their_own_page_are_checked_there(tmp_path, monkeypatch):
     }
     (data / "testco.json").write_text(json.dumps(doc), encoding="utf-8")
     v._cache.clear()
-    monkeypatch.setattr(v, "fetch_page", lambda url: PAGE)
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: PAGE)
     monkeypatch.setattr(
         v,
         "_get",
@@ -146,7 +146,7 @@ def test_date_inside_a_model_id_is_not_a_lifecycle_date(tmp_path, monkeypatch):
     )
     _write(tmp_path, [_entry(["snap-2024-05-13"], "2024-05-13")])
     v._cache.clear()
-    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: page)
     assert v.verify(tmp_path / "data")[0].status == "date"
 
 
@@ -158,7 +158,7 @@ def test_own_row_without_a_date_blocks_its_section(tmp_path, monkeypatch):
     )
     _write(tmp_path, [_entry(["quiet-b"], "2026-03-01")])
     v._cache.clear()
-    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: page)
     assert v.verify(tmp_path / "data")[0].status == "date"
 
 
@@ -167,7 +167,7 @@ def test_key_value_card_rows_still_find_the_date(tmp_path, monkeypatch):
     page = "## Card\n\n| Model ID | `card-m` ||\n| Shutdown date | June 1, 2026 ||\n"
     _write(tmp_path, [_entry(["card-m"], "2026-06-01")])
     v._cache.clear()
-    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: page)
     assert v.verify(tmp_path / "data")[0].status == "ok"
 
 
@@ -187,3 +187,64 @@ def test_markdown_lists_problems(tmp_path, monkeypatch):
     res = _run(tmp_path, monkeypatch, [_entry(["ghost-model-9"], "2026-03-01")])
     text = v.markdown(list(res.values()))
     assert "ID not on the cited page (1)" in text and "ghost-model-9" in text
+
+
+def test_a_release_date_on_the_model_card_does_not_veto_its_section(tmp_path, monkeypatch):
+    # Vertex partner pages: a section's prose holds the lifecycle dates, its card the
+    # release date. The card names the ID with a date that isn't ours, but a release date
+    # says nothing about retirement, so the section still confirms the entry.
+    page = (
+        "## Jamba 1.5 Large\n\n"
+        "Jamba 1.5 Large is **deprecated as of August 27, 2025** and will be "
+        "**shut down on February 27, 2026**.\n\n"
+        "| Model ID | `jamba-1.5-large` ||\n"
+        "| Versions | - `jamba-1.5-large` - **Release date:** August 22, 2024 ||\n"
+    )
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: page)
+    _write(tmp_path, [_entry(["jamba-1.5-large"], "2026-02-27", "2025-08-27")])
+    (res,) = v.verify(tmp_path / "data")
+    assert res.status == "ok"
+
+
+def test_an_entry_the_markdown_copy_misses_is_checked_on_the_html(tmp_path, monkeypatch):
+    # Google Cloud's Markdown copies lag their HTML: a date moved on the live page is
+    # confirmed there, and a date on neither copy still fails.
+    stale = "| Model | Shutdown date |\n| --- | --- |\n| `m-1` | November 30, 2026 |\n"
+    live = "<table><tr><td><code>m-1</code></td><td>December 8, 2026</td></tr></table>"
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: stale if markdown else live)
+    _write(tmp_path, [_entry(["m-1"], "2026-12-08"), _entry(["m-1"], "2026-01-01")])
+    moved, wrong = v.verify(tmp_path / "data")
+    assert moved.status == "ok" and moved.detail.startswith("HTML page")
+    assert wrong.status == "date"
+
+
+def test_a_launched_on_date_is_a_release_date():
+    assert v._lifecycle_dates("`m-1` was launched on August 22, 2024") == set()
+    assert v._lifecycle_dates("`m-1` was released on 2024-08-22") == set()
+    assert v._lifecycle_dates("`m-1` retires on June 30, 2025") == {v.date(2025, 6, 30)}
+
+
+def test_a_model_named_only_in_the_site_navigation_is_not_on_the_page(tmp_path, monkeypatch):
+    # The sidebar names m-1; the page's only date belongs to another model. Without
+    # dropping <nav>, the whole-page block would pair the two and confirm m-1.
+    html = (
+        "<html><body><nav><ul><li><a>m-1</a></li></ul></nav>"
+        "<p><code>other-1</code> retires on March 1, 2027.</p></body></html>"
+    )
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: html)
+    _write(tmp_path, [_entry(["m-1"], "2027-03-01")])
+    (res,) = v.verify(tmp_path / "data")
+    assert res.status == "id"
+
+
+def test_the_html_recheck_keeps_an_entry_without_dates_found_there(tmp_path, monkeypatch):
+    stale = "| Model | Shutdown date |\n| --- | --- |\n| `other-1` | March 1, 2027 |\n"
+    live = "<table><tr><td><code>m-1</code></td><td>Deprecated</td><td>x</td></tr></table>"
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: stale if markdown else live)
+    _write(tmp_path, [_entry(["m-1"], None)])
+    (res,) = v.verify(tmp_path / "data")
+    assert res.status == "no-date" and res.detail.startswith("HTML page")

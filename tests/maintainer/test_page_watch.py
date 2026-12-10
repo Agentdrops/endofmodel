@@ -87,3 +87,16 @@ def test_known_ids_include_derived_aliases(tmp_path):
     )
     known = page_watch.known_ids(tmp_path)
     assert {"claude-x-4-5-20250101", "claude-x-4-5"} <= known
+
+
+def test_page_update_dates_and_site_navigation_are_not_page_content():
+    # "Last updated" changes with any edit, and Google Cloud's sidebar lists model names
+    # that come and go: neither should report a page as changed.
+    raw = (
+        "<html><body><nav><a>DeepSeek-V4.1-Flash-1017</a></nav>"
+        "<p><code>m-1</code> retires on March 1, 2027.</p>"
+        "<p>Last updated on December 10, 2026</p></body></html>"
+    )
+    text = page_watch.page_text(raw)
+    assert "deepseek-v4.1-flash-1017" not in page_watch.model_ids(text)
+    assert page_watch.dates(text) == {"2027-03-01"}
