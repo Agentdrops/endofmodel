@@ -165,6 +165,16 @@
     },
     {
       "ids": [
+        "groundedness-check-240502",
+        "solar-1-mini-groundedness-check"
+      ],
+      "deprecated_on": "2025-10-21",
+      "retires_on": null,
+      "replacement": null,
+      "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+      "ids": [
         "solar-mini-250123",
         "solar-mini-240612"
       ],
@@ -183,16 +193,6 @@
       "replacement": "solar-pro-4",
       "notice_url": "https://console.upstage.ai/docs/models/history",
       "notes": "Upstage lists it as deprecated with no date."
-    },
-    {
-      "ids": [
-        "groundedness-check-240502",
-        "solar-1-mini-groundedness-check"
-      ],
-      "deprecated_on": "2025-10-21",
-      "retires_on": null,
-      "replacement": null,
-      "notice_url": "https://console.upstage.ai/docs/models/history"
     }
   ]
 }
