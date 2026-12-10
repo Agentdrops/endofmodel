@@ -79,6 +79,10 @@ _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
 # More than this share of OpenRouter's list vanishing in one sync is treated as a bad response.
 MAX_VANISHED_SHARE = 0.10
+# endofmodel trusts the model list for 7 days (registry.OPENROUTER_LIST_FRESH). When the list
+# hasn't changed, refresh its date once it is this old, so it never goes stale without
+# opening a bot PR every day.
+REFRESH_LIST_AFTER_DAYS = 3
 
 
 @dataclass
@@ -205,9 +209,7 @@ def sync_catalog(
     known = {i.lower() for e in doc["models"] for i in e["ids"]}
     for mid in vanished:
         if mid in known:
-            entry = next(
-                e for e in doc["models"] if mid in {i.lower() for i in e["ids"]}
-            )
+            entry = next(e for e in doc["models"] if mid in {i.lower() for i in e["ids"]})
             if not entry.get("retires_on") or entry["retires_on"] > today.isoformat():
                 entry["retires_on"] = today.isoformat()
                 if entry.get("deprecated_on") and entry["deprecated_on"] > today.isoformat():
@@ -226,7 +228,11 @@ def sync_catalog(
             }
         )
     if listed == before:
-        if doc.get("snapshot_date") != today.isoformat():
+        listed_on = doc.get("snapshot_date")
+        stale = not listed_on or (today - date.fromisoformat(listed_on)).days >= (
+            REFRESH_LIST_AFTER_DAYS
+        )
+        if stale:
             doc["snapshot_date"] = today.isoformat()
             if path.name not in report.files:
                 report.files.append(path.name)

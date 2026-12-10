@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.df77cff8",
+ "data_version": "2026-12-10.b440ef0f",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -3246,7 +3246,7 @@
       "deepseek-v4-flash-vision-exp"
      ],
      "deprecated_on": "2026-09-10",
-     "retires_on": null,
+     "retires_on": "2026-09-10",
      "replacement": "deepseek-flash",
      "notice_url": "https://api-docs.deepseek.com/updates/",
      "redirects_to": "deepseek-flash",
@@ -9390,7 +9390,7 @@
      ],
      "deprecated_on": null,
      "retires_on": "2026-05-15",
-     "replacement": "grok-build-0.1",
+     "replacement": null,
      "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
      "redirects_to": "grok-build-0.1"
     },
