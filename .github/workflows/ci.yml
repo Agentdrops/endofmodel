@@ -20,7 +20,15 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .
-      - run: pytest -q
+      - run: pytest -q --cov=src/endofmodel --cov-branch --cov-report=xml
+      - name: Upload coverage reports to Codecov
+        # One upload is enough: coverage doesn't change between Python versions.
+        if: matrix.python-version == '3.12'
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          fail_ci_if_error: false
       - name: CLI smoke test
         run: |
           endofmodel --version
