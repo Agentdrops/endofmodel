@@ -431,3 +431,11 @@ def test_retirement_is_per_platform():
     assert check("gpt-5", "azure", today=day).retires_on == date(2027, 2, 9)
     # Every OpenRouter provider leaves o3 that day, so OpenRouter retires it too.
     assert check("openai/o3", "openrouter", today=day).status is Status.RETIRED
+
+
+def test_undated_retirement_note_is_shown():
+    # Moonshot gives only "by the end of December 2026": no date, but users are told.
+    s = check("kimi-k2.6", "moonshot", today=date(2026, 12, 10))
+    assert s.status is Status.DEPRECATED and s.retires_on is None
+    assert "end of December 2026" in s.note
+    assert "no exact retirement date yet: Moonshot plans" in s.describe()

@@ -23,6 +23,7 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
    - `retires_on`: the day calls stop working. Use `null` if not announced yet.
    - `redirects_to`: add **only** if the provider says requests are automatically routed to another model.
    - `notice_url` (optional): a link to the specific announcement, if it isn't the page in `source_url`.
+   - `retirement_note` (optional): shown to users with the status. Use it when the provider gives a retirement window but no exact day ("by the end of December 2026"); keep `retires_on` as `null` until a date is published. `notes` is for maintainers and is not shown.
 3. Update `snapshot_date` at the top of the file.
 4. Run `python -m scripts.build_registry`. It rebuilds `registry/v1/`, the copy that installed
    versions of endofmodel download, so users get your change as soon as it is merged, without

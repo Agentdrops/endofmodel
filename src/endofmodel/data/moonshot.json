@@ -157,7 +157,8 @@
       "retires_on": null,
       "replacement": "kimi-k3.1-pro",
       "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
-      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026.",
+      "retirement_note": "Moonshot plans to retire all K2 models by the end of December 2026 (closed to new users since 2026-10-31)"
     },
     {
       "ids": [
@@ -167,7 +168,8 @@
       "retires_on": null,
       "replacement": "kimi-k3.1-pro",
       "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
-      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026.",
+      "retirement_note": "Moonshot plans to retire all K2 models by the end of December 2026 (closed to new users since 2026-10-31)"
     },
     {
       "ids": [
@@ -177,7 +179,8 @@
       "retires_on": null,
       "replacement": "kimi-k3.1-pro",
       "notice_url": "https://platform.kimi.ai/docs/pricing/chat",
-      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026."
+      "notes": "Closed to new users from 2026-10-31; Moonshot plans to retire all K2 models by the end of December 2026.",
+      "retirement_note": "Moonshot plans to retire all K2 models by the end of December 2026 (closed to new users since 2026-10-31)"
     }
   ]
 }

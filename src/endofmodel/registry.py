@@ -107,6 +107,7 @@ class Entry:
     redirects_to: str | None
     notice_url: str
     snapshot_date: date
+    retirement_note: str | None = None  # shown to users; see schema.json
 
 
 def _parse_date(value: str | None) -> date | None:
@@ -126,6 +127,7 @@ def _parse(doc: dict) -> Iterator[Entry]:
             redirects_to=m.get("redirects_to"),
             notice_url=m.get("notice_url") or doc["source_url"],
             snapshot_date=snap,
+            retirement_note=m.get("retirement_note"),
         )
 
 

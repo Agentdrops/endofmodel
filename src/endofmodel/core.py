@@ -51,7 +51,9 @@ class ModelStatus:
     redirects_to: str | None = None
     notice_url: str | None = None
     days_left: int | None = None
-    note: str | None = None  # why an UNKNOWN status is unknown, when there is more to say
+    # Why an UNKNOWN status is unknown, or what the provider says about a retirement it
+    # hasn't dated yet, when there is more to say.
+    note: str | None = None
 
     @property
     def is_ok(self) -> bool:
@@ -76,6 +78,8 @@ class ModelStatus:
                 parts.append(
                     f"is deprecated and retires on {self.retires_on} ({self.days_left} days left)"
                 )
+            elif self.note:
+                parts.append(f"is deprecated, no exact retirement date yet: {self.note}")
             else:
                 parts.append("is deprecated (retirement date not announced yet)")
         elif self.status is Status.REDIRECTED:
@@ -108,6 +112,7 @@ def _status_from_entry(model: str, e: Entry, today: date) -> ModelStatus:
         redirects_to=e.redirects_to,
         notice_url=e.notice_url,
         days_left=days_left,
+        note=e.retirement_note,
     )
 
 

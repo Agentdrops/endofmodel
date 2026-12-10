@@ -30,6 +30,7 @@ def _status_dict(s) -> dict:
         "replacement": s.replacement,
         "redirects_to": s.redirects_to,
         "notice_url": s.notice_url,
+        "note": s.note,
     }
 
 
@@ -122,7 +123,11 @@ def _print_text(findings: list, failed: bool, days: int, emit) -> None:
     for f in findings:
         s = f.status
         if s.status is Status.DEPRECATED and s.retires_on is None:
-            when = "deprecated, no retirement date yet"
+            when = (
+                f"deprecated, no exact retirement date yet: {s.note}"
+                if s.note
+                else ("deprecated, no retirement date yet")
+            )
         elif s.status is Status.DEPRECATED:
             when = f"retires {s.retires_on} ({s.days_left}d)"
         elif s.status is Status.UNKNOWN and s.note:
