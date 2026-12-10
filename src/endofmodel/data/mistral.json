@@ -2,7 +2,7 @@
   "$schema": "./schema.json",
   "provider": "mistral",
   "snapshot_date": "2026-12-10",
-  "source_url": "https://docs.mistral.ai/getting-started/models/",
+  "source_url": "https://docs.mistral.ai/models",
   "models": [
     {
       "ids": [
@@ -11,7 +11,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
       "replacement": "mistral-large-2512",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -20,7 +20,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -29,7 +29,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -38,7 +38,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-03-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -47,7 +47,7 @@
       "deprecated_on": "2025-06-06",
       "retires_on": "2025-06-06",
       "replacement": "codestral-2405",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -56,7 +56,7 @@
       "deprecated_on": "2024-12-02",
       "retires_on": "2025-06-16",
       "replacement": "codestral",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -65,7 +65,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-06-16",
       "replacement": "mistral-large-2512",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -74,7 +74,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-06-16",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -83,7 +83,7 @@
       "deprecated_on": "2024-11-30",
       "retires_on": "2025-06-16",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -92,7 +92,7 @@
       "deprecated_on": "2025-06-10",
       "retires_on": "2025-09-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -101,7 +101,7 @@
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
       "replacement": "codestral",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -110,7 +110,7 @@
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -119,7 +119,7 @@
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -128,7 +128,7 @@
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -137,7 +137,7 @@
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -146,7 +146,7 @@
       "deprecated_on": "2025-10-31",
       "retires_on": "2025-11-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -155,7 +155,7 @@
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -164,7 +164,7 @@
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -173,7 +173,7 @@
       "deprecated_on": "2025-11-06",
       "retires_on": "2025-11-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -182,7 +182,7 @@
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -191,7 +191,7 @@
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -200,7 +200,7 @@
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -209,7 +209,7 @@
       "deprecated_on": "2025-12-02",
       "retires_on": "2025-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -218,7 +218,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-03-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -227,7 +227,7 @@
       "deprecated_on": "2026-03-31",
       "retires_on": "2026-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -236,7 +236,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -245,7 +245,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -254,7 +254,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -263,7 +263,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -272,7 +272,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -281,7 +281,7 @@
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": "voxtral-mini-2602",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -290,7 +290,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-06-30",
       "replacement": "labs-leanstral-1-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -299,7 +299,7 @@
       "deprecated_on": "2026-03-31",
       "retires_on": "2026-06-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -308,7 +308,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -317,7 +317,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -326,7 +326,7 @@
       "deprecated_on": "2026-04-30",
       "retires_on": "2026-07-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -335,7 +335,7 @@
       "deprecated_on": "2026-04-30",
       "retires_on": "2026-07-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -345,7 +345,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -354,7 +354,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-08-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -363,7 +363,7 @@
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-08-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -372,7 +372,7 @@
       "deprecated_on": "2026-09-29",
       "retires_on": "2026-09-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -381,7 +381,7 @@
       "deprecated_on": "2026-09-29",
       "retires_on": "2026-09-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -391,7 +391,7 @@
       "deprecated_on": "2026-09-29",
       "retires_on": "2026-10-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -400,7 +400,7 @@
       "deprecated_on": "2026-11-30",
       "retires_on": "2026-12-31",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -409,7 +409,7 @@
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -418,7 +418,7 @@
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -427,7 +427,7 @@
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -436,7 +436,7 @@
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     },
     {
       "ids": [
@@ -445,7 +445,7 @@
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": null,
-      "notice_url": "https://docs.mistral.ai/getting-started/models/"
+      "notice_url": "https://docs.mistral.ai/models"
     }
   ]
 }

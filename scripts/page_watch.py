@@ -79,7 +79,7 @@ PAGES = [
         "",
     ),
     ("azure", "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models", ""),
-    ("mistral", "https://docs.mistral.ai/getting-started/models/", ""),
+    ("mistral", "https://docs.mistral.ai/models", ""),
     ("groq", "https://console.groq.com/docs/deprecations", ".md"),
     ("fireworks", "https://docs.fireworks.ai/updates/changelog", ".md"),
     ("together", "https://docs.together.ai/docs/deprecations", ".md"),

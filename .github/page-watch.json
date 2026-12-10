@@ -1613,7 +1613,7 @@
   ],
   "provider": "xai"
  },
- "https://docs.mistral.ai/getting-started/models/": {
+ "https://docs.mistral.ai/models": {
   "dates": [
    "2024-11-30",
    "2024-12-02",

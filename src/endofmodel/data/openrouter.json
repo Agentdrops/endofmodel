@@ -10,7 +10,8 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-03",
-      "replacement": null,
+      "replacement": "upstage/solar-mini-4-5",
+      "redirects_to": "upstage/solar-mini-4-5",
       "notice_url": "https://openrouter.ai/upstage/solar-mini4"
     },
     {
@@ -145,7 +146,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2027-04-30",
-      "replacement": null,
+      "replacement": "mistralai/mistral-large-4-0",
       "notice_url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
     }
   ],

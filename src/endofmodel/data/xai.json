@@ -81,8 +81,9 @@
       "deprecated_on": null,
       "retires_on": "2026-05-15",
       "replacement": "grok-imagine-image-2.0",
+      "redirects_to": "grok-imagine-image-2.0-low",
       "notice_url": "https://docs.x.ai/developers/migration/may-15-retirement",
-      "redirects_to": "grok-imagine-image-quality"
+      "notes": "Routed to grok-imagine-image-quality from 2026-05-15; since 2026-11-02 served by grok-imagine-image-2.0-low (release notes)."
     },
     {
       "ids": [
@@ -91,6 +92,7 @@
       "deprecated_on": null,
       "retires_on": "2026-10-02",
       "replacement": "grok-voice-transcribe-2.0",
+      "redirects_to": "grok-voice-transcribe-2.0",
       "notice_url": "https://docs.x.ai/developers/release-notes"
     },
     {
@@ -100,6 +102,7 @@
       "deprecated_on": "2026-09-02",
       "retires_on": "2026-11-02",
       "replacement": "grok-imagine-image-2.0",
+      "redirects_to": "grok-imagine-image-2.0-low",
       "notice_url": "https://docs.x.ai/developers/migration/imagine-image-quality-nov-2"
     },
     {
@@ -109,6 +112,15 @@
       "deprecated_on": null,
       "retires_on": "2026-11-19",
       "replacement": null,
+      "notice_url": "https://docs.x.ai/developers/release-notes"
+    },
+    {
+      "ids": [
+        "grok-voice-2.0"
+      ],
+      "deprecated_on": "2026-10-14",
+      "retires_on": null,
+      "replacement": "grok-voice-3.0",
       "notice_url": "https://docs.x.ai/developers/release-notes"
     }
   ]

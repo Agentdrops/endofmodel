@@ -89,7 +89,7 @@ WRITE = {
         "",
         {"join_version": True},
     ),
-    "https://docs.mistral.ai/getting-started/models/": ("mistral", "", {}),
+    "https://docs.mistral.ai/models": ("mistral", "", {}),
     "https://console.groq.com/docs/deprecations": ("groq", ".md", {}),
     "https://docs.together.ai/docs/deprecations": ("together", ".md", {}),
     "https://docs.cohere.com/docs/deprecations": ("cohere", ".md", {}),
