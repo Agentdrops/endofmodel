@@ -47,16 +47,17 @@ PAGES = [
     # Current models: a new one here belongs in anthropic.json's "active" list.
     ("anthropic", "https://platform.claude.com/docs/en/models/overview", ".md"),
     ("gemini", "https://ai.google.dev/gemini-api/docs/deprecations", ".md.txt"),
+    # Google Cloud's Markdown copies lag the HTML by days (Dec 2026), so these read the HTML.
     (
         "vertex",
         "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models",
-        ".md",
+        "",
     ),
-    ("vertex", "https://docs.cloud.google.com/gemini/platform/models/model-versions", ".md"),
+    ("vertex", "https://docs.cloud.google.com/gemini/platform/models/model-versions", ""),
     (
         "vertex",
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models",
-        ".md",
+        "",
     ),
     (
         "bedrock",
@@ -121,10 +122,11 @@ _LONG = re.compile(
 
 
 def page_text(raw: str) -> str:
-    """Readable text of a page: Markdown as is, HTML without tags, scripts or styles."""
+    """Readable text of a page: Markdown as is, HTML without tags, scripts, styles or the
+    site's navigation (Google Cloud's sidebar lists model names that come and go)."""
     if "<html" not in raw[:2000].lower() and "<body" not in raw[:5000].lower():
         return raw
-    raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r"(?is)<(script|style|noscript|svg|nav)\b[^>]*>.*?</\1>", " ", raw)
     return unescape(re.sub(r"<[^>]+>", " ", raw))
 
 
@@ -144,8 +146,16 @@ def model_ids(text: str) -> set:
     return out
 
 
+# "Last updated on December 10, 2026": when the page was edited, not a model's date.
+_UPDATED = re.compile(
+    r"(?i)\b(?:last\s+)?(?:updated|modified)(?:\s+(?:at|on))?\W{0,4}"
+    r"(?:20\d\d-\d\d-\d\d|[a-z]{3,9}\.? \d{1,2},? 20\d\d)"
+)
+
+
 def dates(text: str) -> set:
-    """Dates on the page, as YYYY-MM-DD."""
+    """Dates on the page, as YYYY-MM-DD, leaving out when the page itself was updated."""
+    text = _UPDATED.sub(" ", text)
     found = {f"{y}-{m}-{d}" for y, m, d in _ISO.findall(text)}
     months = _MONTHS.split()
     for name, day, year in _LONG.findall(text.lower()):
