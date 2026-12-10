@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.be186653",
+ "data_version": "2026-12-10.c0871172",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -3481,7 +3481,7 @@
   },
   {
    "provider": "gemini",
-   "snapshot_date": "2026-12-02",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
    "models": [
     {
@@ -8501,6 +8501,17 @@
     },
     {
      "ids": [
+      "mistralai/mistral-7b-instruct-v0.3"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-01-29",
+     "replacement": "mistralai/ministral-3-14b-instruct-2512",
+     "redirects_to": "mistralai/ministral-3-14b-instruct-2512",
+     "notice_url": "https://docs.together.ai/docs/deprecations",
+     "notes": "Redirected since 2026-01-29 (Together changelog); the original is available only on dedicated endpoints."
+    },
+    {
+     "ids": [
       "deepseek-ai/deepseek-r1-0528-tput"
      ],
      "deprecated_on": null,
@@ -9182,23 +9193,12 @@
      "retires_on": "2026-12-18",
      "replacement": "thinkingmachines/inkling-2-small",
      "notice_url": "https://docs.together.ai/docs/deprecations"
-    },
-    {
-     "ids": [
-      "mistralai/mistral-7b-instruct-v0.3"
-     ],
-     "deprecated_on": null,
-     "retires_on": "2026-01-29",
-     "replacement": "mistralai/ministral-3-14b-instruct-2512",
-     "redirects_to": "mistralai/ministral-3-14b-instruct-2512",
-     "notice_url": "https://docs.together.ai/docs/deprecations",
-     "notes": "Redirected since 2026-01-29 (Together changelog); the original is available only on dedicated endpoints."
     }
    ]
   },
   {
    "provider": "upstage",
-   "snapshot_date": "2026-12-02",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {

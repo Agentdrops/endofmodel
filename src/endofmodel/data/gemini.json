@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "gemini",
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-10",
   "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
   "models": [
     {
