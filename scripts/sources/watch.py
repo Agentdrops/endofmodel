@@ -31,7 +31,7 @@ from html import unescape
 from pathlib import Path
 
 from endofmodel.registry import derived_aliases, normalize
-from scripts.common import DATA_DIR, STATE_DIR, http_get
+from scripts.common import DATA_DIR, STATE_DIR, http_get, write_github_output
 
 STATE = STATE_DIR / "page-watch.json"
 
@@ -219,7 +219,7 @@ def check(pages, state: dict, known: set, get=fetch):
             continue
         old = state.get(url)
         # Only what the report compares: anything that changes every run (a hash of the HTML,
-        # the date) would open a sync PR every week.
+        # the date) would open a sync PR every run.
         state[url] = {
             "provider": provider,
             "ids": sorted(ids),
@@ -282,6 +282,12 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--report", type=Path, help="also write the report to this file")
     ap.add_argument("--no-save", action="store_true", help="don't update the state file")
+    ap.add_argument(
+        "--github-output",
+        action="store_true",
+        help="write review=true|false to $GITHUB_OUTPUT: true when a page shows a model ID "
+        "endofmodel has no entry for (a person must add it, so the PR isn't merged by itself)",
+    )
     args = ap.parse_args(argv)
 
     state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {}
@@ -293,6 +299,8 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.github_output:
+        write_github_output(any(r.unknown for r in results), "review")
     return 0
 
 

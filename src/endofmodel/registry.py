@@ -59,7 +59,7 @@ _PROVIDER_ALIASES = {
 }
 OPENROUTER = "openrouter"
 # How old OpenRouter's model list may be and still mark unlisted IDs as unknown.
-# The sync runs weekly and its PR is merged by hand, so allow two weeks before the list is
+# The sync runs daily, but a held PR waits for a person: allow two weeks before the list is
 # treated as too old to say a model is unknown.
 OPENROUTER_LIST_FRESH = timedelta(days=14)
 # A provider's list of active models (anthropic.json) is updated by hand from the official
