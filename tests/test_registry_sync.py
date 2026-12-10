@@ -1,4 +1,4 @@
-"""The daily sync helpers: Anthropic Models API sync, safety rules, deprecations.info check."""
+"""The weekly sync helpers: Anthropic Models API sync, safety rules, deprecations.info check."""
 
 import copy
 import importlib.util
@@ -219,8 +219,63 @@ def test_crosscheck_never_breaks_the_sync(tmp_path):
     bad = tmp_path / "feed.json"
     bad.write_text("not json")
     out = tmp_path / "r.md"
-    assert crosscheck.main(["--input", str(bad), "--report", str(out)]) == 0
+    args = ["--input", str(bad), "--report", str(out), "--only", "deprecations.info"]
+    assert crosscheck.main(args) == 0
     assert "Skipped" in out.read_text()
+
+
+def test_crosscheck_reads_litellm_and_models_dev(tmp_path):
+    litellm = {
+        "sample_spec": {"deprecation_date": "date"},  # LiteLLM's schema example: not a model
+        "bedrock/converse/us-east-1/anthropic.claude-3-haiku-20240307-v1:0": {
+            "litellm_provider": "bedrock_converse",
+            "deprecation_date": "2099-01-01",
+            "deprecation_source": "https://docs.aws.amazon.com/x",
+        },
+        "openai/gpt-made-up-0002": {"litellm_provider": "openai", "deprecation_date": "2027-01-01"},
+        "gpt-4o": {"litellm_provider": "openai"},  # no date: not compared
+        "databricks/dbrx": {"litellm_provider": "databricks", "deprecation_date": "2027-01-01"},
+        "bedrock/1-month-commitment/x": {
+            "litellm_provider": "bedrock",
+            "deprecation_date": "2027-01-01",
+        },
+    }
+    feed = crosscheck.from_litellm(litellm)
+    report = crosscheck.crosscheck(feed, crosscheck.load_registry(), "LiteLLM")
+    assert [m for _, m, _, _, _ in report.differs] == ["anthropic.claude-3-haiku-20240307-v1:0"]
+    assert [m for _, m, _, _ in report.missing] == ["gpt-made-up-0002"]
+    assert report.skipped == {"databricks": 1, "?": 1}
+    assert "| LiteLLM |" in report.markdown()
+
+    modelsdev = {
+        "openai": {
+            "models": {"gpt-made-up-0003": {"id": "gpt-made-up-0003", "status": "deprecated"}}
+        },
+        "poe": {"models": {"x-1": {"status": "deprecated"}}},
+        "anthropic": {"models": {"claude-opus-5-5": {"status": None}}},
+    }
+    report = crosscheck.crosscheck(
+        crosscheck.from_modelsdev(modelsdev), crosscheck.load_registry(), "models.dev"
+    )
+    assert [m for _, m, _, _ in report.missing] == ["gpt-made-up-0003"]
+    assert report.skipped == {"poe": 1} and not report.differs
+
+    # Each source fails on its own: a broken LiteLLM file doesn't hide models.dev.
+    (tmp_path / "l.json").write_text("[]")
+    (tmp_path / "m.json").write_text(json.dumps(modelsdev))
+    out = tmp_path / "r.md"
+    args = [
+        "--litellm-input",
+        str(tmp_path / "l.json"),
+        "--modelsdev-input",
+        str(tmp_path / "m.json"),
+    ]
+    assert (
+        crosscheck.main([*args, "--only", "LiteLLM", "--only", "models.dev", "--report", str(out)])
+        == 0
+    )
+    text = out.read_text()
+    assert "## Cross-check with LiteLLM\n\nSkipped" in text and "Possibly missing: 1" in text
 
 
 def test_guard_holds_a_sharp_drop_in_an_active_list():

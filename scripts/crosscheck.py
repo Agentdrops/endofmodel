@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Cross-check the registry against deprecations.info.
+"""Cross-check the registry against public model lists that need no API key.
 
-deprecations.info (MIT licensed) scrapes the official deprecation pages of several providers
-every day and publishes the result as JSON (``/v1/deprecations.json``, no key needed). It is a
-second pair of eyes, not a source: this script **never writes data**. It reports:
+* **deprecations.info** (MIT licensed) scrapes the official deprecation pages of several
+  providers every day (``/v1/deprecations.json``).
+* **LiteLLM's model file** (``model_prices_and_context_window.json``) carries a
+  ``deprecation_date`` and usually a ``deprecation_source`` link for over a thousand models,
+  across Bedrock, Azure, OpenAI, Together, Fireworks, Mistral, Gemini, Vertex and more.
+* **models.dev** marks models ``"status": "deprecated"`` across hundreds of providers (no dates).
+
+They are second pairs of eyes, not sources: this script **never writes data**. It reports:
 
 * **Possibly missing**: a model the feed lists for a provider endofmodel tracks, with no
   entry in our data. Check the official page, then add it.
@@ -15,8 +20,9 @@ difference is a prompt to look, not proof of an error.
 
 Usage::
 
-    python scripts/crosscheck.py                           # fetch the feed
-    python scripts/crosscheck.py --input deprecations.json # use a saved copy
+    python scripts/crosscheck.py                           # fetch all three
+    python scripts/crosscheck.py --input deprecations.json # saved deprecations.info copy
+    python scripts/crosscheck.py --litellm-input l.json --modelsdev-input m.json
     python scripts/crosscheck.py --report crosscheck.md    # also write the report
 """
 
@@ -33,9 +39,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from endofmodel.platforms import azure_id, bedrock_id, vertex_id  # noqa: E402
 from endofmodel.registry import Registry, normalize  # noqa: E402
 
 FEED_URL = "https://deprecations.info/v1/deprecations.json"
+LITELLM_URL = (
+    "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+)
+MODELSDEV_URL = "https://models.dev/api.json"
 DATA_DIR = ROOT / "src" / "endofmodel" / "data"
 
 # deprecations.info provider name -> registry provider. Any other provider it adds later is
@@ -53,8 +64,123 @@ PROVIDERS = {
     "Fireworks AI": "fireworks",
 }
 PLATFORM_PROVIDERS = {"vertex", "bedrock", "azure"}
+
+# LiteLLM's litellm_provider -> registry provider.
+LITELLM_PROVIDERS = {
+    "openai": "openai",
+    "text-completion-openai": "openai",
+    "anthropic": "anthropic",
+    "gemini": "gemini",
+    "vertex_ai": "vertex",
+    "vertex_ai-language-models": "vertex",
+    "vertex_ai-anthropic_models": "vertex",
+    "vertex_ai-embedding-models": "vertex",
+    "vertex_ai-llama_models": "vertex",
+    "vertex_ai-deepseek_models": "vertex",
+    "vertex_ai-ai21_models": "vertex",
+    "vertex_ai-mistral_models": "vertex",
+    "bedrock": "bedrock",
+    "bedrock_converse": "bedrock",
+    "bedrock_mantle": "bedrock",
+    "azure": "azure",
+    "azure_ai": "azure",
+    "mistral": "mistral",
+    "codestral": "mistral",
+    "text-completion-codestral": "mistral",
+    "groq": "groq",
+    "fireworks_ai": "fireworks",
+    "together_ai": "together",
+    "cohere": "cohere",
+    "cohere_chat": "cohere",
+    "xai": "xai",
+    "deepseek": "deepseek",
+    "perplexity": "perplexity",
+    "dashscope": "qwen",
+    "ai21": "ai21",
+    "openrouter": "openrouter",
+}
+# models.dev provider ID -> registry provider.
+MODELSDEV_PROVIDERS = {
+    "openai": "openai",
+    "anthropic": "anthropic",
+    "google": "gemini",
+    "google-vertex": "vertex",
+    "google-vertex-anthropic": "vertex",
+    "amazon-bedrock": "bedrock",
+    "azure": "azure",
+    "mistral": "mistral",
+    "groq": "groq",
+    "fireworks-ai": "fireworks",
+    "togetherai": "together",
+    "cohere": "cohere",
+    "xai": "xai",
+    "deepseek": "deepseek",
+    "perplexity": "perplexity",
+    "alibaba": "qwen",
+    "ai21": "ai21",
+    "openrouter": "openrouter",
+}
+# LiteLLM route segments before the model ID ("bedrock/converse/us-east-1/...").
+_ROUTE_SEGMENT = re.compile(
+    r"(?:[a-z_]+_ai|azure|bedrock|converse|invoke|mantle|vertex_ai|gemini|openai|anthropic"
+    r"|mistral|codestral|groq|xai|deepseek|perplexity|cohere|cohere_chat|dashscope|ai21"
+    r"|openrouter|[a-z]{2}(?:-gov)?-[a-z]+-\d)"
+)
 # A real model ID, not a heading the scraper picked up ("Claude Sonnet 4.5 on Google Cloud").
 _MODEL_ID = re.compile(r"[a-z0-9][a-z0-9._:@/-]*")
+
+
+def from_litellm(raw: dict) -> list:
+    """LiteLLM's model file -> feed items (provider already ours), deprecated models only."""
+    items = []
+    for key, info in raw.items():
+        if not isinstance(info, dict) or not info.get("deprecation_date"):
+            continue
+        provider = LITELLM_PROVIDERS.get(info.get("litellm_provider") or "")
+        if provider is None:
+            items.append({"provider": info.get("litellm_provider") or "?", "model_id": key})
+            continue
+        parts = key.split("/")
+        if any("commitment" in p for p in parts):
+            continue  # Bedrock provisioned-throughput prices, not model IDs
+        keep = 1 if provider in ("together", "fireworks", "openrouter") else 0
+        while len(parts) > 1 + keep and _ROUTE_SEGMENT.fullmatch(parts[0]):
+            parts.pop(0)
+        items.append(
+            {
+                "provider": provider,
+                "model_id": "/".join(parts),
+                "shutdown_date": str(info["deprecation_date"])[:10],
+                "url": info.get("deprecation_source") or "",
+            }
+        )
+    return items
+
+
+def from_modelsdev(raw: dict) -> list:
+    """models.dev's api.json -> feed items for models it marks deprecated (no dates)."""
+    items = []
+    for pid, pinfo in raw.items():
+        for key, model in ((pinfo or {}).get("models") or {}).items():
+            if (model or {}).get("status") != "deprecated":
+                continue
+            items.append(
+                {
+                    "provider": MODELSDEV_PROVIDERS.get(pid, pid),
+                    "model_id": model.get("id") or key,
+                    "shutdown_date": None,
+                    "url": f"https://models.dev/?search={key}",
+                }
+            )
+    return items
+
+
+SOURCES = {
+    # name -> (default URL, adapter, provider map used by crosscheck)
+    "deprecations.info": (FEED_URL, lambda raw: raw, PROVIDERS),
+    "LiteLLM": (LITELLM_URL, from_litellm, None),
+    "models.dev": (MODELSDEV_URL, from_modelsdev, None),
+}
 
 
 @dataclass
@@ -64,10 +190,11 @@ class Report:
     skipped: dict = field(default_factory=dict)  # feed provider -> count
     unreadable: list = field(default_factory=list)  # (provider, raw model_id)
     compared: int = 0
+    source: str = "deprecations.info"
 
     def markdown(self) -> str:
         out = [
-            "## Cross-check with deprecations.info",
+            f"## Cross-check with {self.source}",
             "",
             f"Compared {self.compared} entries for the providers endofmodel tracks. "
             "The feed is a prompt to look, not a source: confirm on the official page.",
@@ -77,7 +204,7 @@ class Report:
             out += [
                 "### Date differs",
                 "",
-                "| Provider | Model | endofmodel | deprecations.info | Source |",
+                f"| Provider | Model | endofmodel | {self.source} | Source |",
                 "|---|---|---|---|---|",
             ]
             out += [
@@ -95,10 +222,20 @@ class Report:
             out += [f"| {p} | `{m}` | {s or 'none'} | [link]({u}) |" for p, m, s, u in self.missing]
             out += ["", "</details>", ""]
         if self.unreadable:
-            names = ", ".join(f"{p}: {m!r}" for p, m in self.unreadable)
-            out += [f"Not a model ID, skipped: {names}", ""]
+            names = ", ".join(f"{p}: {m!r}" for p, m in self.unreadable[:20])
+            more = f" and {len(self.unreadable) - 20} more" if len(self.unreadable) > 20 else ""
+            out += [f"Not a model ID, skipped: {names}{more}", ""]
+        if self.skipped:
+            top = sorted(self.skipped.items(), key=lambda kv: (-kv[1], kv[0]))
+            listed = ", ".join(f"{name} ({n})" for name, n in top[:15])
+            more = f" and {len(top) - 15} more" if len(top) > 15 else ""
+            out += [
+                f"Providers endofmodel doesn't track, not compared: {listed}{more}. "
+                "Candidates for new data files.",
+                "",
+            ]
         if not (self.differs or self.missing):
-            out += ["No differences.", ""]
+            out += ["No differences." if self.compared else "Nothing to compare.", ""]
         return "\n".join(out)
 
 
@@ -125,12 +262,25 @@ def _entry(registry: Registry, provider: str, model_id: str):
     return entry if entry is not None and entry.provider == provider else None
 
 
-def crosscheck(feed: list, registry: Registry) -> Report:
-    report = Report()
+def crosscheck(
+    feed: list, registry: Registry, source: str = "deprecations.info", providers: dict | None = None
+) -> Report:
+    """Compare ``feed`` items (``provider``, ``model_id``, ``shutdown_date``, ``url``) with the
+    registry. ``providers`` maps the feed's provider names to ours; ``None`` means the feed
+    already uses our names (LiteLLM and models.dev, after their adapters)."""
+    report = Report(source=source)
+    if providers is None and source == "deprecations.info":
+        providers = PROVIDERS
+    tracked = set(registry.providers)
     seen = set()
     for item in feed:
+        if not isinstance(item, dict):
+            report.unreadable.append(("?", repr(item)[:40]))
+            continue
         name = item.get("provider") or ""
-        provider = PROVIDERS.get(name)
+        provider = providers.get(name) if providers is not None else name
+        if provider not in tracked:
+            provider = None
         if provider is None:
             report.skipped[name] = report.skipped.get(name, 0) + 1
             continue
@@ -139,7 +289,13 @@ def crosscheck(feed: list, registry: Registry) -> Report:
         if not _MODEL_ID.fullmatch(model_id):
             report.unreadable.append((name, raw))
             continue
-        if provider not in PLATFORM_PROVIDERS:
+        if provider == "bedrock":
+            model_id = bedrock_id(model_id) or model_id
+        elif provider == "vertex":
+            model_id = (vertex_id(model_id, "vertex") or (model_id,))[0]
+        elif provider == "azure":
+            model_id = (azure_id(model_id, "azure") or (model_id,))[0]
+        elif provider not in ("together", "fireworks", "openrouter"):
             model_id = normalize(model_id)[0]
         if (provider, model_id) in seen:
             continue
@@ -162,18 +318,36 @@ def crosscheck(feed: list, registry: Registry) -> Report:
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--input", type=Path, help="saved deprecations.json instead of fetching")
+    ap.add_argument("--litellm-input", type=Path, help="saved LiteLLM model file")
+    ap.add_argument("--modelsdev-input", type=Path, help="saved models.dev api.json")
+    ap.add_argument(
+        "--only", choices=sorted(SOURCES), action="append", help="check only these sources"
+    )
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--report", type=Path, help="also write the report to this file")
     args = ap.parse_args(argv)
 
-    try:
-        feed = json.loads(args.input.read_text(encoding="utf-8")) if args.input else fetch()
-    except Exception as exc:  # the cross-check must never break the sync
-        text = (
-            f"## Cross-check with deprecations.info\n\nSkipped: could not read the feed ({exc}).\n"
-        )
-    else:
-        text = crosscheck(feed, load_registry(args.data_dir)).markdown()
+    inputs = {
+        "deprecations.info": args.input,
+        "LiteLLM": args.litellm_input,
+        "models.dev": args.modelsdev_input,
+    }
+    registry = load_registry(args.data_dir)
+    parts = []
+    for source, (url, adapt, providers) in SOURCES.items():
+        if args.only and source not in args.only:
+            continue
+        path = inputs[source]
+        # Each source must never break the sync: any failure becomes a "Skipped" line.
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8")) if path else fetch(url)
+            feed = adapt(raw)
+            if not isinstance(feed, list):
+                raise ValueError(f"expected a list of entries, got {type(feed).__name__}")
+            parts.append(crosscheck(feed, registry, source, providers).markdown())
+        except Exception as exc:
+            parts.append(f"## Cross-check with {source}\n\nSkipped: could not read it ({exc}).\n")
+    text = "\n".join(parts)
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")

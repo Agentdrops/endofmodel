@@ -59,7 +59,13 @@ _PROVIDER_ALIASES = {
 }
 OPENROUTER = "openrouter"
 # How old OpenRouter's model list may be and still mark unlisted IDs as unknown.
-OPENROUTER_LIST_FRESH = timedelta(days=7)
+# The sync runs weekly and its PR is merged by hand, so allow two weeks before the list is
+# treated as too old to say a model is unknown.
+OPENROUTER_LIST_FRESH = timedelta(days=14)
+# A provider's list of active models (anthropic.json) is updated by hand from the official
+# models page. Past this age a model released since could be missing from it, so the list
+# stops marking IDs unknown rather than warn about a real new model.
+ACTIVE_LIST_FRESH = timedelta(days=30)
 
 # Providers whose undated alias always means the same model as the dated snapshot
 # (one snapshot per version). Not OpenAI: "gpt-4o" can point at a newer snapshot than a
@@ -163,7 +169,7 @@ class Registry:
                     active.add(model_id)
                     active.update(_active_aliases(provider, model_id))
                 pattern = re.compile(doc["id_pattern"], re.IGNORECASE)
-                self._tracked[provider] = (pattern, active)
+                self._tracked[provider] = (pattern, active, _d(doc.get("snapshot_date")))
             for e in _parse(doc):
                 self.entries.append(e)
                 for model_id in e.ids:
@@ -188,7 +194,7 @@ class Registry:
 
     def id_patterns(self) -> list[str]:
         """Regexes for the ID shapes of providers that also list their active models."""
-        return [p.pattern for p, _ in self._tracked.values()]
+        return [p.pattern for p, _, _ in self._tracked.values()]
 
     def unlisted_provider(
         self, model: str, provider: str | None = None, today: date | None = None
@@ -210,11 +216,15 @@ class Registry:
         if provider == OPENROUTER:
             name, hint = normalize(_openrouter_id(model))
             provider = _PROVIDER_ALIASES.get(hint or "", hint)
-        for p, (pattern, active) in self._tracked.items():
+        for p, (pattern, active, listed_on) in self._tracked.items():
             if provider and provider != p:
                 continue
             if pattern.fullmatch(name):
-                return None if name in active else p
+                if name in active:
+                    return None
+                if listed_on is None or (today or date.today()) - listed_on > ACTIVE_LIST_FRESH:
+                    return None  # too old to tell a typo from a model released since
+                return p
         return None
 
     def lookup(self, model: str, provider: str | None = None) -> Entry | None:

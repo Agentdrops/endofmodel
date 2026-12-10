@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Official page sync, no API keys**: every week the sync reads the deprecation tables on 13 official pages (OpenAI, Anthropic, Gemini, Vertex AI, Bedrock, Azure, Mistral, Groq, Together AI, Cohere, AI21) and writes new deprecated models and changed retirement dates into the bot PR, like the OpenRouter sync (`scripts/sync_pages.py`). A page that disagrees with most of the existing data writes nothing and holds the PR.
+- **Official page watch**: every week the sync reads each provider's official deprecation page (22 pages across all 16 providers with hand-written data) and reports model IDs and dates that appeared or disappeared, marking IDs endofmodel doesn't have yet (`scripts/page_watch.py`).
+- **More cross-checks**: besides deprecations.info, the sync compares the data with LiteLLM's model file (over a thousand deprecation dates with source links) and models.dev. Report only.
+- The weekly sync no longer calls Anthropic's Models API, so no `ANTHROPIC_API_KEY` is needed. Anthropic's list of active models is now updated by hand from the models overview page (which the page watch reports on), and is trusted for 30 days: after that, a Claude ID missing from it is no longer reported as unknown, so a model released since never gets a false warning.
+- The data sync runs weekly (Mondays 06:00 UTC) instead of daily. endofmodel now trusts OpenRouter's model list for 14 days instead of 7, so the unknown-model check stays on between weekly updates.
+
 ## 0.5.0 (2026-12-10)
 
 - **Gemini on Vertex AI**: Google's own retirement dates for Gemini, Imagen, Veo, embedding and PaLM models on Vertex (from Google's model versions page) are in the `vertex` data. `vertex_ai/gemini-2.5-pro` now retires 2026-10-20 (Vertex), while `gemini-2.5-pro` keeps the Gemini API's 2026-12-01. This restores the Gemini-on-Vertex warnings that 0.4.0 turned into unknown.

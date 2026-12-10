@@ -33,20 +33,35 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
 
 **Copy IDs and dates exactly from the official page.** Never use news articles or memory.
 
-## The daily sync
+## The weekly sync
 
-The daily `sync-models.yml` workflow runs these scripts and opens one bot PR with the result:
+The weekly `sync-models.yml` workflow (Mondays 06:00 UTC, or run it by hand from the Actions tab) runs these scripts and opens one bot PR with the result:
 
-- `scripts/sync_anthropic.py`: lifecycle dates and the active list in `anthropic.json`, from
-  Anthropic's Models API (needs `ANTHROPIC_API_KEY`). It never deletes entries and keeps
-  hand-added fields; add `replacement` for new entries during review.
+No API keys are needed.
+
 - `scripts/sync_openrouter.py`: see below.
-- `scripts/crosscheck.py`: compares the data with deprecations.info. Report only.
+- `scripts/sync_pages.py`: reads the tables on each provider's official deprecation page
+  (listed in `WRITE`) and updates the data files like the OpenRouter sync: a new model with a
+  retirement date is added, a changed retirement date is updated, an empty `deprecated_on` or
+  `replacement` is filled in. Nothing is deleted and hand-written fields stay. A model listed
+  twice with different dates is reported, not changed. A page that disagrees with more than
+  20% of our data writes nothing and holds the PR. Pages that also list current models
+  (Vertex, Azure) add a model only once it retires within 120 days. Try it with
+  `python scripts/sync_pages.py --dry-run`.
+- `scripts/page_watch.py`: fetches every provider's official deprecation page (listed in
+  `PAGES`) and reports model IDs and dates that appeared or disappeared since last week, marking
+  IDs endofmodel has no entry for. The last snapshot is kept in `.github/page-watch.json`.
+  Report only: read the page and update the data file. To watch a new page, add it to `PAGES`.
+  A new model on Anthropic's models overview page goes in `anthropic.json`'s `active` list;
+  bump its `snapshot_date` too, since the list only marks IDs unknown for 30 days after it.
+- `scripts/crosscheck.py`: compares the data with deprecations.info, LiteLLM's model file and
+  models.dev (models they list that we don't, dates that differ). Report only.
 - `scripts/data_guard.py`: the safety rules. A missing model, an earlier retirement date, a shrinking provider, a removed file, or loss of more than 10% of an active list puts the PR on HOLD.
   Confirm each listed change on the official page before merging.
 
-Each script takes `--input` (where it fetches) and `--report`, so you can run it locally on a
-saved response.
+Each script takes `--report`, and most take `--input` for a saved response, so you can run
+them locally. `scripts/sync_anthropic.py` (Anthropic's Models API) also exists for anyone with an
+`ANTHROPIC_API_KEY`, but the weekly sync doesn't use it.
 
 ## OpenRouter-synced providers
 

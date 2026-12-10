@@ -80,9 +80,9 @@ _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
 # More than this share of OpenRouter's list vanishing in one sync is treated as a bad response.
 MAX_VANISHED_SHARE = 0.10
-# endofmodel trusts the model list for 7 days (registry.OPENROUTER_LIST_FRESH). When the list
+# endofmodel trusts the model list for 14 days (registry.OPENROUTER_LIST_FRESH). When the list
 # hasn't changed, refresh its date once it is this old, so it never goes stale without
-# opening a bot PR every day.
+# opening a bot PR just to bump a date.
 REFRESH_LIST_AFTER_DAYS = 3
 
 
@@ -109,7 +109,7 @@ class Report:
 
     def to_markdown(self, today: date) -> str:
         out = [
-            f"Daily sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
+            f"Weekly sync of model expiry dates from the [OpenRouter models API]({API_URL}) "
             f"on {today.isoformat()}.",
             "",
             "> OpenRouter's `expiration_date` is when **OpenRouter** stops serving a model. "
