@@ -91,7 +91,7 @@ call directly.
 
 1. `src/endofmodel/data/<provider>.json` with the same schema, copied from the official
    deprecation page. `source_url` is that page.
-2. That page in `PAGES` in `scripts/page_watch.py` (the `.md` copy if the site serves an up-to-date one; Google Cloud's lag, so its pages are read as HTML), so
+2. That page in `PAGES` in `scripts/page_watch.py` (the `.md` copy if the site serves an up-to-date one; Google Cloud's Markdown copies lag the live pages, so its pages are read as HTML), so
    the weekly run watches it. If the provider has no page of its own, add it to
    `COVERED_ELSEWHERE` with the reason.
 3. If the page has a table with a model column and a shutdown or retirement date column, add

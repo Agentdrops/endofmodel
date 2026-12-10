@@ -222,3 +222,33 @@ def test_an_entry_the_markdown_copy_misses_is_checked_on_the_html(tmp_path, monk
     moved, wrong = v.verify(tmp_path / "data")
     assert moved.status == "ok" and moved.detail.startswith("HTML page")
     assert wrong.status == "date"
+
+
+def test_a_launched_on_date_is_a_release_date():
+    assert v._lifecycle_dates("`m-1` was launched on August 22, 2024") == set()
+    assert v._lifecycle_dates("`m-1` was released on 2024-08-22") == set()
+    assert v._lifecycle_dates("`m-1` retires on June 30, 2025") == {v.date(2025, 6, 30)}
+
+
+def test_a_model_named_only_in_the_site_navigation_is_not_on_the_page(tmp_path, monkeypatch):
+    # The sidebar names m-1; the page's only date belongs to another model. Without
+    # dropping <nav>, the whole-page block would pair the two and confirm m-1.
+    html = (
+        "<html><body><nav><ul><li><a>m-1</a></li></ul></nav>"
+        "<p><code>other-1</code> retires on March 1, 2027.</p></body></html>"
+    )
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: html)
+    _write(tmp_path, [_entry(["m-1"], "2027-03-01")])
+    (res,) = v.verify(tmp_path / "data")
+    assert res.status == "id"
+
+
+def test_the_html_recheck_keeps_an_entry_without_dates_found_there(tmp_path, monkeypatch):
+    stale = "| Model | Shutdown date |\n| --- | --- |\n| `other-1` | March 1, 2027 |\n"
+    live = "<table><tr><td><code>m-1</code></td><td>Deprecated</td><td>x</td></tr></table>"
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url, markdown=True: stale if markdown else live)
+    _write(tmp_path, [_entry(["m-1"], None)])
+    (res,) = v.verify(tmp_path / "data")
+    assert res.status == "no-date" and res.detail.startswith("HTML page")

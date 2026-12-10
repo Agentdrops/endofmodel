@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Vertex AI pages are read as HTML**: Google Cloud's Markdown copies lagged the live pages by days (in December 2026 one still showed Claude Sonnet 4.5 shutting down on November 30 after Google moved it to December 8). The page sync and the page watch now read the three Vertex pages as HTML, and the audit (`verify_data.py`) rechecks on the HTML any entry a Markdown copy doesn't confirm.
+- **Vertex AI pages are read as HTML**: Google Cloud's Markdown copies lagged the live pages by days (in December 2026 one still showed Claude Sonnet 4.5 shutting down on November 30 after Google moved it to December 8). The page sync now reads its two Vertex pages (model versions and open models) as HTML, the page watch reads all three (those two and the partner-models page) as HTML, and the audit (`verify_data.py`) rechecks on the HTML any entry a Markdown copy doesn't confirm.
 - The page watch ignores a page's "Last updated" date and its site navigation, so neither reports a page as changed on its own.
 - The audit no longer lets a model card's release date veto the section that holds its retirement dates (Vertex AI's AI21 Jamba models).
 - **`codestral-latest` retires on December 31, 2026**: Mistral's models page lists the alias alongside `codestral-2508`, retiring that day, and names no replacement. The page sync skips `*-latest` aliases because they usually move to a newer model, so this one was added by hand; `check` and `scan` now warn about it.

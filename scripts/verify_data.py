@@ -87,8 +87,11 @@ def _row(text: str, cells: int) -> str:
 
 
 def blocks(text: str) -> list:
-    """The page cut into units that belong together: table rows, list items, paragraphs."""
-    text = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", text)
+    """The page cut into units that belong together: table rows, list items, paragraphs.
+
+    The site's navigation is dropped: a sidebar names models (Google Cloud's does) that
+    would otherwise pair with dates elsewhere on the page."""
+    text = re.sub(r"(?is)<(script|style|noscript|svg|nav)\b[^>]*>.*?</\1>", " ", text)
     out = []
     for tr in re.findall(r"(?is)<tr.*?</tr>", text):
         out.append(_row(_plain(tr), len(re.findall(r"(?i)<t[dh][\s>]", tr))))
@@ -182,10 +185,10 @@ def _dates(text: str) -> set:
     return set(parse_dates(_DATED_ID.sub(" ", text)))
 
 
-# "Release date: August 22, 2024", "Launched 2024-08-22": when a model came out, not a
+# "Release date: August 22, 2024", "launched on 2024-08-22": when a model came out, not a
 # lifecycle date. A model card listing only that is no evidence about retirement dates.
 _RELEASED = re.compile(
-    r"(?i)\b(?:release|launch)(?:d|ed)?(?:\s+date)?\W{0,8}"
+    r"(?i)\b(?:release|launch)(?:d|ed)?(?:\s+date)?(?:\s+on)?\W{0,8}"
     r"(?:[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
 )
 
@@ -355,7 +358,8 @@ def _blocks(page: str) -> list:
 
 
 def _recheck_on_html(provider: str, entry: dict, page: str, url: str) -> Result | None:
-    """The entry checked against the page's HTML, when that confirms it.
+    """The entry checked against the page's HTML, when that confirms it (``ok``, or
+    ``no-date`` for an entry without dates whose ID the HTML has).
 
     A site's Markdown copy can lag its HTML by days (Google Cloud's did in Dec 2026), so an
     entry the Markdown copy doesn't confirm gets a second look at the live page."""
@@ -366,7 +370,7 @@ def _recheck_on_html(provider: str, entry: dict, page: str, url: str) -> Result 
     if html_page == page:
         return None
     res = check_entry(provider, entry, html_page, _blocks(html_page), url)
-    if res.status != "ok":
+    if res.status not in ("ok", "no-date"):
         return None
     res.detail = "HTML page (its Markdown copy differs): " + res.detail
     return res
