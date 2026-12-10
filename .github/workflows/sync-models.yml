@@ -85,7 +85,8 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
-          branch: bot/registry-sync
+          # Same branch as the old weekly workflow, so an open sync PR keeps being updated.
+          branch: bot/openrouter-sync
           delete-branch: true
           add-paths: |
             src/endofmodel/data/*.json

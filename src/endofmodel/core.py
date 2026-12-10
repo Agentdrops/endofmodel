@@ -167,6 +167,10 @@ def _check_platform(
         author = None
     if author is None or author.status is Status.ACTIVE:
         return ModelStatus(model=model, status=Status.ACTIVE, provider=platform)
+    if platform == AZURE and author.status is Status.UNKNOWN:
+        # Azure calls models by deployment names the user picks ("claude-prod-1"): a name the
+        # author doesn't know is a custom name, not a typo of a model ID. Say nothing.
+        return ModelStatus(model=model, status=Status.ACTIVE, provider=platform)
     if author.status is Status.UNKNOWN:
         note = (
             f"it looks like {author_provider}'s {author_model}, which is not on "

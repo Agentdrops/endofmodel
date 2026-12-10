@@ -155,8 +155,11 @@ client = OpenAI(base_url="https://api.x.ai/v1", http_client=endofmodel.http_clie
 client = OpenAI(base_url="https://api.deepseek.com", http_client=endofmodel.http_client())
 
 # Azure OpenAI / Microsoft Foundry: the deployment name is checked against Azure's own dates
-client = AzureOpenAI(azure_endpoint="https://myres.openai.azure.com", api_version="2024-10-21",
-                     http_client=endofmodel.http_client())
+client = AzureOpenAI(
+    azure_endpoint="https://myres.openai.azure.com",
+    api_version="2024-10-21",
+    http_client=endofmodel.http_client(),
+)
 
 # Native SDKs built on plain httpx: ask for an httpx client
 client = Groq(http_client=endofmodel.http_client(library="httpx"))

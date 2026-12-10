@@ -399,3 +399,15 @@ def test_host_ids_with_an_author_prefix():
     # Groq's API ID is "qwen/qwen3-32b": the "qwen/" is part of Groq's ID, not a provider.
     s = check("qwen/qwen3-32b", "groq", today=TODAY)
     assert s.provider == "groq" and s.status is Status.RETIRED
+
+
+@pytest.mark.parametrize("name", ["claude-prod-1", "claude-eu", "gpt-prod", "mistral-prod"])
+def test_azure_custom_deployment_names_are_not_typos(name):
+    # A deployment can be called anything; only names that are real model IDs are checked.
+    s = check(f"azure/{name}", today=TODAY)
+    assert (s.provider, s.status) == ("azure", Status.ACTIVE)
+
+
+def test_azure_deployment_named_after_a_model_is_still_checked():
+    assert check("azure/claude-sonnet-4-5", today=TODAY).status is not Status.ACTIVE
+    assert check("azure/gpt-35-turbo-0613", today=TODAY).status is Status.RETIRED
