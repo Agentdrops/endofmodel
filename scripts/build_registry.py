@@ -4,8 +4,8 @@ Installed copies of endofmodel (0.4.0+) download these two files from the ``main
 merging a PR that changes ``src/endofmodel/data/*.json`` is all it takes to ship new data.
 Run this after editing the data; CI fails if the published files are out of date.
 
-    python scripts/build_registry.py           # write the files
-    python scripts/build_registry.py --check   # exit 1 if they are out of date
+    python -m scripts.build_registry           # write the files
+    python -m scripts.build_registry --check   # exit 1 if they are out of date
 """
 
 from __future__ import annotations
@@ -13,21 +13,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-
-from endofmodel.remote import (  # noqa: E402
+from endofmodel.remote import (
     BUNDLE_FILE,
     FORMAT,
     MANIFEST_FILE,
     build_bundle,
     validate_bundle,
 )
+from scripts.common import DATA_DIR, REGISTRY_DIR, ROOT
 
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
-OUT_DIR = ROOT / "registry" / f"v{FORMAT}"
+OUT_DIR = REGISTRY_DIR / f"v{FORMAT}"
 
 
 def build() -> tuple[bytes, bytes]:
@@ -53,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         for p in stale:
             print(f"out of date: {p.relative_to(ROOT)}", file=sys.stderr)
         if stale:
-            print("Run: python scripts/build_registry.py", file=sys.stderr)
+            print("Run: python -m scripts.build_registry", file=sys.stderr)
             return 1
         print("registry/ is up to date")
         return 0

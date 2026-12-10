@@ -3,7 +3,7 @@
 
 Each run fetches the pages below (the plain Markdown copy where the site serves one), pulls
 out the model IDs and dates each page mentions, and compares them with the previous run,
-saved in ``.github/page-watch.json``. It reports, per page:
+saved in ``.github/state/page-watch.json``. It reports, per page:
 
 * **New on the page**: model IDs or dates that weren't there last time. An ID endofmodel has
   no entry for is marked, since it is most likely a new deprecation to add.
@@ -15,9 +15,9 @@ data file. Comparing IDs and dates, not the whole text, keeps layout changes qui
 
 Usage::
 
-    python scripts/page_watch.py                      # check every page, update the state
-    python scripts/page_watch.py --report watch.md    # also write the report
-    python scripts/page_watch.py --no-save            # report only
+    python -m scripts.sources.watch                      # check every page, update the state
+    python -m scripts.sources.watch --report watch.md    # also write the report
+    python -m scripts.sources.watch --no-save            # report only
 """
 
 from __future__ import annotations
@@ -26,18 +26,14 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from dataclasses import dataclass, field
 from html import unescape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+from endofmodel.registry import derived_aliases, normalize
+from scripts.common import DATA_DIR, STATE_DIR, http_get
 
-from endofmodel.registry import derived_aliases, normalize  # noqa: E402
-
-STATE = ROOT / ".github" / "page-watch.json"
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
+STATE = STATE_DIR / "page-watch.json"
 
 # (provider, page people read, URL fetched). The fetched URL is the same page as Markdown where
 # the site offers it: smaller, and no scripts.
@@ -106,7 +102,7 @@ PAGES = [
 # Providers with a data file but no page of their own in PAGES, and why. Every other data file
 # must have at least one page above (tests/test_page_watch.py checks this).
 COVERED_ELSEWHERE = {
-    "openrouter": "synced from OpenRouter's public model API (scripts/sync_openrouter.py)",
+    "openrouter": "synced from OpenRouter's public model API (scripts/sync/openrouter.py)",
     "microsoft": "Microsoft's own models (Phi, MAI) retire through Azure Foundry: the azure pages",
 }
 
@@ -172,9 +168,7 @@ def known_ids(data_dir: Path = DATA_DIR) -> set:
 
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "endofmodel-page-watch"})
-    with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (https URLs above)
-        return resp.read().decode("utf-8", errors="replace")
+    return http_get(url)[0]
 
 
 @dataclass

@@ -1,10 +1,6 @@
 import json
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-
-import verify_data as v  # noqa: E402
+from scripts.checks import verify as v
 
 PAGE = """# Deprecations
 

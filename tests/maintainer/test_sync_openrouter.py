@@ -1,18 +1,10 @@
-import importlib.util
 import json
-import sys
 from datetime import date
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location(
-    "sync_openrouter", ROOT / "scripts/sync_openrouter.py"
-)
-sync_mod = importlib.util.module_from_spec(_spec)
-sys.modules["sync_openrouter"] = sync_mod  # dataclasses need the module registered
-_spec.loader.exec_module(sync_mod)
+from scripts.common import ROOT
+from scripts.sync import openrouter as sync_mod
 
 TODAY = date(2026, 6, 1)
 

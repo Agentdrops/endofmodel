@@ -3,7 +3,7 @@
 Run it when dates or the CLI output change, from the repo root:
 
     pip install rich                      # anywhere; only this script needs it
-    python scripts/readme/render_images.py . docs/assets
+    python scripts/docs/render_images.py . docs/assets
 
 It runs the repo's .venv (with endofmodel and openai installed), colours the output and
 exports it with rich. Notice URLs are shortened to [...]. banner.svg and how-it-works.svg

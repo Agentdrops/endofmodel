@@ -27,8 +27,8 @@ Changelog pages written as prose (Fireworks, Perplexity, xAI, DeepSeek) are not 
 
 Usage::
 
-    python scripts/sync_pages.py --dry-run             # show what would change
-    python scripts/sync_pages.py --report pages-sync.md --github-output
+    python -m scripts.sync.pages --dry-run             # show what would change
+    python -m scripts.sync.pages --report pages-sync.md --github-output
 """
 
 from __future__ import annotations
@@ -41,16 +41,11 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+from endofmodel.platforms import bedrock_id, vertex_id
+from scripts.common import DATA_DIR
+from scripts.sources.tables import records
+from scripts.sources.watch import fetch
 
-from page_tables import records  # noqa: E402
-from page_watch import fetch  # noqa: E402
-
-from endofmodel.platforms import bedrock_id, vertex_id  # noqa: E402
-
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
 ADD_WITHIN_DAYS = 120
 MAX_DISAGREE = 0.20
 MIN_COMPARED = 5

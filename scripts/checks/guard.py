@@ -24,9 +24,9 @@ copy of the data before the sync ran) is the caller's job.
 
 Usage::
 
-    python scripts/data_guard.py --base-dir /tmp/base-data                    # compare
-    python scripts/data_guard.py --base-dir /tmp/base-data --report guard.md  # also write it
-    python scripts/data_guard.py --base-dir /tmp/base-data --github-output    # hold=true|false
+    python -m scripts.checks.guard --base-dir /tmp/base-data                    # compare
+    python -m scripts.checks.guard --base-dir /tmp/base-data --report guard.md  # also write it
+    python -m scripts.checks.guard --base-dir /tmp/base-data --github-output    # hold=true|false
 
 Exit code 0 either way; 1 only with ``--strict`` when an update is held.
 """
@@ -40,8 +40,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
+from scripts.common import DATA_DIR
+
 NOT_DATA = {"schema.json"}
 MAX_ACTIVE_DROP = 0.10
 

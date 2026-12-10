@@ -28,10 +28,10 @@ Standard library only, so it runs anywhere without installing anything.
 
 Usage::
 
-    python scripts/sync_openrouter.py                      # fetch + write data files
-    python scripts/sync_openrouter.py --dry-run            # print the report only
-    python scripts/sync_openrouter.py --input models.json  # use a saved API response
-    python scripts/sync_openrouter.py --report report.md   # also write the report (PR body)
+    python -m scripts.sync.openrouter                      # fetch + write data files
+    python -m scripts.sync.openrouter --dry-run            # print the report only
+    python -m scripts.sync.openrouter --input models.json  # use a saved API response
+    python -m scripts.sync.openrouter --report report.md   # also write the report (PR body)
 """
 
 from __future__ import annotations
@@ -41,15 +41,15 @@ import json
 import os
 import re
 import sys
-import urllib.request
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from scripts.common import DATA_DIR, get_json
+
 API_URL = "https://openrouter.ai/api/v1/models"
 SOURCE_URL = "https://openrouter.ai/models"
-DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "endofmodel" / "data"
 
 # OpenRouter author prefix -> registry provider that is curated by hand from official pages.
 CURATED = {"openai": "openai", "anthropic": "anthropic", "google": "gemini"}
@@ -274,9 +274,7 @@ def sync_catalog(
 
 
 def fetch_models(url: str = API_URL) -> list:
-    req = urllib.request.Request(url, headers={"User-Agent": "endofmodel-registry-sync"})
-    with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 (fixed https URL)
-        return json.load(resp)["data"]
+    return get_json(url, timeout=60)["data"]
 
 
 def provider_for(prefix: str) -> str | None:

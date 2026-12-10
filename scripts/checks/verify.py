@@ -17,9 +17,9 @@ Each entry ends up as one of:
 
 It never changes data. Usage::
 
-    python scripts/verify_data.py                     # every provider
-    python scripts/verify_data.py --provider openai   # one provider
-    python scripts/verify_data.py --report verify.md --json verify.json
+    python -m scripts.checks.verify                     # every provider
+    python -m scripts.checks.verify --provider openai   # one provider
+    python -m scripts.checks.verify --report verify.md --json verify.json
 """
 
 from __future__ import annotations
@@ -28,27 +28,20 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date
 from html import unescape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+from scripts.common import DATA_DIR, http_get
+from scripts.sources.tables import parse_dates
 
-from page_tables import parse_dates  # noqa: E402
-
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
 OPENROUTER_API = "https://openrouter.ai/api/v1/models"
-UA = {"User-Agent": "endofmodel-verify"}
 _cache: dict = {}
 
 
 def _get(url: str) -> tuple[str, str]:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=40) as resp:  # noqa: S310 (official https pages)
-        return resp.read().decode("utf-8", errors="replace"), resp.headers.get("Content-Type", "")
+    return http_get(url, timeout=40)
 
 
 def fetch_page(url: str) -> str:

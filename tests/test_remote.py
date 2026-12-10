@@ -257,7 +257,8 @@ def test_cli_warns_when_data_is_old(monkeypatch, capsys):
 def test_published_registry_is_up_to_date():
     """registry/v1/ must match src/endofmodel/data/: run scripts/build_registry.py."""
     proc = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "build_registry.py"), "--check"],
+        [sys.executable, "-m", "scripts.build_registry", "--check"],
+        cwd=ROOT,
         capture_output=True,
         text=True,
     )

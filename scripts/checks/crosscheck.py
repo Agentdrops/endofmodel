@@ -10,8 +10,9 @@
 
 They are second pairs of eyes, not sources: this script **never writes model data**. It also
 remembers which providers each source lists that endofmodel doesn't track
-(``.github/providers-seen.json``), so a provider that appears for the first time is called out:
-the cue to add a data file for it (see CONTRIBUTING.md, "Adding a provider"). It reports:
+(``.github/state/providers-seen.json``), so a provider that appears for the first time is
+called out: the cue to add a data file for it (see CONTRIBUTING.md, "Adding a provider").
+It reports:
 
 * **Possibly missing**: a model the feed lists for a provider endofmodel tracks, with no
   entry in our data. Check the official page, then add it.
@@ -23,10 +24,10 @@ difference is a prompt to look, not proof of an error.
 
 Usage::
 
-    python scripts/crosscheck.py                           # fetch all three
-    python scripts/crosscheck.py --input deprecations.json # saved deprecations.info copy
-    python scripts/crosscheck.py --litellm-input l.json --modelsdev-input m.json
-    python scripts/crosscheck.py --report crosscheck.md    # also write the report
+    python -m scripts.checks.crosscheck                           # fetch all three
+    python -m scripts.checks.crosscheck --input deprecations.json # saved deprecations.info copy
+    python -m scripts.checks.crosscheck --litellm-input l.json --modelsdev-input m.json
+    python -m scripts.checks.crosscheck --report crosscheck.md    # also write the report
 """
 
 from __future__ import annotations
@@ -35,23 +36,19 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-
-from endofmodel.platforms import azure_id, bedrock_id, vertex_id  # noqa: E402
-from endofmodel.registry import Registry, normalize  # noqa: E402
+from endofmodel.platforms import azure_id, bedrock_id, vertex_id
+from endofmodel.registry import Registry, normalize
+from scripts.common import DATA_DIR, STATE_DIR, get_json
 
 FEED_URL = "https://deprecations.info/v1/deprecations.json"
 LITELLM_URL = (
     "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
 )
 MODELSDEV_URL = "https://models.dev/api.json"
-DATA_DIR = ROOT / "src" / "endofmodel" / "data"
-SEEN = ROOT / ".github" / "providers-seen.json"
+SEEN = STATE_DIR / "providers-seen.json"
 
 # deprecations.info provider name -> registry provider. Any other provider it adds later is
 # skipped (and counted in the report) until endofmodel tracks it.
@@ -244,9 +241,7 @@ class Report:
 
 
 def fetch(url: str = FEED_URL) -> list:
-    req = urllib.request.Request(url, headers={"User-Agent": "endofmodel-crosscheck"})
-    with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (https URL)
-        return json.load(resp)
+    return get_json(url)
 
 
 def load_registry(data_dir: Path = DATA_DIR) -> Registry:

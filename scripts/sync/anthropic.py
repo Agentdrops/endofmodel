@@ -21,10 +21,10 @@ Standard library only.
 
 Usage::
 
-    python scripts/sync_anthropic.py                       # fetch + write anthropic.json
-    python scripts/sync_anthropic.py --dry-run             # print the report only
-    python scripts/sync_anthropic.py --input models.json   # use a saved API response
-    python scripts/sync_anthropic.py --report report.md    # also write the report (PR body)
+    python -m scripts.sync.anthropic                       # fetch + write anthropic.json
+    python -m scripts.sync.anthropic --dry-run             # print the report only
+    python -m scripts.sync.anthropic --input models.json   # use a saved API response
+    python -m scripts.sync.anthropic --report report.md    # also write the report (PR body)
 """
 
 from __future__ import annotations
@@ -38,6 +38,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+
+from scripts.common import get_json
 
 API_URL = "https://api.anthropic.com/v1/models"
 API_VERSION = "2023-06-01"
@@ -96,16 +98,10 @@ def fetch_models(api_key: str, url: str = API_URL) -> list:
         query.append(("limit", "1000"))
         if after:
             query.append(("after_id", after))
-        req = urllib.request.Request(
+        page = get_json(
             f"{url}?{urllib.parse.urlencode(query)}",
-            headers={
-                "x-api-key": api_key,
-                "anthropic-version": API_VERSION,
-                "User-Agent": "endofmodel-sync",
-            },
+            headers={"x-api-key": api_key, "anthropic-version": API_VERSION},
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (https URL)
-            page = json.load(resp)
         models += page.get("data", [])
         if not page.get("has_more") or not page.get("last_id"):
             return models

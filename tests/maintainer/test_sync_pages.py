@@ -1,26 +1,12 @@
 """Syncing retirement dates from official deprecation pages (no API keys)."""
 
 import copy
-import importlib.util
 import json
-import sys
 from datetime import date
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-
-
-def _load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / f"scripts/{name}.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
-
-
-page_tables = _load("page_tables")
-sync_pages = _load("sync_pages")
+from scripts.sources import tables as page_tables
+from scripts.sources import watch as page_watch
+from scripts.sync import pages as sync_pages
 
 TODAY = date(2026, 12, 10)
 URL = "https://example.test/deprecations"
@@ -297,5 +283,5 @@ def test_sync_writes_files_and_never_breaks_on_a_failed_page(tmp_path):
 
 
 def test_every_write_page_is_also_watched():
-    watched = {url for _, url, _ in _load("page_watch").PAGES}
+    watched = {url for _, url, _ in page_watch.PAGES}
     assert set(sync_pages.WRITE) <= watched
