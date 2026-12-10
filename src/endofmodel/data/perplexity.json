@@ -54,6 +54,46 @@
       "retires_on": "2025-12-15",
       "replacement": "sonar-reasoning-pro",
       "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "ids": [
+        "anthropic/claude-opus-4-5",
+        "anthropic/claude-sonnet-4-5"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-22",
+      "replacement": null,
+      "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
+    },
+    {
+      "ids": [
+        "openai/gpt-5",
+        "openai/gpt-5-mini",
+        "openai/gpt-5-nano"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-11",
+      "replacement": null,
+      "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
+    },
+    {
+      "ids": [
+        "google/gemini-2.5-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-03-20",
+      "replacement": null,
+      "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (March 2026 entry)."
+    },
+    {
+      "ids": [
+        "google/gemini-2.5-pro",
+        "google/gemini-3-pro-preview"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-04-01",
+      "replacement": null,
+      "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (March 2026 entry)."
     }
   ]
 }

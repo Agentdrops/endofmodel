@@ -782,6 +782,36 @@
       "retires_on": "2026-10-21",
       "replacement": null,
       "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+      "ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-02-28",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/haiku-4-5",
+      "notes": "Date from the model card (\"Retirement Date: February 28, 2027\"); the partner-models deprecations page doesn't list it."
+    },
+    {
+      "ids": [
+        "virtual-try-on-001"
+      ],
+      "deprecated_on": "2026-09-14",
+      "retires_on": "2027-03-15",
+      "replacement": null,
+      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/vto/virtual-try-on-001",
+      "notes": "Date from the model card. Google says the listed retirement date is for support in the Gemini platform and the model may stay available on the Gemini API."
+    },
+    {
+      "ids": [
+        "gemini-omni-flash-preview"
+      ],
+      "deprecated_on": "2026-11-06",
+      "retires_on": null,
+      "replacement": "gemini-omni-1.2-flash",
+      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/omni-flash-preview"
     }
   ]
 }

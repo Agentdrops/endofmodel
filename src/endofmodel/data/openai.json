@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "openai",
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-10",
   "source_url": "https://developers.openai.com/api/docs/deprecations",
   "models": [
     {

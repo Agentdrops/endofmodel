@@ -87,12 +87,14 @@
     },
     {
       "ids": [
-        "mistral-saba-2502"
+        "mistral-saba-2502",
+        "mistral-saba-latest"
       ],
       "deprecated_on": "2025-06-10",
       "retires_on": "2025-09-30",
       "replacement": "mistral-small-2603",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the mistral-saba-latest alias with mistral-saba-2502, retiring 2025-09-30."
     },
     {
       "ids": [
@@ -213,12 +215,14 @@
     },
     {
       "ids": [
-        "labs-devstral-small-2512"
+        "labs-devstral-small-2512",
+        "devstral-small-latest"
       ],
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-03-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the devstral-small-latest alias with labs-devstral-small-2512, retiring 2026-03-31."
     },
     {
       "ids": [
@@ -267,12 +271,14 @@
     },
     {
       "ids": [
-        "pixtral-large-2411"
+        "pixtral-large-2411",
+        "pixtral-large-latest"
       ],
       "deprecated_on": "2026-02-27",
       "retires_on": "2026-05-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the pixtral-large-latest alias with pixtral-large-2411, retiring 2026-05-31."
     },
     {
       "ids": [
@@ -303,30 +309,37 @@
     },
     {
       "ids": [
-        "devstral-2512"
+        "devstral-2512",
+        "devstral-latest",
+        "devstral-medium-latest"
       ],
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the devstral-latest alias with devstral-2512, retiring 2026-07-31. Mistral lists the devstral-medium-latest alias with devstral-2512, retiring 2026-07-31."
     },
     {
       "ids": [
-        "magistral-medium-2509"
+        "magistral-medium-2509",
+        "magistral-medium-latest"
       ],
       "deprecated_on": "2026-05-22",
       "retires_on": "2026-07-31",
       "replacement": "mistral-medium-3-5",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the magistral-medium-latest alias with magistral-medium-2509, retiring 2026-07-31."
     },
     {
       "ids": [
-        "magistral-small-2509"
+        "magistral-small-2509",
+        "magistral-small-latest"
       ],
       "deprecated_on": "2026-04-30",
       "retires_on": "2026-07-31",
       "replacement": "mistral-small-2603",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the magistral-small-latest alias with magistral-small-2509, retiring 2026-07-31."
     },
     {
       "ids": [
@@ -415,30 +428,36 @@
     },
     {
       "ids": [
-        "mistral-medium-3-5"
+        "mistral-medium-3-5",
+        "mistral-medium-latest"
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": "mistral-large-4-0",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the mistral-medium-latest alias with mistral-medium-3-5, retiring 2027-04-30."
     },
     {
       "ids": [
-        "voxtral-mini-2602"
+        "voxtral-mini-2602",
+        "voxtral-mini-latest"
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": "voxtral-mini-transcribe-3-0",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the voxtral-mini-latest alias with voxtral-mini-2602, retiring 2027-04-30."
     },
     {
       "ids": [
-        "voxtral-mini-transcribe-realtime-2602"
+        "voxtral-mini-transcribe-realtime-2602",
+        "voxtral-mini-realtime-latest"
       ],
       "deprecated_on": "2026-10-31",
       "retires_on": "2027-04-30",
       "replacement": "voxtral-mini-transcribe-realtime-3-0",
-      "notice_url": "https://docs.mistral.ai/models"
+      "notice_url": "https://docs.mistral.ai/models",
+      "notes": "Mistral lists the voxtral-mini-realtime-latest alias with voxtral-mini-transcribe-realtime-2602, retiring 2027-04-30."
     },
     {
       "ids": [

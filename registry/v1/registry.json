@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.0705c0e1",
+ "data_version": "2026-12-10.18f7d0ca",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -86,7 +86,7 @@
   },
   {
    "provider": "anthropic",
-   "snapshot_date": "2026-12-09",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
    "id_pattern": "claude-(?=[a-z0-9.-]*\\d)[a-z0-9]+(?:[-.][a-z0-9]+)*",
    "active": [
@@ -3658,6 +3658,39 @@
      "replacement": "transcribe-2-pro",
      "redirects_to": "transcribe-2-pro",
      "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+    },
+    {
+     "ids": [
+      "s2.1-pro-free",
+      "fish-audio/s2.1-pro-free"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "s3-pro-free",
+     "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+     "notes": "Replaced by s3-pro-free, the free tier of S3 Pro; no date given."
+    },
+    {
+     "ids": [
+      "speech-1.6",
+      "fish-audio/speech-1.6"
+     ],
+     "deprecated_on": "2026-02-28",
+     "retires_on": null,
+     "replacement": null,
+     "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+     "notes": "Fish Speech v1.6 deprecated on February 28, 2026; no retirement date given."
+    },
+    {
+     "ids": [
+      "speech-1.5",
+      "fish-audio/speech-1.5"
+     ],
+     "deprecated_on": "2026-02-28",
+     "retires_on": null,
+     "replacement": null,
+     "notice_url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+     "notes": "Fish Speech v1.5 deprecated on February 28, 2026; no retirement date given."
     }
    ]
   },
@@ -4399,7 +4432,8 @@
      "deprecated_on": "2025-03-17",
      "retires_on": "2025-03-24",
      "replacement": "deepseek-r1-distill-llama-70b",
-     "notice_url": "https://console.groq.com/docs/deprecations"
+     "notice_url": "https://console.groq.com/docs/deprecations",
+     "notes": "Groq's page lists it twice: shutdown 03/24/25 in the March 24 notice and 04/14/25 in the April 14 table. The earlier date is used."
     },
     {
      "ids": [
@@ -4887,12 +4921,14 @@
     },
     {
      "ids": [
-      "mistral-saba-2502"
+      "mistral-saba-2502",
+      "mistral-saba-latest"
      ],
      "deprecated_on": "2025-06-10",
      "retires_on": "2025-09-30",
      "replacement": "mistral-small-2603",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the mistral-saba-latest alias with mistral-saba-2502, retiring 2025-09-30."
     },
     {
      "ids": [
@@ -5013,12 +5049,14 @@
     },
     {
      "ids": [
-      "labs-devstral-small-2512"
+      "labs-devstral-small-2512",
+      "devstral-small-latest"
      ],
      "deprecated_on": "2026-02-27",
      "retires_on": "2026-03-31",
      "replacement": "mistral-medium-3-5",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the devstral-small-latest alias with labs-devstral-small-2512, retiring 2026-03-31."
     },
     {
      "ids": [
@@ -5067,12 +5105,14 @@
     },
     {
      "ids": [
-      "pixtral-large-2411"
+      "pixtral-large-2411",
+      "pixtral-large-latest"
      ],
      "deprecated_on": "2026-02-27",
      "retires_on": "2026-05-31",
      "replacement": "mistral-medium-3-5",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the pixtral-large-latest alias with pixtral-large-2411, retiring 2026-05-31."
     },
     {
      "ids": [
@@ -5103,30 +5143,37 @@
     },
     {
      "ids": [
-      "devstral-2512"
+      "devstral-2512",
+      "devstral-latest",
+      "devstral-medium-latest"
      ],
      "deprecated_on": "2026-05-22",
      "retires_on": "2026-07-31",
      "replacement": "mistral-medium-3-5",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the devstral-latest alias with devstral-2512, retiring 2026-07-31. Mistral lists the devstral-medium-latest alias with devstral-2512, retiring 2026-07-31."
     },
     {
      "ids": [
-      "magistral-medium-2509"
+      "magistral-medium-2509",
+      "magistral-medium-latest"
      ],
      "deprecated_on": "2026-05-22",
      "retires_on": "2026-07-31",
      "replacement": "mistral-medium-3-5",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the magistral-medium-latest alias with magistral-medium-2509, retiring 2026-07-31."
     },
     {
      "ids": [
-      "magistral-small-2509"
+      "magistral-small-2509",
+      "magistral-small-latest"
      ],
      "deprecated_on": "2026-04-30",
      "retires_on": "2026-07-31",
      "replacement": "mistral-small-2603",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the magistral-small-latest alias with magistral-small-2509, retiring 2026-07-31."
     },
     {
      "ids": [
@@ -5215,30 +5262,36 @@
     },
     {
      "ids": [
-      "mistral-medium-3-5"
+      "mistral-medium-3-5",
+      "mistral-medium-latest"
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
      "replacement": "mistral-large-4-0",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the mistral-medium-latest alias with mistral-medium-3-5, retiring 2027-04-30."
     },
     {
      "ids": [
-      "voxtral-mini-2602"
+      "voxtral-mini-2602",
+      "voxtral-mini-latest"
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
      "replacement": "voxtral-mini-transcribe-3-0",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the voxtral-mini-latest alias with voxtral-mini-2602, retiring 2027-04-30."
     },
     {
      "ids": [
-      "voxtral-mini-transcribe-realtime-2602"
+      "voxtral-mini-transcribe-realtime-2602",
+      "voxtral-mini-realtime-latest"
      ],
      "deprecated_on": "2026-10-31",
      "retires_on": "2027-04-30",
      "replacement": "voxtral-mini-transcribe-realtime-3-0",
-     "notice_url": "https://docs.mistral.ai/models"
+     "notice_url": "https://docs.mistral.ai/models",
+     "notes": "Mistral lists the voxtral-mini-realtime-latest alias with voxtral-mini-transcribe-realtime-2602, retiring 2027-04-30."
     },
     {
      "ids": [
@@ -5513,7 +5566,7 @@
   },
   {
    "provider": "openai",
-   "snapshot_date": "2026-12-02",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://developers.openai.com/api/docs/deprecations",
    "models": [
     {
@@ -7606,6 +7659,46 @@
      "retires_on": "2025-12-15",
      "replacement": "sonar-reasoning-pro",
      "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+     "ids": [
+      "anthropic/claude-opus-4-5",
+      "anthropic/claude-sonnet-4-5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-01-22",
+     "replacement": null,
+     "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
+    },
+    {
+     "ids": [
+      "openai/gpt-5",
+      "openai/gpt-5-mini",
+      "openai/gpt-5-nano"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-11",
+     "replacement": null,
+     "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
+    },
+    {
+     "ids": [
+      "google/gemini-2.5-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-03-20",
+     "replacement": null,
+     "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (March 2026 entry)."
+    },
+    {
+     "ids": [
+      "google/gemini-2.5-pro",
+      "google/gemini-3-pro-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-04-01",
+     "replacement": null,
+     "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (March 2026 entry)."
     }
    ]
   },
@@ -10546,6 +10639,207 @@
      "replacement": "solar-pro-4",
      "notice_url": "https://console.upstage.ai/docs/models/history",
      "notes": "Upstage lists it as deprecated with no date."
+    },
+    {
+     "ids": [
+      "document-parse-260630"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-02",
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-260128"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-12",
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-251217"
+     ],
+     "deprecated_on": "2026-07-31",
+     "retires_on": null,
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-250618"
+     ],
+     "deprecated_on": "2026-02-26",
+     "retires_on": null,
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-250508",
+      "document-parse-250404"
+     ],
+     "deprecated_on": "2025-09-05",
+     "retires_on": null,
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-250116"
+     ],
+     "deprecated_on": "2025-05-15",
+     "retires_on": null,
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-parse-240910",
+      "layout-analysis-0.3.1",
+      "layout-analysis-0.3.0",
+      "layout-analysis-0.2.1",
+      "layout-analysis-0.2.0",
+      "layout-analyzer-0.1.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "document-parse",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "information-extract-260904"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-14",
+     "replacement": "information-extract",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "information-extract-260610",
+      "information-extract-260304"
+     ],
+     "deprecated_on": "2026-10-06",
+     "retires_on": null,
+     "replacement": "information-extract",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "information-extract-260114"
+     ],
+     "deprecated_on": "2026-06-16",
+     "retires_on": null,
+     "replacement": "information-extract",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "information-extract-250930",
+      "information-extract-250804"
+     ],
+     "deprecated_on": "2026-02-18",
+     "retires_on": null,
+     "replacement": "information-extract",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "information-extract-250630",
+      "information-extract-250529"
+     ],
+     "deprecated_on": "2025-09-05",
+     "retires_on": null,
+     "replacement": "information-extract",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-classify-260904"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-14",
+     "replacement": "document-classify",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-classify-260304",
+      "document-classify-260114"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "document-classify",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "document-classify-250830"
+     ],
+     "deprecated_on": "2026-02-26",
+     "retires_on": null,
+     "replacement": "document-classify",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "air-waybill-extraction-250415",
+      "air-waybill-extraction-4.1.6",
+      "bill-of-lading-and-shipping-request-extraction-250415",
+      "bill-of-lading-and-shipping-request-extraction-4.1.6",
+      "commercial-invoice-and-packing-list-extraction-250415",
+      "commercial-invoice-and-packing-list-extraction-4.1.6",
+      "kr-export-declaration-certificate-extraction-250415",
+      "kr-export-declaration-certificate-extraction-4.1.6",
+      "receipt-extraction-3.2.0",
+      "receipt-extractor-1.0.0"
+     ],
+     "deprecated_on": "2026-05-06",
+     "retires_on": null,
+     "replacement": null,
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "ocr-260630"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-02",
+     "replacement": "ocr",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "ocr-250904"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-12",
+     "replacement": "ocr",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "ocr-2.2.1"
+     ],
+     "deprecated_on": "2025-10-13",
+     "retires_on": null,
+     "replacement": "ocr",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
+    },
+    {
+     "ids": [
+      "ocr-2.1.1",
+      "ocr-2.1.0",
+      "ocr-1.0.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": null,
+     "replacement": "ocr",
+     "notice_url": "https://console.upstage.ai/docs/models/history"
     }
    ]
   },
@@ -11332,6 +11626,36 @@
      "retires_on": "2026-10-21",
      "replacement": null,
      "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "claude-haiku-4-5",
+      "claude-haiku-4-5-20251001"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-02-28",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/haiku-4-5",
+     "notes": "Date from the model card (\"Retirement Date: February 28, 2027\"); the partner-models deprecations page doesn't list it."
+    },
+    {
+     "ids": [
+      "virtual-try-on-001"
+     ],
+     "deprecated_on": "2026-09-14",
+     "retires_on": "2027-03-15",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/vto/virtual-try-on-001",
+     "notes": "Date from the model card. Google says the listed retirement date is for support in the Gemini platform and the model may stay available on the Gemini API."
+    },
+    {
+     "ids": [
+      "gemini-omni-flash-preview"
+     ],
+     "deprecated_on": "2026-11-06",
+     "retires_on": null,
+     "replacement": "gemini-omni-1.2-flash",
+     "notice_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/omni-flash-preview"
     }
    ]
   },
@@ -11476,7 +11800,7 @@
   },
   {
    "provider": "zai",
-   "snapshot_date": "2026-12-02",
+   "snapshot_date": "2026-12-10",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {

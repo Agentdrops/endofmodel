@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "anthropic",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
   "id_pattern": "claude-(?=[a-z0-9.-]*\\d)[a-z0-9]+(?:[-.][a-z0-9]+)*",
   "active": [
