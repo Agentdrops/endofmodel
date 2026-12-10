@@ -296,6 +296,24 @@ def test_openrouter_catalog_refuses_a_mass_disappearance(tmp_path):
     assert "HOLD" in report.to_markdown(TODAY)
 
 
+def test_refused_openrouter_response_writes_nothing_and_holds(tmp_path, monkeypatch):
+    active = [f"vendor/m{i}" for i in range(100)]
+    d = _or_dir(tmp_path, active)
+    before = {p.name: p.read_text() for p in d.glob("*.json")}
+    # A truncated response: one model left, but with an expiry date for a new provider.
+    api = [{"id": "vendor/m1", "expiration_date": "2027-01-01"}]
+    report = sync_openrouter.sync(api, d, TODAY)
+    assert report.catalog_blocked and report.files == []
+    assert {p.name: p.read_text() for p in d.glob("*.json")} == before  # no file touched
+
+    raw = tmp_path / "api.json"
+    raw.write_text(json.dumps({"data": api}))
+    out = tmp_path / "gh-output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    sync_openrouter.main(["--input", str(raw), "--data-dir", str(d), "--github-output"])
+    assert out.read_text() == "hold=true\n"
+
+
 def test_openrouter_sync_never_writes_hand_curated_files(tmp_path):
     d = _or_dir(tmp_path, ["vendor/m0"])
     curated = {

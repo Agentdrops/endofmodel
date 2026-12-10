@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -189,6 +190,22 @@ def base_id(openrouter_id: str) -> str:
     return openrouter_id.strip().lower().split(":", 1)[0]
 
 
+def catalog_block(models: list, data_dir: Path) -> str | None:
+    """Why this API response can't be trusted (too many models vanished at once), or None."""
+    doc = load(OPENROUTER, data_dir) or {}
+    old = set(doc.get("active", []))
+    new = {base_id(m["id"]) for m in models if m.get("id")}
+    vanished = old - new
+    if old and len(vanished) > max(5, MAX_VANISHED_SHARE * len(old)):
+        return (
+            f"{len(vanished)} of {len(old)} models vanished from OpenRouter's list in one "
+            "sync. That is more likely a broken API response than real retirements, so "
+            "nothing from this OpenRouter sync was applied. Check "
+            "https://openrouter.ai/models and re-run."
+        )
+    return None
+
+
 def sync_catalog(
     models: list, data_dir: Path, today: date, report: Report, write: bool = True
 ) -> None:
@@ -207,12 +224,9 @@ def sync_catalog(
     before = doc.get("active", [])
     old, new = set(before), set(listed)
     vanished = sorted(old - new)
-    if old and len(vanished) > max(5, MAX_VANISHED_SHARE * len(old)):
-        report.catalog_blocked = (
-            f"{len(vanished)} of {len(old)} models vanished from OpenRouter's list in one "
-            "sync. That is more likely a broken API response than real retirements, so the "
-            "list was left unchanged. Check https://openrouter.ai/models and re-run."
-        )
+    blocked = catalog_block(models, data_dir)
+    if blocked:
+        report.catalog_blocked = blocked
         return
     report.catalog_added = sorted(new - old)
     report.catalog_removed = vanished
@@ -444,6 +458,11 @@ def sync(
 ) -> Report:
     today = today or date.today()
     report = Report()
+    # A response that looks broken must not change any file, not just the model list.
+    blocked = catalog_block(models, data_dir)
+    if blocked:
+        report.catalog_blocked = blocked
+        return report
     found = collect(models)
     _check_curated(found, data_dir, report)
 
@@ -479,6 +498,11 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--report", type=Path, help="write the markdown report here")
     ap.add_argument("--dry-run", action="store_true", help="don't write data files")
+    ap.add_argument(
+        "--github-output",
+        action="store_true",
+        help="write hold=true|false to $GITHUB_OUTPUT (true when the response was refused)",
+    )
     args = ap.parse_args(argv)
 
     if args.input:
@@ -492,6 +516,11 @@ def main(argv: list | None = None) -> int:
     if args.report:
         args.report.write_text(md, encoding="utf-8")
     print(md)
+    if report.catalog_blocked:
+        print(f"::warning title=OpenRouter sync held::{report.catalog_blocked}")
+    if args.github_output and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"hold={'true' if report.catalog_blocked else 'false'}\n")
     return 0
 
 
