@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-10.75e9b9dc",
+ "data_version": "2026-12-10.1e5473e1",
  "snapshot_date": "2026-12-10",
  "providers": [
   {
@@ -4210,6 +4210,37 @@
    "models": [
     {
      "ids": [
+      "ling-1t",
+      "ring-1t"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-06-15",
+     "replacement": "Ling-3.1-flash",
+     "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+     "ids": [
+      "ling-2.5-1t",
+      "ring-2.5-1t"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-09-30",
+     "replacement": "Ling-3.1-flash",
+     "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+     "ids": [
+      "ling-2.6-1t",
+      "ring-2.6-1t",
+      "ling-2.6-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-11-15",
+     "replacement": "Ling-3.1-flash",
+     "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+     "ids": [
       "ling-3.0-flash-vl",
       "inclusionai/ling-3.0-flash-vl"
      ],
@@ -6355,6 +6386,15 @@
     },
     {
      "ids": [
+      "r1-1776"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2025-08-01",
+     "replacement": "sonar-reasoning-pro",
+     "notice_url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+     "ids": [
       "sonar-reasoning"
      ],
      "deprecated_on": null,
@@ -6399,6 +6439,15 @@
      "deprecated_on": null,
      "retires_on": "2026-01-30",
      "replacement": null,
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "gte-rerank"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-05-30",
+     "replacement": "qwen3-rerank",
      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -6549,11 +6598,48 @@
     },
     {
      "ids": [
+      "codeqwen1.5-7b-chat",
+      "nlp-rag-rewrite-one"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-10",
+     "replacement": "qwen3.7-plus",
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "gummy-realtime-v1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-10",
+     "replacement": null,
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "sensevoice-v1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-10-10",
+     "replacement": "fun-asr",
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
       "qwen4-max-preview"
      ],
      "deprecated_on": null,
      "retires_on": "2026-11-25",
      "replacement": "qwen4-max",
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "decision-model-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-14",
+     "replacement": null,
      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -6622,6 +6708,17 @@
      "deprecated_on": "2026-11-30",
      "retires_on": "2027-03-01",
      "replacement": "qwen-audio-3.1-tts-flash",
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "facechain-facedetect",
+      "shoemodel-v1",
+      "virtualmodel-v2"
+     ],
+     "deprecated_on": "2026-11-30",
+     "retires_on": "2027-03-01",
+     "replacement": "qwen-image-3.0",
      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -6818,12 +6915,32 @@
     },
     {
      "ids": [
+      "text-embedding-async-v1",
+      "text-embedding-async-v2"
+     ],
+     "deprecated_on": "2026-11-30",
+     "retires_on": "2027-03-01",
+     "replacement": null,
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
       "text-embedding-v1",
       "text-embedding-v2"
      ],
      "deprecated_on": "2026-11-30",
      "retires_on": "2027-03-01",
      "replacement": "qwen3.7-text-embedding",
+     "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    },
+    {
+     "ids": [
+      "video-style-transform",
+      "videoretalk"
+     ],
+     "deprecated_on": "2026-11-30",
+     "retires_on": "2027-03-01",
+     "replacement": "wan3.0-video",
      "notice_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
     },
     {
@@ -9316,6 +9433,150 @@
      "retires_on": "2027-04-01",
      "replacement": null,
      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+    },
+    {
+     "ids": [
+      "deepseek-ocr-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "deepseek-r1-0528-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "deepseek-v3.1-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "deepseek-v3.2-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "glm-4.7-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "glm-5-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "gpt-oss-20b-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "kimi-k2-thinking-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "llama-3.3-70b-instruct-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "minimax-m2-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "multilingual-e5-large-instruct-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "multilingual-e5-small-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "qwen3-235b-a22b-instruct-2507-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "qwen3-coder-480b-a35b-instruct-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "qwen3-next-80b-a3b-instruct-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
+    },
+    {
+     "ids": [
+      "qwen3-next-80b-a3b-thinking-maas"
+     ],
+     "deprecated_on": "2026-07-21",
+     "retires_on": "2026-10-21",
+     "replacement": null,
+     "notice_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models"
     }
    ]
   },

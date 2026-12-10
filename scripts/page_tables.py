@@ -212,10 +212,34 @@ def _column(headers, pattern, exclude=()):
     return None
 
 
+_HEADING = re.compile(r"(?im)^(#{1,6})[ \t]+(.*)$|<h([1-6])[^>]*>(.*?)</h\3>")
+_TUNING = re.compile(r"(?i)fine[- ]?tun|training")
+
+
+def drop_tuning_sections(text: str) -> str:
+    """Remove fine-tuning sections: a "Fine-tuning" or "Training" heading and everything
+    under it, up to the next heading of the same or a higher level. Their tables date when
+    a model stops being a fine-tuning base (Together's "Deprecation history > Fine-tuning"),
+    not when it stops serving requests."""
+    out, cut_level, pos = [], None, 0
+    for m in _HEADING.finditer(text):
+        level = len(m[1]) if m[1] else int(m[3])
+        title = re.sub(r"<[^>]+>", "", m[2] if m[1] else m[4])
+        if cut_level is not None and level > cut_level:
+            continue  # a subsection of the dropped section
+        if cut_level is None:
+            out.append(text[pos : m.start()])
+        cut_level = level if _TUNING.search(title) else None
+        pos = m.start()
+    if cut_level is None:
+        out.append(text[pos:])
+    return "".join(out)
+
+
 def records(text: str, join_version: bool = False) -> list:
     """Rows with a model column and a retirement or deprecation date column, as Records."""
     out = []
-    for headers, rows in tables(text):
+    for headers, rows in tables(drop_tuning_sections(text)):
         if any("training" in h.lower() for h in headers):
             continue  # fine-tuning schedules, not the model's own
         model = next((h for h in headers if _API_ID.match(h.strip())), None) or next(

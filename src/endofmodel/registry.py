@@ -227,7 +227,9 @@ class Registry:
                 return p
         return None
 
-    def lookup(self, model: str, provider: str | None = None) -> Entry | None:
+    def lookup(
+        self, model: str, provider: str | None = None, today: date | None = None
+    ) -> Entry | None:
         name, hint = normalize(model)
         provider = _PROVIDER_ALIASES.get((provider or hint or "").lower(), provider or hint)
         full = _openrouter_id(model)
@@ -257,6 +259,11 @@ class Registry:
             # Two hosts with different schedules for the same ID (Groq and Together both
             # serve meta-llama/llama-guard-4-12b): with no provider given, it's ambiguous.
             if len({(h.deprecated_on, h.retires_on) for h in hits}) > 1:
+                # Unless every host has already shut it down: then it's retired either
+                # way, since the last of those days.
+                today = today or date.today()
+                if all(h.retires_on and h.retires_on <= today for h in hits):
+                    return max(hits, key=lambda h: h.retires_on)
                 return None
             return hits[0]
         # "openai/gpt-5-image" with no provider given: only OpenRouter may know it.

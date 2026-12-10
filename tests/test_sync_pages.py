@@ -101,6 +101,50 @@ def test_feature_rows_active_rows_and_training_tables_are_skipped():
     assert page_tables.records(training + "| `gpt-x` | 2026-01-01 | 2026-02-01 |\n") == []
 
 
+TOGETHER_PAGE = """
+## Deprecation history
+
+### Inference
+
+| Removal date | Model | Supported by on-demand dedicated endpoints |
+| --- | --- | --- |
+| 2026-07-29 | `org/served-model-1` | Yes |
+
+### Fine-tuning
+
+The models below can no longer be fine-tuned.
+
+| Removal date | Model | Suggested replacement |
+| --- | --- | --- |
+| 2026-07-29 | `org/tunable-base-1` | `org/tunable-base-2` |
+
+#### Older fine-tuning bases
+
+| Removal date | Model | Suggested replacement |
+| --- | --- | --- |
+| 2025-01-01 | `org/tunable-base-0` | |
+
+## Recommended actions
+
+| Removal date | Model | Replacement |
+| --- | --- | --- |
+| 2026-08-01 | `org/served-model-2` | |
+"""
+
+
+def test_fine_tuning_sections_are_skipped():
+    # Together's fine-tuning table has ordinary headers: only its heading says what it is.
+    recs = page_tables.records(TOGETHER_PAGE)
+    assert [r.ids for r in recs] == [["org/served-model-1"], ["org/served-model-2"]]
+    html = (
+        "<h2>Inference</h2><table><tr><th>Model</th><th>Removal date</th></tr>"
+        "<tr><td>org/a-1</td><td>2026-01-01</td></tr></table>"
+        "<h2>Fine-tuning</h2><table><tr><th>Model</th><th>Removal date</th></tr>"
+        "<tr><td>org/b-1</td><td>2026-01-01</td></tr></table>"
+    )
+    assert [r.ids for r in page_tables.records(html)] == [["org/a-1"]]
+
+
 def test_sync_adds_new_models_updates_dates_and_never_deletes():
     data = doc(
         [

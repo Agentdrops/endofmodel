@@ -130,7 +130,7 @@ def check(model: str, provider: str | None = None, *, today: date | None = None)
     if azure is not None:
         return _check_platform(model, AZURE, *azure, today)
     registry = get_registry()
-    entry = registry.lookup(model, provider)
+    entry = registry.lookup(model, provider, today)
     if entry is None:
         unknown_in = registry.unlisted_provider(model, provider, today)
         if unknown_in:
