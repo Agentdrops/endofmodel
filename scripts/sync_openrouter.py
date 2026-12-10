@@ -219,6 +219,12 @@ def sync_catalog(
             }
         )
     if listed == before:
+        if doc.get("snapshot_date") != today.isoformat():
+            doc["snapshot_date"] = today.isoformat()
+            if path.name not in report.files:
+                report.files.append(path.name)
+            if write:
+                path.write_text(dump(doc), encoding="utf-8")
         return
     doc["active"] = listed
     doc["models"].sort(key=_sort_key)
