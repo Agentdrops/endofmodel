@@ -73,17 +73,27 @@ def fetch_page(url: str) -> str:
     return text
 
 
+class Row(str):
+    """A block that is one row of a table with a column per field (model, dates, ...): the
+    unit that holds one model's dates. Two-cell rows are left out: they are key/value cards
+    ("| Model ID | claude-3-opus |"), whose dates sit on other rows of the same card."""
+
+
+def _row(text: str, cells: int) -> str:
+    return Row(text) if cells >= 3 else text
+
+
 def blocks(text: str) -> list:
     """The page cut into units that belong together: table rows, list items, paragraphs."""
     text = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", text)
     out = []
     for tr in re.findall(r"(?is)<tr.*?</tr>", text):
-        out.append(_plain(tr))
+        out.append(_row(_plain(tr), len(re.findall(r"(?i)<t[dh][\s>]", tr))))
     for li in re.findall(r"(?is)<li.*?</li>", text):
         out.append(_plain(li))
     # Google's {% table %}: one block per row.
     for table in re.findall(r"(?s)\{% table %\}(.*?)\{% /table %\}", text):
-        out += [_plain(g) for g in re.split(r"\n\s*---\s*\n", table)]
+        out += [Row(_plain(g)) for g in re.split(r"\n\s*---\s*\n", table)]
     # AWS key/value lists: one block per model bullet, region lines kept with it.
     for b in re.split(r"\n(?=- \*\*)", text):
         if "**Model ID:**" in b:
@@ -91,7 +101,12 @@ def blocks(text: str) -> list:
     plain = _plain(text, keep_lines=True)
     for line in plain.splitlines():
         if line.strip():
-            out.append(line)
+            if line.lstrip().startswith("|"):
+                out.append(
+                    _row(line, sum(1 for c in line.strip().strip("|").split("|") if c.strip()))
+                )
+            else:
+                out.append(line)
     # Changelog entries: a bold date line, then the entry, up to the next bold date.
     for entry in re.split(r"\n(?=\*\*20\d\d-\d\d-\d\d\*\*\s*\n)", text):
         if re.match(r"\*\*20\d\d-\d\d-\d\d\*\*", entry.strip()):
@@ -154,6 +169,16 @@ class Result:
     detail: str = ""
 
 
+# A model ID with a date in it ("gpt-4o-2024-05-13"): the date names the snapshot, it isn't
+# a lifecycle date.
+_DATED_ID = re.compile(r"[a-z0-9._/]*[a-z][a-z0-9._/-]*-20\d\d-\d\d-\d\d\b", re.I)
+
+
+def _dates(text: str) -> set:
+    """The dates in ``text``, leaving out those that are part of a model ID."""
+    return set(parse_dates(_DATED_ID.sub(" ", text)))
+
+
 def _flat(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
@@ -179,9 +204,13 @@ def check_entry(provider: str, entry: dict, page: str, page_blocks: list, url: s
                 if not pat.search(b) or (version and version not in b):
                     continue
                 found_id = True
-                dates = set(parse_dates(b))
+                dates = _dates(b)
                 seen_dates |= dates
                 if not dates:
+                    # The ID's own row with no date: a date elsewhere in its section belongs
+                    # to some other model, so no enclosing block may vouch for this entry.
+                    if isinstance(b, Row):
+                        own_rows.append(_flat(b))
                     continue
                 flat = _flat(b)
                 if want and want <= dates and not any(r in flat for r in own_rows):
@@ -204,7 +233,7 @@ def check_entry(provider: str, entry: dict, page: str, page_blocks: list, url: s
 def _id_line(block: str, pat: re.Pattern) -> str:
     """The line of ``block`` that names the ID (the whole block when it is one line)."""
     for line in block.splitlines():
-        if pat.search(line) and parse_dates(line):
+        if pat.search(line) and _dates(line):
             return line
     return block
 
@@ -247,9 +276,26 @@ def verify(data_dir: Path = DATA_DIR, only: str | None = None) -> list:
             continue
         if str(doc.get("source_url", "")).startswith("https://openrouter.ai"):
             if models is None:
-                body, _ = _get(OPENROUTER_API)
-                models = json.loads(body)["data"]
-            results += verify_openrouter(path, models)
+                try:
+                    body, _ = _get(OPENROUTER_API)
+                    models = json.loads(body)["data"]
+                except Exception as exc:  # one failed fetch must not stop the audit
+                    models = exc
+            if isinstance(models, Exception):
+                results += [
+                    Result(
+                        provider,
+                        e["ids"],
+                        OPENROUTER_API,
+                        e.get("retires_on"),
+                        e.get("deprecated_on"),
+                        "page",
+                        str(models)[:120],
+                    )
+                    for e in doc.get("models", [])
+                ]
+            else:
+                results += verify_openrouter(path, models)
             continue
         for entry in doc.get("models", []):
             url = (entry.get("notice_url") or doc.get("source_url") or "").split("#")[0]

@@ -78,6 +78,7 @@ def test_every_page_is_https_and_listed_once():
     missing = data - providers - set(page_watch.COVERED_ELSEWHERE)
     assert not missing, f"add an official page to page_watch.PAGES for: {sorted(missing)}"
     assert set(page_watch.COVERED_ELSEWHERE) <= data  # no stale exemptions
+    assert all(r.strip() for r in page_watch.COVERED_ELSEWHERE.values())  # each has a reason
 
 
 def test_known_ids_include_derived_aliases(tmp_path):

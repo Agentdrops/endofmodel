@@ -81,7 +81,7 @@ python scripts/sync_openrouter.py --dry-run
 
 ## Add a provider
 
-**How you find out about one.** The weekly bot PR starts with a **New providers** section when
+**How you find out about one.** The weekly bot PR includes a **New providers** section when
 deprecations.info, LiteLLM or models.dev list deprecations for a provider endofmodel doesn't
 track, the first week they do (`.github/providers-seen.json` remembers the rest). Not every
 name is a real API provider (coding plans, resellers, regional copies): add the ones people

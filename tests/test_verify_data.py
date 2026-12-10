@@ -112,6 +112,50 @@ def test_openrouter_entries_use_expiration_date(tmp_path):
     assert res["a/moved"].status == "date"
 
 
+def test_date_inside_a_model_id_is_not_a_lifecycle_date(tmp_path, monkeypatch):
+    page = (
+        "| Model | Status | Replacement |\n| --- | --- | --- |\n"
+        "| `snap-2024-05-13` | Retired | `x` |\n"
+    )
+    _write(tmp_path, [_entry(["snap-2024-05-13"], "2024-05-13")])
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    assert v.verify(tmp_path / "data")[0].status == "date"
+
+
+def test_own_row_without_a_date_blocks_its_section(tmp_path, monkeypatch):
+    # The ID's row has no readable date; 2026-03-01 in the same section is other-a's.
+    page = (
+        "## Retirements\n\n| Model | Shutdown | Replacement |\n| --- | --- | --- |\n"
+        "| `other-a` | 2026-03-01 | `n` |\n| `quiet-b` | TBD | `n` |\n"
+    )
+    _write(tmp_path, [_entry(["quiet-b"], "2026-03-01")])
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    assert v.verify(tmp_path / "data")[0].status == "date"
+
+
+def test_key_value_card_rows_still_find_the_date(tmp_path, monkeypatch):
+    # Vertex model cards: the ID and the date sit on different two-cell rows of one card.
+    page = "## Card\n\n| Model ID | `card-m` ||\n| Shutdown date | June 1, 2026 ||\n"
+    _write(tmp_path, [_entry(["card-m"], "2026-06-01")])
+    v._cache.clear()
+    monkeypatch.setattr(v, "fetch_page", lambda url: page)
+    assert v.verify(tmp_path / "data")[0].status == "ok"
+
+
+def test_openrouter_fetch_failure_is_reported_not_raised(tmp_path, monkeypatch):
+    _write(tmp_path, [_entry(["a/m"], "2099-01-01")], source="https://openrouter.ai/models")
+    v._cache.clear()
+
+    def boom(url):
+        raise OSError("down")
+
+    monkeypatch.setattr(v, "_get", boom)
+    res = v.verify(tmp_path / "data")
+    assert [r.status for r in res] == ["page"]
+
+
 def test_markdown_lists_problems(tmp_path, monkeypatch):
     res = _run(tmp_path, monkeypatch, [_entry(["ghost-model-9"], "2026-03-01")])
     text = v.markdown(list(res.values()))

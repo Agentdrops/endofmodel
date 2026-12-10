@@ -393,6 +393,8 @@ def main(argv: list | None = None) -> int:
             seen = json.loads(args.seen.read_text(encoding="utf-8"))
         except ValueError:
             seen = {}
+        if not isinstance(seen, dict):  # a hand-edited or corrupted file: start over
+            seen = {}
     found = new_providers(reports, seen)
     if reports and not args.no_save:
         args.seen.parent.mkdir(parents=True, exist_ok=True)

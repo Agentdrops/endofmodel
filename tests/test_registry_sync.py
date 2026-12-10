@@ -404,3 +404,12 @@ def test_crosscheck_calls_out_providers_seen_for_the_first_time(tmp_path):
     text = run(["NewCo", "OtherCo", "OpenAI"])  # OpenAI is tracked: never "new"
     assert "## New providers" in text and "`OtherCo` (1)" in text and "`NewCo`" not in text
     assert json.loads(seen.read_text()) == {"deprecations.info": ["NewCo", "OtherCo"]}
+
+
+def test_crosscheck_survives_a_seen_file_that_is_not_an_object(tmp_path):
+    seen = tmp_path / "seen.json"
+    seen.write_text("[]")  # valid JSON, wrong shape
+    (tmp_path / "feed.json").write_text(json.dumps([{"provider": "NewCo", "model_id": "n-1"}]))
+    args = ["--input", str(tmp_path / "feed.json"), "--only", "deprecations.info"]
+    assert crosscheck.main([*args, "--seen", str(seen), "--report", str(tmp_path / "r.md")]) == 0
+    assert json.loads(seen.read_text()) == {"deprecations.info": ["NewCo"]}
