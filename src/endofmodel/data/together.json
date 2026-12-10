@@ -1398,7 +1398,7 @@
       "retires_on": "2026-01-29",
       "replacement": "mistralai/ministral-3-14b-instruct-2512",
       "redirects_to": "mistralai/ministral-3-14b-instruct-2512",
-      "notice_url": "https://docs.together.ai/docs/deprecations",
+      "notice_url": "https://docs.together.ai/docs/changelog",
       "notes": "Redirected since 2026-01-29 (Together changelog); the original is available only on dedicated endpoints."
     },
     {

@@ -55,7 +55,9 @@ ADD_WITHIN_DAYS = 120
 MAX_DISAGREE = 0.20
 MIN_COMPARED = 5
 
-# page -> (provider, fetched suffix, options). Options:
+# page -> (provider, fetched suffix, options). The suffix picks the site's Markdown copy
+# (".md"); "" reads the HTML. Google Cloud's Markdown copies lag their HTML by days (Dec 2026:
+# rows and dates missing), so the Vertex pages are read as HTML. Options:
 #   regional     the page gives dates per region: a model's earliest date counts
 #   join_version the ID is "<model>-<version>" (Azure), and a row without a version is skipped
 #   lists_active the page lists current models too: add a model only when it retires soon
@@ -65,15 +67,11 @@ WRITE = {
     "https://ai.google.dev/gemini-api/docs/deprecations": ("gemini", ".md.txt", {}),
     "https://docs.cloud.google.com/gemini/platform/models/model-versions": (
         "vertex",
-        ".md",
+        "",
         {"lists_active": True},
     ),
     "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/"
-    "open-models": (
-        "vertex",
-        ".md",
-        {},
-    ),
+    "open-models": ("vertex", "", {}),
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html": (
         "bedrock",
         ".md",
@@ -165,7 +163,10 @@ class PageReport:
 
 
 def sync_page(url, provider, opts, text, doc, today) -> PageReport:
-    """Apply one page to ``doc`` (the provider's data file, changed in place)."""
+    """Apply one page to ``doc`` (the provider's data file, changed in place).
+
+    Every change is planned first and written only if the page passes the health checks
+    (``_hold_reason``), so a page whose layout changed writes nothing."""
     rep = PageReport(provider, url)
     found = collect(text, provider, opts)
     if not found:
@@ -175,77 +176,18 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
         rep.held = True
         rep.hold_reason = "no deprecation table found, so its layout has probably changed"
         return rep
-    index = {}
-    for entry in doc["models"]:
-        for model_id in entry["ids"]:
-            index.setdefault(model_id.lower(), entry)
-
-    plan = []  # (callable, report line) applied only if the page passes the health check
+    index = _index(doc)
+    plan = []  # ("add", new entry, id, None, None, date) or ("update", entry, id, field, old, new)
     for model_id, f in sorted(found.items()):
-        if opts.get("regional") and f.retires:
-            retires = min(f.retires)
-        elif len(f.retires) == 1:
-            retires = next(iter(f.retires))
-        else:
-            retires = None
-        entry = index.get(model_id)
-        if entry is None and f.bare and f.bare in index:
-            siblings = [m for m, x in found.items() if x.bare == f.bare]
-            if len(siblings) == 1:
-                entry = index[f.bare]  # we file the only version under the bare name
+        retires = _page_date(f, opts)
+        entry = _our_entry(model_id, f, found, index)
         if entry is not None:
-            ours = entry.get("retires_on")
-            if f.retires:
-                rep.compared += 1
-                if ours not in {d.isoformat() for d in f.retires} and not (
-                    retires and ours == retires.isoformat()
-                ):
-                    rep.disagree += 1
-            if retires is None and len(f.retires) > 1:
-                if ours not in {d.isoformat() for d in f.retires}:
-                    rep.conflicts.append((model_id, sorted(d.isoformat() for d in f.retires)))
-                continue
-            if retires and ours != retires.isoformat():
-                plan.append(("update", entry, model_id, "retires_on", ours, retires.isoformat()))
-            if f.deprecated and not entry.get("deprecated_on"):
-                dep = min(f.deprecated).isoformat()
-                plan.append(("update", entry, model_id, "deprecated_on", None, dep))
-            if len(f.replacements) == 1 and entry.get("replacement") is None:
-                repl = next(iter(f.replacements))
-                if repl != model_id:
-                    plan.append(("update", entry, model_id, "replacement", None, repl))
-            continue
-        # A model we don't have.
-        if retires is None:
-            if len(f.retires) > 1:
-                rep.conflicts.append((model_id, sorted(d.isoformat() for d in f.retires)))
-            continue
-        if opts.get("lists_active") and retires > today + timedelta(days=ADD_WITHIN_DAYS):
-            if not any(s.startswith(("deprecat", "legacy", "retir")) for s in f.statuses):
-                continue  # a current model; added once its retirement is near
-        new = {
-            "ids": [model_id],
-            "deprecated_on": min(f.deprecated).isoformat() if f.deprecated else None,
-            "retires_on": retires.isoformat(),
-            "replacement": next(iter(f.replacements)) if len(f.replacements) == 1 else None,
-            "notice_url": url,
-        }
-        plan.append(("add", new, model_id, None, None, retires.isoformat()))
-
-    if rep.compared >= MIN_COMPARED and rep.disagree / rep.compared > MAX_DISAGREE:
+            plan += _plan_update(rep, entry, model_id, f, retires)
+        else:
+            plan += _plan_add(rep, url, model_id, f, retires, opts, today)
+    rep.hold_reason = _hold_reason(rep, plan)
+    if rep.hold_reason:
         rep.held = True
-        rep.hold_reason = (
-            f"the page disagrees with our data on {rep.disagree} of {rep.compared} models, "
-            "so its layout has probably changed"
-        )
-        return rep
-    adds = sum(1 for p in plan if p[0] == "add")
-    if adds >= MIN_COMPARED and rep.compared < MIN_COMPARED:
-        rep.held = True
-        rep.hold_reason = (
-            f"the page would add {adds} models but shares only {rep.compared} with our data, "
-            "too few to tell news from a changed layout"
-        )
         return rep
     for kind, target, model_id, key, old, new in plan:
         if kind == "add":
@@ -256,6 +198,94 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
             target[key] = new
             rep.updated.append((model_id, key, old, new))
     return rep
+
+
+def _index(doc: dict) -> dict:
+    """``{lowercased id: entry}`` for every ID in the data file."""
+    index = {}
+    for entry in doc["models"]:
+        for model_id in entry["ids"]:
+            index.setdefault(model_id.lower(), entry)
+    return index
+
+
+def _page_date(f: Found, opts: dict) -> date | None:
+    """The page's one retirement date for a model: the earliest of a regional schedule,
+    else its only date. None when it has none, or several that disagree."""
+    if opts.get("regional") and f.retires:
+        return min(f.retires)
+    if len(f.retires) == 1:
+        return next(iter(f.retires))
+    return None
+
+
+def _our_entry(model_id: str, f: Found, found: dict, index: dict) -> dict | None:
+    entry = index.get(model_id)
+    if entry is None and f.bare and f.bare in index:
+        siblings = [m for m, x in found.items() if x.bare == f.bare]
+        if len(siblings) == 1:
+            entry = index[f.bare]  # we file the only version under the bare name
+    return entry
+
+
+def _plan_update(rep: PageReport, entry: dict, model_id: str, f: Found, retires) -> list:
+    """Changes to a model we have; counts it toward the health check."""
+    ours = entry.get("retires_on")
+    page_dates = {d.isoformat() for d in f.retires}
+    if f.retires:
+        rep.compared += 1
+        if ours not in page_dates and not (retires and ours == retires.isoformat()):
+            rep.disagree += 1
+    if retires is None and len(f.retires) > 1:
+        if ours not in page_dates:
+            rep.conflicts.append((model_id, sorted(page_dates)))
+        return []
+    plan = []
+    if retires and ours != retires.isoformat():
+        plan.append(("update", entry, model_id, "retires_on", ours, retires.isoformat()))
+    if f.deprecated and not entry.get("deprecated_on"):
+        dep = min(f.deprecated).isoformat()
+        plan.append(("update", entry, model_id, "deprecated_on", None, dep))
+    if len(f.replacements) == 1 and entry.get("replacement") is None:
+        repl = next(iter(f.replacements))
+        if repl != model_id:
+            plan.append(("update", entry, model_id, "replacement", None, repl))
+    return plan
+
+
+def _plan_add(rep: PageReport, url: str, model_id: str, f: Found, retires, opts, today) -> list:
+    """A model we don't have: added when the page gives it one retirement date."""
+    if retires is None:
+        if len(f.retires) > 1:
+            rep.conflicts.append((model_id, sorted(d.isoformat() for d in f.retires)))
+        return []
+    if opts.get("lists_active") and retires > today + timedelta(days=ADD_WITHIN_DAYS):
+        if not any(s.startswith(("deprecat", "legacy", "retir")) for s in f.statuses):
+            return []  # a current model; added once its retirement is near
+    new = {
+        "ids": [model_id],
+        "deprecated_on": min(f.deprecated).isoformat() if f.deprecated else None,
+        "retires_on": retires.isoformat(),
+        "replacement": next(iter(f.replacements)) if len(f.replacements) == 1 else None,
+        "notice_url": url,
+    }
+    return [("add", new, model_id, None, None, retires.isoformat())]
+
+
+def _hold_reason(rep: PageReport, plan: list) -> str:
+    """Why the page can't be trusted this week, or "" when it can."""
+    if rep.compared >= MIN_COMPARED and rep.disagree / rep.compared > MAX_DISAGREE:
+        return (
+            f"the page disagrees with our data on {rep.disagree} of {rep.compared} models, "
+            "so its layout has probably changed"
+        )
+    adds = sum(1 for p in plan if p[0] == "add")
+    if adds >= MIN_COMPARED and rep.compared < MIN_COMPARED:
+        return (
+            f"the page would add {adds} models but shares only {rep.compared} with our data, "
+            "too few to tell news from a changed layout"
+        )
+    return ""
 
 
 def dump(doc: dict) -> str:
