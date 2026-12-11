@@ -36,7 +36,7 @@ name: Sync model data
 
 on:
   schedule:
-    - cron: "0 6 * * *" # every day, 06:00 UTC
+    - cron: "17 4 * * *" # every day, 04:17 UTC (off the hour: GitHub drops more runs at :00)
   workflow_dispatch:
 
 permissions:
