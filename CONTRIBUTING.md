@@ -36,7 +36,7 @@ Thanks for helping! The registry is only as good as its data, so data fixes matt
 
 ## The daily sync
 
-The `sync-models.yml` workflow (five times a day, 03:17 to 10:27 UTC, or run it by hand from the Actions tab) runs these tools and, when anything changed, opens one bot PR with the result. No API keys are needed. The PR merges itself once the tests pass, unless it is held (a draft marked HOLD: a safety rule tripped, or a page's layout changed) or marked REVIEW (an official page shows a model ID endofmodel doesn't have yet: add it by hand, then merge). Report-only findings (the cross-check, dates on changelog pages) stay in the merged PR's description. [`scripts/README.md`](scripts/README.md) maps every tool and command.
+The `sync-models.yml` workflow (five times each morning, 03:17 to 10:27 India time, or run it by hand from the Actions tab) runs these tools and, when anything changed, opens one bot PR with the result. No API keys are needed. The PR merges itself once the tests pass, unless it is held (a draft marked HOLD: a safety rule tripped, or a page's layout changed) or marked REVIEW (an official page shows a model ID endofmodel doesn't have yet: add it by hand, then merge). Report-only findings (the cross-check, dates on changelog pages) stay in the merged PR's description. [`scripts/README.md`](scripts/README.md) maps every tool and command.
 
 - `scripts/sync/openrouter.py`: see below.
 - `scripts/sync/pages.py`: reads the tables on each provider's official deprecation page
