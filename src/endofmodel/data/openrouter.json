@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "openrouter",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-12",
   "source_url": "https://openrouter.ai/models",
   "models": [
     {
@@ -161,6 +161,15 @@
     },
     {
       "ids": [
+        "tencent/hy3"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-12",
+      "replacement": null,
+      "notes": "No longer in OpenRouter's model list; the sync first saw it missing on 2026-12-12."
+    },
+    {
+      "ids": [
         "inclusionai/ling-3.0-flash-vl"
       ],
       "deprecated_on": null,
@@ -257,6 +266,15 @@
       "retires_on": "2026-12-31",
       "replacement": null,
       "notice_url": "https://openrouter.ai/z-ai/glm-4.5v"
+    },
+    {
+      "ids": [
+        "inclusionai/lingsante-3.1-air-vl"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-10",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl"
     },
     {
       "ids": [
@@ -391,6 +409,7 @@
     "canopylabs/orpheus-3b-0.1-ft",
     "cloudflare/clairic",
     "cloudflare/clef",
+    "cloudflare/clef-2",
     "cloudflare/clef-flash",
     "cloudflare/clef-omni",
     "cognitivecomputations/dolphin-mistral-24b-venice-edition",
@@ -528,7 +547,6 @@
     "kt/midm-k-3.0-pro",
     "liquid/d1-ultra",
     "liquid/d1.2",
-    "liquid/d1.2-ultra",
     "liquid/d1.3-ultra",
     "liquid/lfm-2.5-24b-a2b",
     "liquid/lfm-3-1.7b",
@@ -650,10 +668,8 @@
     "openai/gpt-4o-mini-transcribe",
     "openai/gpt-4o-transcribe",
     "openai/gpt-5",
-    "openai/gpt-5-image",
     "openai/gpt-5-mini",
     "openai/gpt-5-nano",
-    "openai/gpt-5-pro",
     "openai/gpt-5.1",
     "openai/gpt-5.1-codex",
     "openai/gpt-5.1-codex-max",
@@ -692,6 +708,7 @@
     "openai/gpt-6.2-astra-pro",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.2-sol-pro",
+    "openai/gpt-6.3-astra",
     "openai/gpt-audio",
     "openai/gpt-audio-mini",
     "openai/gpt-chat-latest",
@@ -704,8 +721,6 @@
     "openai/gpt-oss-20b",
     "openai/gpt-oss-safeguard-20b",
     "openai/gpt-transcribe",
-    "openai/o3",
-    "openai/o3-pro",
     "openai/text-embedding-3-large",
     "openai/text-embedding-3-small",
     "openai/text-embedding-ada-002",
@@ -856,7 +871,6 @@
     "tencent/hy-mt2-30b-a3b",
     "tencent/hy-mt2-7b",
     "tencent/hy-world-2.1-panorama",
-    "tencent/hy3",
     "tencent/hy4",
     "tencent/hy4-flash",
     "thedrummer/cydonia-24b-v4.1",

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "gemini",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-12",
   "source_url": "https://ai.google.dev/gemini-api/docs/deprecations",
   "models": [
     {
@@ -506,7 +506,7 @@
         "gemini-omni-1.1-flash"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-03",
+      "retires_on": "2026-12-10",
       "replacement": "gemini-omni-1.2-flash",
       "redirects_to": "gemini-omni-1.2-flash"
     },

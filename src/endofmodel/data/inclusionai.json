@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "inclusionai",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-12",
   "source_url": "https://openrouter.ai/models",
   "models": [
     {
@@ -44,6 +44,16 @@
       "retires_on": "2026-12-15",
       "replacement": null,
       "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-flash-vl"
+    },
+    {
+      "ids": [
+        "lingsante-3.1-air-vl",
+        "inclusionai/lingsante-3.1-air-vl"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-10",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl"
     }
   ]
 }
