@@ -1,6 +1,6 @@
 name: Sync model data
 
-# Daily (six tries each morning): check every source and, when anything changed, open (or
+# Daily (five tries a day): check every source and, when anything changed, open (or
 # update) a single PR. No API keys are needed. The PR merges itself once the tests pass, unless a person has to look:
 #
 #   * HOLD (a draft PR): a safety rule below tripped, OpenRouter's response was refused, or
@@ -36,15 +36,14 @@ name: Sync model data
 
 on:
   schedule:
-    # Six tries each morning (India time), on odd minutes: GitHub delays or drops scheduled
-    # runs when it is busy, so one try a day is not enough. A run with nothing new does
-    # nothing; a run with changes updates the same single PR.
-    - cron: "37 0 * * *" # 00:37 UTC, 06:07 IST
-    - cron: "53 1 * * *" # 01:53 UTC, 07:23 IST
-    - cron: "11 3 * * *" # 03:11 UTC, 08:41 IST
-    - cron: "17 4 * * *" # 04:17 UTC, 09:47 IST
-    - cron: "29 5 * * *" # 05:29 UTC, 10:59 IST
-    - cron: "23 6 * * *" # 06:23 UTC, 11:53 IST
+    # Five tries a day, on odd minutes: GitHub delays or drops scheduled runs when it is
+    # busy (most at :00, :15, :30), so one try a day is not enough. A run with nothing new
+    # does nothing; a run with changes updates the same single PR.
+    - cron: "17 3 * * *" # 03:17 UTC, 08:47 IST
+    - cron: "21 4 * * *" # 04:21 UTC, 09:51 IST
+    - cron: "33 5 * * *" # 05:33 UTC, 11:03 IST
+    - cron: "13 6 * * *" # 06:13 UTC, 11:43 IST
+    - cron: "27 10 * * *" # 10:27 UTC, 15:57 IST
   workflow_dispatch:
 
 permissions:
