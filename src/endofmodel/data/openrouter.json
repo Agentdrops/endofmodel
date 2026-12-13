@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "openrouter",
-  "snapshot_date": "2026-12-12",
+  "snapshot_date": "2026-12-13",
   "source_url": "https://openrouter.ai/models",
   "models": [
     {
@@ -194,6 +194,24 @@
       "retires_on": "2026-12-15",
       "replacement": null,
       "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
+    },
+    {
+      "ids": [
+        "nace-ai/drex-max"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-19",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/nace-ai/drex-max"
+    },
+    {
+      "ids": [
+        "nace-ai/drex-max-finance"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-19",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/nace-ai/drex-max-finance"
     },
     {
       "ids": [

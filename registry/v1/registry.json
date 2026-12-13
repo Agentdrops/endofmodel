@@ -1,7 +1,7 @@
 {
  "format": 1,
- "data_version": "2026-12-12.8f0f995c",
- "snapshot_date": "2026-12-12",
+ "data_version": "2026-12-13.3cc7e44b",
+ "snapshot_date": "2026-12-13",
  "providers": [
   {
    "provider": "ai21",
@@ -5720,7 +5720,7 @@
   },
   {
    "provider": "openai",
-   "snapshot_date": "2026-12-10",
+   "snapshot_date": "2026-12-13",
    "source_url": "https://developers.openai.com/api/docs/deprecations",
    "models": [
     {
@@ -6810,12 +6810,48 @@
      "retires_on": "2024-01-04",
      "replacement": "text-embedding-3-small",
      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+     "ids": [
+      "gpt-4.1"
+     ],
+     "deprecated_on": "2026-10-14",
+     "retires_on": "2027-01-14",
+     "replacement": "gpt-6-luna",
+     "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+     "ids": [
+      "gpt-4.1-mini"
+     ],
+     "deprecated_on": "2026-10-14",
+     "retires_on": "2027-01-14",
+     "replacement": "gpt-6-luna",
+     "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+     "ids": [
+      "gpt-4o"
+     ],
+     "deprecated_on": "2026-10-14",
+     "retires_on": "2027-01-14",
+     "replacement": "gpt-6-luna",
+     "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+     "ids": [
+      "gpt-4o-mini"
+     ],
+     "deprecated_on": "2026-10-14",
+     "retires_on": "2027-01-14",
+     "replacement": "gpt-6-luna",
+     "notice_url": "https://developers.openai.com/api/docs/deprecations"
     }
    ]
   },
   {
    "provider": "openrouter",
-   "snapshot_date": "2026-12-12",
+   "snapshot_date": "2026-12-13",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -7008,6 +7044,24 @@
      "retires_on": "2026-12-15",
      "replacement": null,
      "notice_url": "https://openrouter.ai/nace-ai/drex-v2.0"
+    },
+    {
+     "ids": [
+      "nace-ai/drex-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-19",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-max"
+    },
+    {
+     "ids": [
+      "nace-ai/drex-max-finance"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-19",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/nace-ai/drex-max-finance"
     },
     {
      "ids": [
@@ -11969,7 +12023,7 @@
   },
   {
    "provider": "zai",
-   "snapshot_date": "2026-12-10",
+   "snapshot_date": "2026-12-13",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -11991,6 +12045,16 @@
      "retires_on": "2026-12-31",
      "replacement": null,
      "notice_url": "https://openrouter.ai/z-ai/glm-4.5v"
+    },
+    {
+     "ids": [
+      "glm-4.7",
+      "z-ai/glm-4.7"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/z-ai/glm-4.7"
     }
    ]
   }
