@@ -28,9 +28,11 @@ name: Sync model data
 #   5. Safety rules: a model that disappeared, a retirement date that moved earlier, a
 #      provider that shrank, a sharp drop in a model list, or a removed data file holds the
 #      update. The PR is then opened as a draft titled "HOLD" so it can't be merged by accident.
-#   6. Findings for a person (scripts/checks/review.py): an OpenRouter date a hand-curated
-#      file disagrees with, a dated model OpenRouter dropped the date for or stopped listing,
-#      a cross-check feed with a different date. They are kept in
+#   6. The PR description (scripts/checks/review.py) opens with every change and its source,
+#      then the findings for a person, for every provider, each with both links: an official
+#      page that lists several dates for a model, names a model we lack, or shows a new or
+#      removed date; an OpenRouter date a hand-curated file disagrees with, or one OpenRouter
+#      dropped; a cross-check feed with a different date. They are kept in
 #      .github/state/needs-review.json, so a new one opens a REVIEW PR even when no data
 #      changed. Merging it marks them as seen: they don't raise another PR until they change.
 #
@@ -90,11 +92,13 @@ jobs:
         id: pages
         run: >
           python -m scripts.sync.pages --report "$RUNNER_TEMP/pages-sync.md"
-          --github-output
+          --review-out "$RUNNER_TEMP/review-pages.json" --github-output
 
       - name: Watch the official pages for anything else that changed
         id: watch
-        run: python -m scripts.sources.watch --report "$RUNNER_TEMP/pages.md" --github-output
+        run: >
+          python -m scripts.sources.watch --report "$RUNNER_TEMP/pages.md"
+          --review-out "$RUNNER_TEMP/review-watch.json" --github-output
 
       - name: Cross-check with deprecations.info, LiteLLM and models.dev
         run: >
@@ -107,10 +111,13 @@ jobs:
           python -m scripts.checks.guard --base-dir "$RUNNER_TEMP/base-data"
           --report "$RUNNER_TEMP/guard.md" --github-output
 
-      - name: Findings a person must check (new ones open a REVIEW PR)
+      # The top of the PR description: every change with its source, then the new findings
+      # (all providers) with both links. New findings open a REVIEW PR.
+      - name: Summarise changes and findings for the PR
         id: review
         run: >
-          python -m scripts.checks.review "$RUNNER_TEMP/review-openrouter.json"
+          python -m scripts.checks.review "$RUNNER_TEMP/review-pages.json"
+          "$RUNNER_TEMP/review-openrouter.json" "$RUNNER_TEMP/review-watch.json"
           "$RUNNER_TEMP/review-crosscheck.json" --report "$RUNNER_TEMP/review.md"
           --github-output
 

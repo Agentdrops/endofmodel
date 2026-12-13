@@ -130,6 +130,7 @@ class Report:
                 "model": model,
                 "ours": ours,
                 "theirs": theirs,
+                "url": f"{SOURCE_URL.rsplit('/', 1)[0]}/{model}",
             }
             for provider, model, theirs, ours in self.curated
         ]
@@ -139,6 +140,23 @@ class Report:
                 for p, m, d in rows
             ]
         return items
+
+    def change_items(self) -> list:
+        """The dates this sync wrote, for the PR description (the link comes from the
+        entry's ``notice_url``, which scripts.checks.review looks up)."""
+        rows = [(p, m, None, d) for p, m, d in self.added] + list(self.changed)
+        rows += [(p, m, d, None) for p, m, d in self.cleared]
+        return [
+            {
+                "source": "OpenRouter",
+                "provider": p,
+                "model": m,
+                "field": "retires_on",
+                "old": old,
+                "new": new,
+            }
+            for p, m, old, new in rows
+        ]
 
     def to_markdown(self, today: date) -> str:
         out = [
@@ -621,7 +639,11 @@ def main(argv: list | None = None) -> int:
     if report.catalog_blocked:
         print(f"::warning title=OpenRouter sync held::{report.catalog_blocked}")
     if args.review_out:
-        doc = {"checked": REVIEW_CHECKS, "items": report.review_items()}
+        doc = {
+            "checked": REVIEW_CHECKS,
+            "items": report.review_items(),
+            "changes": report.change_items(),
+        }
         args.review_out.write_text(dump(doc), encoding="utf-8")
     if args.github_output:
         write_github_output(bool(report.catalog_blocked))

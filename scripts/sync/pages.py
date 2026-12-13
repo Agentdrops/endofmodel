@@ -340,6 +340,53 @@ def markdown(reports) -> str:
     return "\n".join(out)
 
 
+CONFLICT_CHECK = "Official page lists several dates"
+
+
+def review_doc(reports) -> dict:
+    """What was written from the official pages and what a person must settle, for
+    scripts.checks.review. Every row links to its page."""
+    changes, items = [], []
+    for r in reports:
+        changes += [
+            {
+                "source": "official page",
+                "provider": r.provider,
+                "model": m,
+                "field": "retires_on",
+                "old": None,
+                "new": d,
+                "url": r.url,
+            }
+            for m, d in r.added
+        ]
+        changes += [
+            {
+                "source": "official page",
+                "provider": r.provider,
+                "model": m,
+                "field": key,
+                "old": old,
+                "new": new,
+                "url": r.url,
+            }
+            for m, key, old, new in r.updated
+        ]
+        items += [
+            {
+                "check": CONFLICT_CHECK,
+                "provider": r.provider,
+                "model": m,
+                "ours": None,
+                "theirs": ", ".join(dates),
+                "url": r.url,
+            }
+            for m, dates in r.conflicts
+        ]
+    ok = all(not r.error for r in reports)
+    return {"checked": [CONFLICT_CHECK] if ok else [], "items": items, "changes": changes}
+
+
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
@@ -348,6 +395,9 @@ def main(argv: list | None = None) -> int:
     ap.add_argument(
         "--github-output", action="store_true", help="write hold=true|false to $GITHUB_OUTPUT"
     )
+    ap.add_argument(
+        "--review-out", type=Path, help="write changes and findings for the PR here, as JSON"
+    )
     args = ap.parse_args(argv)
 
     reports = sync(args.data_dir, dry_run=args.dry_run)
@@ -355,6 +405,9 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.review_out:
+        doc = review_doc(reports)
+        args.review_out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     hold = any(r.held for r in reports)
     if hold:
         print("::warning::An official page could not be trusted this week; PR held.")

@@ -1,4 +1,4 @@
-"""Findings the daily sync leaves for a person (scripts.checks.review)."""
+"""The sync PR's summary and the findings left for a person (scripts.checks.review)."""
 
 import json
 
@@ -10,6 +10,7 @@ GPT4O = {
     "model": "openai/gpt-4o-2024-05-13",
     "ours": "2026-10-23",
     "theirs": "2027-01-13",
+    "url": "https://openrouter.ai/openai/gpt-4o-2024-05-13",
 }
 WHISPER = {
     "check": "LiteLLM has a different date",
@@ -17,18 +18,32 @@ WHISPER = {
     "model": "whisper",
     "ours": "2027-02-26",
     "theirs": "2026-12-15",
+    "url": "https://litellm.example/models.json",
+}
+CHANGE = {
+    "source": "official page",
+    "provider": "azure",
+    "model": "gpt-4.1",
+    "field": "retires_on",
+    "old": "2027-01-01",
+    "new": "2027-03-01",
+    "url": "https://learn.microsoft.com/retirements",
 }
 
 
-def _write(path, items, checked=None):
-    doc = {"items": items} if checked is None else {"checked": checked, "items": items}
+def _write(path, items, checked=None, changes=None):
+    doc = {"items": items}
+    if checked is not None:
+        doc["checked"] = checked
+    if changes is not None:
+        doc["changes"] = changes
     path.write_text(json.dumps(doc), encoding="utf-8")
     return path
 
 
 def test_first_run_flags_everything_and_remembers_it(tmp_path):
     state = tmp_path / "needs-review.json"
-    items, _ = review.load_items([_write(tmp_path / "a.json", [GPT4O, WHISPER])])
+    items, _, _ = review.load([_write(tmp_path / "a.json", [GPT4O, WHISPER])])
     assert review.update(items, state) == [WHISPER, GPT4O]  # sorted by check
     assert json.loads(state.read_text())["items"] == [WHISPER, GPT4O]
 
@@ -36,6 +51,11 @@ def test_first_run_flags_everything_and_remembers_it(tmp_path):
 def test_seen_findings_are_not_new_again(tmp_path):
     state = _write(tmp_path / "needs-review.json", [GPT4O, WHISPER])
     assert review.update([GPT4O, WHISPER], state) == []
+
+
+def test_a_new_link_alone_is_not_a_new_finding(tmp_path):
+    state = _write(tmp_path / "needs-review.json", [GPT4O])
+    assert review.update([{**GPT4O, "url": "https://elsewhere"}], state) == []
 
 
 def test_a_changed_date_is_new(tmp_path):
@@ -53,8 +73,8 @@ def test_a_resolved_finding_is_dropped_without_review(tmp_path):
 def test_missing_and_broken_inputs_add_nothing(tmp_path):
     bad = tmp_path / "bad.json"
     bad.write_text("not json", encoding="utf-8")
-    good = _write(tmp_path / "good.json", [GPT4O, GPT4O])
-    assert review.load_items([tmp_path / "nope.json", bad, good]) == ([GPT4O], set())
+    good = _write(tmp_path / "good.json", [GPT4O, GPT4O], changes=[CHANGE])
+    assert review.load([tmp_path / "nope.json", bad, good]) == ([GPT4O], [CHANGE], set())
 
 
 def test_a_check_that_could_not_run_keeps_its_findings(tmp_path):
@@ -64,30 +84,87 @@ def test_a_check_that_could_not_run_keeps_its_findings(tmp_path):
     assert json.loads(state.read_text())["items"] == [WHISPER]
 
 
+def test_our_source_link_comes_from_the_data(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    doc = {
+        "provider": "openai",
+        "source_url": "https://platform.openai.com/docs/deprecations",
+        "models": [{"ids": ["gpt-4o-2024-05-13"], "notice_url": "https://openai.example/n"}],
+    }
+    (data / "openai.json").write_text(json.dumps(doc))
+    sources = review.Sources(data)
+    assert sources.url("openai", "openai/gpt-4o-2024-05-13") == "https://openai.example/n"
+    assert sources.url("openai", "gpt-9") == "https://platform.openai.com/docs/deprecations"
+    assert sources.url("nobody", "x") is None
+
+
+def test_summary_lists_changes_and_findings_with_links(tmp_path):
+    text = review.markdown([GPT4O], [CHANGE], 3, review.Sources(tmp_path))
+    assert "1 change to the data" in text and "1 new finding" in text
+    assert "3 findings you already saw" in text
+    assert "| azure | `gpt-4.1` | retires_on | 2027-01-01 | **2027-03-01** |" in text
+    assert "[official page](https://learn.microsoft.com/retirements)" in text
+    assert "[2027-01-13](https://openrouter.ai/openai/gpt-4o-2024-05-13)" in text
+
+
+def test_api_templates_are_not_linked():
+    assert review._link("x", "https://management.azure.com/subscriptions/{id}/models") == "x"
+    assert review._link("x", None) == "x"
+    assert review._link("x", "https://a.example/p") == "[x](https://a.example/p)"
+
+
+def test_changes_alone_merge_themselves(tmp_path):
+    text = review.markdown([], [CHANGE], 0, review.Sources(tmp_path))
+    assert "merges itself" in text and "Needs your review" not in text
+    assert review.markdown([], [], 5, review.Sources(tmp_path)) == ""
+
+
 def test_main_writes_report_and_output(tmp_path, monkeypatch):
     out = tmp_path / "gh-output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     src = _write(tmp_path / "a.json", [GPT4O], [GPT4O["check"]])
     state, report = tmp_path / "state.json", tmp_path / "review.md"
     args = [str(src), "--state", str(state), "--report", str(report), "--github-output"]
+    args += ["--data-dir", str(tmp_path)]
     review.main(args)
     assert "review=true" in out.read_text()
-    assert "Needs your review: 1 new finding" in report.read_text()
+    assert "Needs your review" in report.read_text()
     review.main(args)  # same findings again: nothing new
     assert out.read_text().splitlines()[-1] == "review=false"
     assert report.read_text() == ""
 
 
-def test_reports_expose_review_items():
+def test_every_source_writes_review_rows():
     from scripts.checks.crosscheck import Report as CrossReport
+    from scripts.sources import watch
+    from scripts.sync import pages
     from scripts.sync.openrouter import Report as ORReport
 
     r = ORReport()
     r.curated.append(("openai", "openai/gpt-4o-2024-05-13", "2027-01-13", "2026-10-23"))
     r.unscheduled.append(("zai", "glm-4.7", "2026-12-31"))
+    r.changed.append(("mistral", "mistral-x", "2027-01-01", "2027-02-01"))
     assert r.review_items()[0] == GPT4O
     assert r.review_items()[1]["check"] == "OpenRouter dropped the expiry date"
+    assert r.change_items()[0]["new"] == "2027-02-01"
 
     c = CrossReport(source="LiteLLM")
-    c.differs.append(("azure", "whisper", "2027-02-26", "2026-12-15", "https://x"))
+    c.differs.append(("azure", "whisper", "2027-02-26", "2026-12-15", WHISPER["url"]))
     assert c.review_items() == [WHISPER]
+
+    p = pages.PageReport("azure", CHANGE["url"])
+    p.updated.append(("gpt-4.1", "retires_on", "2027-01-01", "2027-03-01"))
+    p.conflicts.append(("gpt-4o", ["2027-01-01", "2027-02-01"]))
+    doc = pages.review_doc([p])
+    assert doc["changes"] == [CHANGE]
+    assert doc["items"][0]["theirs"] == "2027-01-01, 2027-02-01"
+    assert doc["checked"] == [pages.CONFLICT_CHECK]
+
+    w = watch.PageResult("xai", "https://docs.x.ai/models", new_dates=["2027-05-01"])
+    w.unknown = {"grok-9"}
+    doc = watch.review_doc([w])
+    assert [i["check"] for i in doc["items"]] == [watch.UNKNOWN_CHECK, watch.NEW_DATE_CHECK]
+    assert all(i["url"] == "https://docs.x.ai/models" for i in doc["items"])
+    failed = watch.PageResult("xai", "https://docs.x.ai/models", error="timeout")
+    assert watch.review_doc([failed])["checked"] == []  # keeps earlier findings

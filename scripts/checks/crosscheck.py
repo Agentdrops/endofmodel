@@ -206,8 +206,9 @@ class Report:
                 "model": m,
                 "ours": ours,
                 "theirs": theirs,
+                "url": url,
             }
-            for p, m, ours, theirs, _ in self.differs
+            for p, m, ours, theirs, url in self.differs
         ]
 
     def markdown(self) -> str:

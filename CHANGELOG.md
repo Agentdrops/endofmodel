@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- **Sync findings now reach a PR** (maintainers). An OpenRouter date a hand-curated file disagrees with, a model OpenRouter dropped the date for or stopped listing, and a date a cross-check feed disagrees with used to appear only in the job summary. They are now kept in `.github/state/needs-review.json`: a new one opens a PR marked REVIEW even when no data changed, which asks the maintainer for a review and doesn't merge itself. Merging it marks the findings as seen. HOLD PRs ask for a review too. Clean data changes still merge themselves.
+- **Sync findings now reach a PR, for every provider** (maintainers). Findings the sync can't settle used to appear only in the job summary. These include an official page listing several dates for one model, naming a model we don't have, or showing a new or removed date; an OpenRouter date a hand-curated file disagrees with; and a date deprecations.info, LiteLLM or models.dev disagrees with. They are now kept in `.github/state/needs-review.json`. A new one opens a PR marked REVIEW even when no data changed; that PR asks the maintainer for a review and doesn't merge itself. Merging it marks the findings as seen. HOLD PRs ask for a review too. Clean data changes still merge themselves.
+- **Sync PR descriptions show sources.** Every PR opens with a "Changes in this PR" table (old value, new value, and a link to the official page or OpenRouter page it came from). When there are new findings, a "Needs your review" table follows, with endofmodel's date and the other source's date, each linked to its page.
 
 ## 0.6.1 (2026-12-10)
 

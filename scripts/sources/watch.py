@@ -240,6 +240,44 @@ def check(pages, state: dict, known: set, get=fetch):
     return results
 
 
+UNKNOWN_CHECK = "Official page names a model endofmodel doesn't have"
+NEW_DATE_CHECK = "Official page shows a new date"
+GONE_DATE_CHECK = "A date was removed from the official page"
+
+
+def review_doc(results) -> dict:
+    """Findings on the official pages for a person (scripts.checks.review), each linking to
+    its page. A page that couldn't be read keeps its earlier findings."""
+    items = []
+    for r in results:
+        items += [
+            {
+                "check": UNKNOWN_CHECK,
+                "provider": r.provider,
+                "model": i,
+                "ours": None,
+                "theirs": None,
+                "url": r.url,
+            }
+            for i in sorted(r.unknown)
+        ]
+        for check, found in ((NEW_DATE_CHECK, r.new_dates), (GONE_DATE_CHECK, r.gone_dates)):
+            items += [
+                {
+                    "check": check,
+                    "provider": r.provider,
+                    "model": "",
+                    "ours": None,
+                    "theirs": d,
+                    "url": r.url,
+                }
+                for d in found
+            ]
+    ok = all(not r.error for r in results)
+    checks = [UNKNOWN_CHECK, NEW_DATE_CHECK, GONE_DATE_CHECK]
+    return {"checked": checks if ok else [], "items": items}
+
+
 def markdown(results) -> str:
     changed = [r for r in results if r.changed]
     failed = [r for r in results if r.error]
@@ -299,6 +337,7 @@ def main(argv: list | None = None) -> int:
         help="write review=true|false to $GITHUB_OUTPUT: true when a page shows a model ID "
         "endofmodel has no entry for (a person must add it, so the PR isn't merged by itself)",
     )
+    ap.add_argument("--review-out", type=Path, help="write findings for a person here, as JSON")
     args = ap.parse_args(argv)
 
     state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {}
@@ -310,6 +349,8 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.review_out:
+        args.review_out.write_text(json.dumps(review_doc(results), indent=2) + "\n")
     if args.github_output:
         write_github_output(any(r.unknown for r in results), "review")
     return 0
