@@ -19,6 +19,7 @@ scripts/
 ├── checks/             never write data, only report
 │   ├── guard.py        safety rules that hold a suspicious bot update
 │   ├── crosscheck.py   compare with deprecations.info, LiteLLM and models.dev
+│   ├── review.py       remember findings for a person; a new one opens a REVIEW PR
 │   └── verify.py       audit every entry against the page it cites
 └── docs/               regenerate the README images
 ```
@@ -32,6 +33,7 @@ scripts/
 | `python -m scripts.checks.verify --provider openai` | Check entries against the pages they cite |
 | `python -m scripts.checks.crosscheck` | Compare with third-party model lists |
 | `python -m scripts.checks.guard --base-dir OLD` | Apply the safety rules to a data change |
+| `python -m scripts.checks.review A.json B.json` | Remember findings for a person, flag new ones |
 
 The daily workflow (`.github/workflows/sync-models.yml`) runs the sync, watch, cross-check
 and guard steps and opens one bot PR, which merges itself unless it is held or needs review. What it remembers between runs lives in

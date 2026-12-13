@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Sync findings now reach a PR** (maintainers). An OpenRouter date a hand-curated file disagrees with, a model OpenRouter dropped the date for or stopped listing, and a date a cross-check feed disagrees with used to appear only in the job summary. They are now kept in `.github/state/needs-review.json`: a new one opens a PR marked REVIEW even when no data changed, which asks the maintainer for a review and doesn't merge itself. Merging it marks the findings as seen. HOLD PRs ask for a review too. Clean data changes still merge themselves.
+
 ## 0.6.1 (2026-12-10)
 
 - **Daily data sync that merges itself.** The sync now runs every day (06:00 UTC) instead of every Monday. When anything changed and the tests pass, its PR merges itself. The CLI, GitHub Action and pre-commit hook pick up the new data on their next run (they check at most once a day); the library and runtime guard only with `ENDOFMODEL_AUTO_UPDATE=1` or `endofmodel.refresh()`. It waits for a person in two cases: a draft marked **HOLD** when a safety rule trips (a model disappeared, a date moved earlier, a page's layout changed), and **REVIEW** when an official page shows a model ID endofmodel doesn't have yet (including on a page watched for the first time), which is added by hand (`python -m scripts.sources.watch --github-output` sets `review=true`).

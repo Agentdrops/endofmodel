@@ -427,7 +427,10 @@ next run (see [Getting new data without upgrading](#getting-new-data-without-upg
 library and runtime guard only when you opt in. It waits for a person
 instead in two cases: it is held as a draft PR marked HOLD if a model disappeared, a retirement
 date moved earlier, a provider lost entries, or a model list dropped sharply; and it is marked
-REVIEW if an official page shows a model ID endofmodel doesn't have yet, for a person to add.
+REVIEW if an official page shows a model ID endofmodel doesn't have yet, for a person to add,
+or if a source disagrees with our data in a way no script may settle (OpenRouter against a
+hand-curated date, a cross-check feed with a different date). Either way the PR asks the
+maintainer for a review and waits.
 
 ### Getting new data without upgrading
 

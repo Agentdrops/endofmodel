@@ -73,6 +73,13 @@ SKIP_PREFIXES = {"openrouter"}
 OPENROUTER = "openrouter"
 
 
+# The findings this sync leaves for a person (Report.review_items, scripts.checks.review).
+REVIEW_CHECKS = [
+    "OpenRouter disagrees with a hand-curated file",
+    "OpenRouter dropped the expiry date",
+    "OpenRouter no longer lists the model",
+]
+
 _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
 # More than this share of OpenRouter's list vanishing in one sync is treated as a bad response.
@@ -111,6 +118,27 @@ class Report:
             or self.catalog_removed
             or self.files
         )
+
+    def review_items(self) -> list:
+        """What a person has to check against the official page (see scripts.checks.review):
+        an OpenRouter date a hand-curated file disagrees with, and a dated model OpenRouter
+        dropped the date for or stopped listing (a reprieve, or a retirement)."""
+        items = [
+            {
+                "check": REVIEW_CHECKS[0],
+                "provider": provider,
+                "model": model,
+                "ours": ours,
+                "theirs": theirs,
+            }
+            for provider, model, theirs, ours in self.curated
+        ]
+        for check, rows in zip(REVIEW_CHECKS[1:], (self.unscheduled, self.unlisted), strict=True):
+            items += [
+                {"check": check, "provider": p, "model": m, "ours": d, "theirs": None}
+                for p, m, d in rows
+            ]
+        return items
 
     def to_markdown(self, today: date) -> str:
         out = [
@@ -574,6 +602,7 @@ def main(argv: list | None = None) -> int:
         action="store_true",
         help="write hold=true|false to $GITHUB_OUTPUT (true when the response was refused)",
     )
+    ap.add_argument("--review-out", type=Path, help="write what a person must check here, as JSON")
     args = ap.parse_args(argv)
 
     if args.input:
@@ -591,6 +620,9 @@ def main(argv: list | None = None) -> int:
     print(md)
     if report.catalog_blocked:
         print(f"::warning title=OpenRouter sync held::{report.catalog_blocked}")
+    if args.review_out:
+        doc = {"checked": REVIEW_CHECKS, "items": report.review_items()}
+        args.review_out.write_text(dump(doc), encoding="utf-8")
     if args.github_output:
         write_github_output(bool(report.catalog_blocked))
     return 0
