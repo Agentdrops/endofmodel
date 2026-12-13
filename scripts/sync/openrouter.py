@@ -73,6 +73,13 @@ SKIP_PREFIXES = {"openrouter"}
 OPENROUTER = "openrouter"
 
 
+# The findings this sync leaves for a person (Report.review_items, scripts.checks.review).
+REVIEW_CHECKS = [
+    "OpenRouter disagrees with a hand-curated file",
+    "OpenRouter dropped the expiry date",
+    "OpenRouter no longer lists the model",
+]
+
 _VALID_PROVIDER = re.compile(r"^[a-z0-9-]+$")
 
 # More than this share of OpenRouter's list vanishing in one sync is treated as a bad response.
@@ -99,6 +106,13 @@ class Report:
     # (openrouter_id, date): only some providers leave on that date; OpenRouter keeps serving it
     partly_leaving: list = field(default_factory=list)
     cleared: list = field(default_factory=list)  # (provider, id, date) date removed
+    # (provider, id) -> OpenRouter ID, for the model-page link of each row above
+    openrouter_ids: dict = field(default_factory=dict)
+
+    def link(self, provider: str, model: str) -> str:
+        """The OpenRouter page of a reported model (the model list, when unknown)."""
+        or_id = self.openrouter_ids.get((provider, model)) or (model if "/" in model else None)
+        return f"{SOURCE_URL.rsplit('/', 1)[0]}/{or_id}" if or_id else SOURCE_URL
 
     @property
     def has_changes(self) -> bool:
@@ -111,6 +125,53 @@ class Report:
             or self.catalog_removed
             or self.files
         )
+
+    def review_items(self) -> list:
+        """What a person has to check against the official page (see scripts.checks.review):
+        an OpenRouter date a hand-curated file disagrees with, and a dated model OpenRouter
+        dropped the date for or stopped listing (a reprieve, or a retirement)."""
+        items = [
+            {
+                "check": REVIEW_CHECKS[0],
+                "provider": provider,
+                "model": model,
+                "ours": ours,
+                "theirs": theirs,
+                "url": self.link(provider, model),
+            }
+            for provider, model, theirs, ours in self.curated
+        ]
+        for check, rows in zip(REVIEW_CHECKS[1:], (self.unscheduled, self.unlisted), strict=True):
+            items += [
+                {
+                    "check": check,
+                    "provider": p,
+                    "model": m,
+                    "ours": d,
+                    "theirs": None,
+                    "url": self.link(p, m),
+                }
+                for p, m, d in rows
+            ]
+        return items
+
+    def change_items(self) -> list:
+        """The dates this sync wrote, for the PR description, each linking to the model's
+        OpenRouter page."""
+        rows = [(p, m, None, d) for p, m, d in self.added] + list(self.changed)
+        rows += [(p, m, d, None) for p, m, d in self.cleared]
+        return [
+            {
+                "source": "OpenRouter",
+                "provider": p,
+                "model": m,
+                "field": "retires_on",
+                "old": old,
+                "new": new,
+                "url": self.link(p, m),
+            }
+            for p, m, old, new in rows
+        ]
 
     def to_markdown(self, today: date) -> str:
         out = [
@@ -411,6 +472,7 @@ def _sync_provider(
     for (prefix, bare), exp in sorted(listed.items()):
         ids = _ids_for(provider, prefix, bare)
         label = ids[0]
+        report.openrouter_ids[(provider, label)] = f"{prefix}/{bare}"
         entry = next((by_id[i] for i in ids if i in by_id), None)
         if entry is not None and (prefix, bare) in clear:
             doc["models"].remove(entry)
@@ -442,6 +504,9 @@ def _sync_provider(
         if not any(i.lower() in listed_ids for i in e["ids"]):
             if e.get("retires_on") and e["retires_on"] > today.isoformat():
                 report.unlisted.append((provider, e["ids"][0], e["retires_on"]))
+                or_id = next((i for i in e["ids"] if "/" in i), None)
+                if or_id:
+                    report.openrouter_ids[(provider, e["ids"][0])] = or_id
 
     path = data_dir / f"{provider}.json"
     if not doc["models"] and not path.exists():
@@ -574,6 +639,7 @@ def main(argv: list | None = None) -> int:
         action="store_true",
         help="write hold=true|false to $GITHUB_OUTPUT (true when the response was refused)",
     )
+    ap.add_argument("--review-out", type=Path, help="write what a person must check here, as JSON")
     args = ap.parse_args(argv)
 
     if args.input:
@@ -591,6 +657,14 @@ def main(argv: list | None = None) -> int:
     print(md)
     if report.catalog_blocked:
         print(f"::warning title=OpenRouter sync held::{report.catalog_blocked}")
+    if args.review_out:
+        doc = {
+            # A refused response collects no findings: keep the stored ones.
+            "checked": [] if report.catalog_blocked else REVIEW_CHECKS,
+            "items": report.review_items(),
+            "changes": report.change_items(),
+        }
+        args.review_out.write_text(dump(doc), encoding="utf-8")
     if args.github_output:
         write_github_output(bool(report.catalog_blocked))
     return 0

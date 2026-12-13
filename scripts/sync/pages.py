@@ -149,6 +149,8 @@ class PageReport:
     added: list = field(default_factory=list)  # (id, retires_on)
     updated: list = field(default_factory=list)  # (id, field, old, new)
     conflicts: list = field(default_factory=list)  # (id, dates)
+    ours: dict = field(default_factory=dict)  # id -> our retires_on, for each conflict
+    new_entries: dict = field(default_factory=dict)  # id -> the entry each addition wrote
     compared: int = 0
     disagree: int = 0
     held: bool = False
@@ -188,6 +190,7 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
             doc["models"].append(target)
             index[model_id] = target
             rep.added.append((model_id, new))
+            rep.new_entries[model_id] = target.copy()
         else:
             target[key] = new
             rep.updated.append((model_id, key, old, new))
@@ -233,6 +236,7 @@ def _plan_update(rep: PageReport, entry: dict, model_id: str, f: Found, retires)
     if retires is None and len(f.retires) > 1:
         if ours not in page_dates:
             rep.conflicts.append((model_id, sorted(page_dates)))
+            rep.ours[model_id] = ours
         return []
     plan = []
     if retires and ours != retires.isoformat():
@@ -340,6 +344,49 @@ def markdown(reports) -> str:
     return "\n".join(out)
 
 
+CONFLICT_CHECK = "Official page lists several dates"
+
+
+def review_doc(reports) -> dict:
+    """What was written from the official pages and what a person must settle, for
+    scripts.checks.review. Every row links to its page."""
+    changes, items = [], []
+    for r in reports:
+        rows = []
+        for m, d in r.added:  # every value a new entry got, not only its date
+            entry = r.new_entries.get(m, {})
+            rows.append((m, "retires_on", None, d))
+            rows += [
+                (m, k, None, entry[k]) for k in ("deprecated_on", "replacement") if entry.get(k)
+            ]
+        rows += r.updated
+        changes += [
+            {
+                "source": "official page",
+                "provider": r.provider,
+                "model": m,
+                "field": key,
+                "old": old,
+                "new": new,
+                "url": r.url,
+            }
+            for m, key, old, new in rows
+        ]
+        items += [
+            {
+                "check": CONFLICT_CHECK,
+                "provider": r.provider,
+                "model": m,
+                "ours": r.ours.get(m),
+                "theirs": ", ".join(dates),
+                "url": r.url,
+            }
+            for m, dates in r.conflicts
+        ]
+    ok = all(not r.error for r in reports)
+    return {"checked": [CONFLICT_CHECK] if ok else [], "items": items, "changes": changes}
+
+
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
@@ -348,6 +395,9 @@ def main(argv: list | None = None) -> int:
     ap.add_argument(
         "--github-output", action="store_true", help="write hold=true|false to $GITHUB_OUTPUT"
     )
+    ap.add_argument(
+        "--review-out", type=Path, help="write changes and findings for the PR here, as JSON"
+    )
     args = ap.parse_args(argv)
 
     reports = sync(args.data_dir, dry_run=args.dry_run)
@@ -355,6 +405,9 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.review_out:
+        doc = review_doc(reports)
+        args.review_out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     hold = any(r.held for r in reports)
     if hold:
         print("::warning::An official page could not be trusted this week; PR held.")

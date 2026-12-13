@@ -193,6 +193,24 @@ class Report:
     compared: int = 0
     source: str = "deprecations.info"
 
+    @property
+    def review_check(self) -> str:
+        return f"{self.source} has a different date"
+
+    def review_items(self) -> list:
+        """Dates the feed disagrees with, for a person to check (see scripts.checks.review)."""
+        return [
+            {
+                "check": self.review_check,
+                "provider": p,
+                "model": m,
+                "ours": ours,
+                "theirs": theirs,
+                "url": url,
+            }
+            for p, m, ours, theirs, url in self.differs
+        ]
+
     def markdown(self) -> str:
         out = [
             f"## Cross-check with {self.source}",
@@ -359,6 +377,7 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--report", type=Path, help="also write the report to this file")
     ap.add_argument("--seen", type=Path, default=SEEN, help="untracked providers seen so far")
     ap.add_argument("--no-save", action="store_true", help="don't update the --seen file")
+    ap.add_argument("--review-out", type=Path, help="write what a person must check here, as JSON")
     args = ap.parse_args(argv)
 
     inputs = {
@@ -398,6 +417,14 @@ def main(argv: list | None = None) -> int:
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
+    if args.review_out:
+        # Only the sources that were read count as checked: a feed that failed today keeps
+        # its earlier findings instead of raising them again as new tomorrow.
+        doc = {
+            "checked": [r.review_check for r in reports.values()],
+            "items": [i for r in reports.values() for i in r.review_items()],
+        }
+        args.review_out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
