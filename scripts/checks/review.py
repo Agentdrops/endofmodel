@@ -37,7 +37,9 @@ from pathlib import Path
 from scripts.common import DATA_DIR, STATE_DIR, write_github_output
 
 STATE = STATE_DIR / "needs-review.json"
-FIELDS = ("check", "provider", "model", "ours", "theirs")  # what makes a finding the same
+# What makes a finding the same. ``scope`` (a page's URL, for page-watch findings) keeps
+# apart findings nothing else tells apart, such as one date that appeared on two pages.
+FIELDS = ("check", "provider", "model", "ours", "theirs", "scope")
 CHANGE_FIELDS = ("source", "provider", "model", "field", "old", "new", "url")
 
 
@@ -46,20 +48,30 @@ def _key(item: dict) -> tuple:
 
 
 def load(paths: list) -> tuple:
-    """``(items, changes, checked)`` from the given files. Items are deduplicated and
-    sorted. A missing or unreadable file (its step failed) adds nothing."""
-    found, changes, checked = {}, [], set()
+    """``(items, changes, checked)`` from the given files. A missing or unreadable file (its
+    step failed) adds nothing."""
+    docs = []
     for path in paths:
         try:
-            doc = json.loads(Path(path).read_text(encoding="utf-8"))
+            docs.append(json.loads(Path(path).read_text(encoding="utf-8")))
         except (OSError, ValueError):
             continue
+    return load_from_docs(docs)
+
+
+def load_from_docs(docs: list) -> tuple:
+    """``(items, changes, checked)`` from the steps' ``--review-out`` documents. Items are
+    deduplicated and sorted."""
+    found, changes, checked = {}, [], set()
+    for doc in docs:
         if not isinstance(doc, dict):
             continue
         checked.update(c for c in doc.get("checked", []) if isinstance(c, str))
         for item in doc.get("items", []):
             if isinstance(item, dict):
                 clean = {f: item.get(f) for f in (*FIELDS, "url")}
+                if not clean["scope"]:
+                    del clean["scope"]
                 found[_key(clean)] = clean
         changes += [
             {f: c.get(f) for f in CHANGE_FIELDS}
@@ -69,9 +81,16 @@ def load(paths: list) -> tuple:
     return [found[k] for k in sorted(found)], changes, checked
 
 
+def _covered(item: dict, checked: set) -> bool:
+    """Whether the check that produced ``item`` ran: for every page (``check``) or for the
+    item's own page (``check @ scope``)."""
+    check = item.get("check")
+    return check in checked or f"{check} @ {item.get('scope')}" in checked
+
+
 def update(items: list, state: Path = STATE, checked: set | None = None) -> list:
     """Store ``items`` in ``state`` and return the ones it didn't have before. Stored
-    findings of a check not in ``checked`` (it couldn't run) are kept as they were;
+    findings of a check that didn't run (see ``_covered``) are kept as they were;
     ``None`` means every check ran."""
     old = []
     if state.exists():
@@ -83,7 +102,7 @@ def update(items: list, state: Path = STATE, checked: set | None = None) -> list
     before = {_key(i) for i in old}
     new = [i for i in items if _key(i) not in before]
     if checked is not None:
-        kept = {_key(i): i for i in old if i.get("check") not in checked}
+        kept = {_key(i): i for i in old if not _covered(i, checked)}
         kept.update({_key(i): i for i in items})
         items = [kept[k] for k in sorted(kept)]
     state.parent.mkdir(parents=True, exist_ok=True)
@@ -143,7 +162,10 @@ def markdown(new: list, changes: list, seen: int, sources: Sources) -> str:
             "This PR won't merge itself."
         )
     else:
-        out.append("- Nothing new needs a person: this PR merges itself once the tests pass.")
+        out.append(
+            "- Nothing new for you to check: unless a safety rule holds it (HOLD), this PR "
+            "merges itself once the tests pass."
+        )
     if seen:
         out.append(
             f"- {seen} finding{'s' * (seen != 1)} you already saw "
@@ -169,9 +191,9 @@ def markdown(new: list, changes: list, seen: int, sources: Sources) -> str:
             "### Needs your review",
             "",
             "Open both links. Where the official page shows endofmodel is wrong, fix the data "
-            "file on this PR's branch (`bot/openrouter-sync`), then merge. Where we are right, "
-            "just merge: that marks the finding as seen, and it won't raise another PR until "
-            "it changes.",
+            "file in a separate PR to `main`. Don't commit to this PR's branch: every sync "
+            "rebuilds it from `main`, so commits there are lost. Then merge this PR: that "
+            "marks these findings as seen, and they won't raise another PR until they change.",
             "",
             "| Finding | Provider | Model | endofmodel says | Other source says |",
             "|---|---|---|---|---|",

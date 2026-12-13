@@ -16,7 +16,7 @@ scripts/
 ├── sources/            read official pages
 │   ├── tables.py       parse tables and dates out of Markdown / HTML pages
 │   └── watch.py        daily diff of every official page (report only)
-├── checks/             never write data, only report
+├── checks/             never write model data (review.py keeps sync state)
 │   ├── guard.py        safety rules that hold a suspicious bot update
 │   ├── crosscheck.py   compare with deprecations.info, LiteLLM and models.dev
 │   ├── review.py       remember findings for a person; a new one opens a REVIEW PR

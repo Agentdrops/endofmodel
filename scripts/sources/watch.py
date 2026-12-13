@@ -247,35 +247,30 @@ GONE_DATE_CHECK = "A date was removed from the official page"
 
 def review_doc(results) -> dict:
     """Findings on the official pages for a person (scripts.checks.review), each linking to
-    its page. A page that couldn't be read keeps its earlier findings."""
-    items = []
+    its page. Findings are scoped to their page: one that couldn't be read keeps its earlier
+    findings, and the others are checked as usual."""
+    items, checked = [], []
+    checks = (UNKNOWN_CHECK, NEW_DATE_CHECK, GONE_DATE_CHECK)
     for r in results:
+        if r.error:
+            continue
+        checked += [f"{c} @ {r.url}" for c in checks]
+        rows = [(UNKNOWN_CHECK, i, None) for i in sorted(r.unknown)]
+        rows += [(NEW_DATE_CHECK, "", d) for d in r.new_dates]
+        rows += [(GONE_DATE_CHECK, "", d) for d in r.gone_dates]
         items += [
             {
-                "check": UNKNOWN_CHECK,
+                "check": check,
                 "provider": r.provider,
-                "model": i,
+                "model": model,
                 "ours": None,
-                "theirs": None,
+                "theirs": theirs,
                 "url": r.url,
+                "scope": r.url,
             }
-            for i in sorted(r.unknown)
+            for check, model, theirs in rows
         ]
-        for check, found in ((NEW_DATE_CHECK, r.new_dates), (GONE_DATE_CHECK, r.gone_dates)):
-            items += [
-                {
-                    "check": check,
-                    "provider": r.provider,
-                    "model": "",
-                    "ours": None,
-                    "theirs": d,
-                    "url": r.url,
-                }
-                for d in found
-            ]
-    ok = all(not r.error for r in results)
-    checks = [UNKNOWN_CHECK, NEW_DATE_CHECK, GONE_DATE_CHECK]
-    return {"checked": checks if ok else [], "items": items}
+    return {"checked": checked, "items": items}
 
 
 def markdown(results) -> str:

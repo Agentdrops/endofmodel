@@ -168,3 +168,62 @@ def test_every_source_writes_review_rows():
     assert all(i["url"] == "https://docs.x.ai/models" for i in doc["items"])
     failed = watch.PageResult("xai", "https://docs.x.ai/models", error="timeout")
     assert watch.review_doc([failed])["checked"] == []  # keeps earlier findings
+
+
+def test_a_refused_openrouter_response_keeps_its_findings(tmp_path, monkeypatch):
+    from scripts.sync import openrouter
+
+    report = openrouter.Report(catalog_blocked="40% of the list vanished")
+    monkeypatch.setattr(openrouter, "fetch_models", lambda: [])
+    monkeypatch.setattr(openrouter, "sync", lambda *a, **k: report)
+    out = tmp_path / "or.json"
+    openrouter.main(["--dry-run", "--review-out", str(out)])
+    assert json.loads(out.read_text())["checked"] == []
+
+
+def test_openrouter_rows_link_to_the_openrouter_page():
+    from scripts.sync.openrouter import Report
+
+    r = Report()
+    r.openrouter_ids[("zai", "glm-4.7")] = "z-ai/glm-4.7"
+    r.unscheduled.append(("zai", "glm-4.7", "2026-12-31"))
+    r.unlisted.append(("openrouter", "mistralai/x", "2027-01-01"))
+    r.changed.append(("zai", "glm-4.7", "2026-12-31", "2027-01-31"))
+    urls = [i["url"] for i in r.review_items()]
+    assert urls == ["https://openrouter.ai/z-ai/glm-4.7", "https://openrouter.ai/mistralai/x"]
+    assert r.change_items()[0]["url"] == "https://openrouter.ai/z-ai/glm-4.7"
+
+
+def test_page_conflicts_show_our_date_and_additions_every_field():
+    from scripts.sync import pages
+
+    p = pages.PageReport("azure", "https://learn.example/retire")
+    p.conflicts.append(("gpt-4o", ["2027-01-01", "2027-02-01"]))
+    p.ours["gpt-4o"] = "2026-12-01"
+    p.added.append(("gpt-5", "2027-06-01"))
+    p.new_entries["gpt-5"] = {"deprecated_on": "2027-01-01", "replacement": "gpt-6"}
+    doc = pages.review_doc([p])
+    assert doc["items"][0]["ours"] == "2026-12-01"
+    assert [(c["field"], c["new"]) for c in doc["changes"]] == [
+        ("retires_on", "2027-06-01"),
+        ("deprecated_on", "2027-01-01"),
+        ("replacement", "gpt-6"),
+    ]
+
+
+def test_watch_findings_are_scoped_to_their_page(tmp_path):
+    from scripts.sources import watch
+
+    a, b = "https://a.example/deprecations", "https://b.example/changelog"
+    ok = watch.PageResult("xai", a, new_dates=["2027-05-01"])
+    first = watch.review_doc([ok, watch.PageResult("xai", b, new_dates=["2027-05-01"])])
+    items, _, checked = review.load_from_docs([first])
+    assert len(items) == 2  # the same date on two pages is two findings
+    state = tmp_path / "state.json"
+    review.update(items, state, checked)
+    # Next run: page b fails, page a no longer shows the date.
+    second = watch.review_doc([watch.PageResult("xai", a), watch.PageResult("xai", b, error="x")])
+    items, _, checked = review.load_from_docs([second])
+    review.update(items, state, checked)
+    kept = json.loads(state.read_text())["items"]
+    assert [i["scope"] for i in kept] == [b]  # a's resolved finding dropped, b's kept
