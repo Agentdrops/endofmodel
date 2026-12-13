@@ -190,7 +190,7 @@ def sync_page(url, provider, opts, text, doc, today) -> PageReport:
             doc["models"].append(target)
             index[model_id] = target
             rep.added.append((model_id, new))
-            rep.new_entries[model_id] = target
+            rep.new_entries[model_id] = target.copy()
         else:
             target[key] = new
             rep.updated.append((model_id, key, old, new))
