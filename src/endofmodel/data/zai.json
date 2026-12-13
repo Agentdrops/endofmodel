@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "zai",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-13",
   "source_url": "https://openrouter.ai/models",
   "models": [
     {
@@ -23,6 +23,16 @@
       "retires_on": "2026-12-31",
       "replacement": null,
       "notice_url": "https://openrouter.ai/z-ai/glm-4.5v"
+    },
+    {
+      "ids": [
+        "glm-4.7",
+        "z-ai/glm-4.7"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/z-ai/glm-4.7"
     }
   ]
 }

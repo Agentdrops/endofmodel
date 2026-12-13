@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "openai",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-13",
   "source_url": "https://developers.openai.com/api/docs/deprecations",
   "models": [
     {
@@ -1090,6 +1090,42 @@
       "deprecated_on": "2023-07-06",
       "retires_on": "2024-01-04",
       "replacement": "text-embedding-3-small",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4.1"
+      ],
+      "deprecated_on": "2026-10-14",
+      "retires_on": "2027-01-14",
+      "replacement": "gpt-6-luna",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4.1-mini"
+      ],
+      "deprecated_on": "2026-10-14",
+      "retires_on": "2027-01-14",
+      "replacement": "gpt-6-luna",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4o"
+      ],
+      "deprecated_on": "2026-10-14",
+      "retires_on": "2027-01-14",
+      "replacement": "gpt-6-luna",
+      "notice_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "ids": [
+        "gpt-4o-mini"
+      ],
+      "deprecated_on": "2026-10-14",
+      "retires_on": "2027-01-14",
+      "replacement": "gpt-6-luna",
       "notice_url": "https://developers.openai.com/api/docs/deprecations"
     }
   ]
