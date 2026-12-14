@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-14.75a61681",
+ "data_version": "2026-12-14.a25dd024",
  "snapshot_date": "2026-12-14",
  "providers": [
   {
@@ -7505,10 +7505,12 @@
     "moonshotai/kimi-k3.1-pro",
     "morph/morph-v3-fast",
     "morph/morph-v3-large",
+    "morph/prism",
     "morph/reflex",
     "motif-technologies/motif-3",
     "nace-ai/drex-max",
     "nace-ai/drex-max-finance",
+    "nace-ai/drex-max-v2",
     "nace-ai/drex-v1.5",
     "nace-ai/drex-v2.0",
     "nousresearch/hermes-4-405b",
