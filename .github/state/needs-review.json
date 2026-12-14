@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "ada",
+      "ours": "2024-06-14",
+      "theirs": "2028-02-09",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "claude-sonnet-4-5",
+      "ours": "2026-11-30",
+      "theirs": "2026-12-01",
+      "url": "https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/eastus/models?api-version=2024-10-01"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "cohere-command-a",
+      "ours": "2027-02-15",
+      "theirs": "2027-02-16",
+      "url": "https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/eastus/models?api-version=2024-10-01"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "whisper",
+      "ours": "2027-02-26",
+      "theirs": "2026-12-15",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4-flash",
+      "ours": null,
+      "theirs": "2026-08-14",
+      "url": "https://docs.fireworks.ai/api-reference/list-models.md"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/gpt-oss-120b",
+      "ours": "2026-11-20",
+      "theirs": "2026-11-07",
+      "url": "https://docs.fireworks.ai/api-reference/list-models.md"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "zai-org/glm-4.6",
+      "ours": "2026-01-29",
+      "theirs": "2026-07-29",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "vertex",
+      "model": "claude-sonnet-4-5",
+      "ours": "2026-12-08",
+      "theirs": "2026-11-30",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "vertex",
+      "model": "claude-sonnet-4-5-20250929",
+      "ours": "2026-12-08",
+      "theirs": "2026-11-30",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "vertex",
+      "model": "gemini-omni-flash-preview",
+      "ours": null,
+      "theirs": "2026-11-06",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-flash-preview"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "openai",
+      "model": "openai/gpt-4o-2024-05-13",
+      "ours": "2026-10-23",
+      "theirs": "2027-01-13",
+      "url": "https://openrouter.ai/openai/gpt-4o-2024-05-13"
+    },
+    {
+      "check": "OpenRouter dropped the expiry date",
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-4.5",
+      "ours": "2027-03-30",
+      "theirs": null,
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-4.5"
+    },
+    {
+      "check": "OpenRouter dropped the expiry date",
+      "provider": "openrouter",
+      "model": "mistralai/mistral-medium-3-5",
+      "ours": "2027-04-30",
+      "theirs": null,
+      "url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
+    },
+    {
+      "check": "OpenRouter dropped the expiry date",
+      "provider": "openrouter",
+      "model": "mistralai/voxtral-mini-transcribe",
+      "ours": "2027-04-30",
+      "theirs": null,
+      "url": "https://openrouter.ai/mistralai/voxtral-mini-transcribe"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/gpt-oss-120b",
+      "ours": "2026-11-20",
+      "theirs": "2026-11-07",
+      "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/kimi-k2p5",
+      "ours": null,
+      "theirs": "2026-06-26",
+      "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/qwen3p6-plus",
+      "ours": null,
+      "theirs": "2026-06-26",
+      "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "groq",
+      "model": "deepseek-r1-distill-llama-70b-specdec",
+      "ours": "2025-03-24",
+      "theirs": "2025-04-14",
+      "url": "https://console.groq.com/docs/deprecations#april-14-2025-multiple-model-deprecations"
+    }
+  ]
+}
