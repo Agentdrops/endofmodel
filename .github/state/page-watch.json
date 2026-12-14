@@ -241,7 +241,8 @@
    "2026-09-10",
    "2026-09-14",
    "2026-10-17",
-   "2026-11-13"
+   "2026-11-13",
+   "2026-12-14"
   ],
   "ids": [
    "deepseek-coder-v2-0614",
@@ -267,6 +268,7 @@
    "deepseek-v4-pro",
    "deepseek-v4.1-flash",
    "deepseek-v4.1-flash-1017",
+   "deepseek-v4.1-flash-1214",
    "gpt-4-0314",
    "gpt-4-turbo-0409",
    "math-500",
@@ -275,7 +277,8 @@
    "opus-4.8",
    "v4-flash",
    "v4-pro",
-   "v4-pro-preview"
+   "v4-pro-preview",
+   "v4.1-flash-1214"
   ],
   "provider": "deepseek"
  },
