@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "openrouter",
-  "snapshot_date": "2026-12-13",
+  "snapshot_date": "2026-12-14",
   "source_url": "https://openrouter.ai/models",
   "models": [
     {
@@ -465,6 +465,7 @@
     "deepseek/deepseek-v4-pro-0813",
     "deepseek/deepseek-v4.1-flash",
     "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-1214",
     "elevenlabs/eleven-flash-v2",
     "elevenlabs/eleven-flash-v2.5",
     "elevenlabs/eleven-multilingual-v2",
