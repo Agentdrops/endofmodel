@@ -81,24 +81,6 @@
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-flash-preview"
     },
     {
-      "check": "Official page names a model endofmodel doesn't have",
-      "provider": "deepseek",
-      "model": "v4.1-flash-1214",
-      "ours": null,
-      "theirs": null,
-      "scope": "https://api-docs.deepseek.com/updates",
-      "url": "https://api-docs.deepseek.com/updates"
-    },
-    {
-      "check": "Official page shows a new date",
-      "provider": "deepseek",
-      "model": "",
-      "ours": null,
-      "theirs": "2026-12-14",
-      "scope": "https://api-docs.deepseek.com/updates",
-      "url": "https://api-docs.deepseek.com/updates"
-    },
-    {
       "check": "OpenRouter disagrees with a hand-curated file",
       "provider": "openai",
       "model": "openai/gpt-4o-2024-05-13",
