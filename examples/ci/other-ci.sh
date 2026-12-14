@@ -4,9 +4,12 @@
 set -e
 pip install endofmodel
 
-endofmodel scan . --fail-under-days 30                    # text report
-endofmodel scan . --format sarif -o endofmodel.sarif      # SARIF 2.1.0 for code-review tools
-endofmodel scan . --format json -o endofmodel.json        # for your own scripts
+# Write the reports first. Every scan exits 1 when the gate fails, so accept 1 here (still
+# stop on 2, a usage error) and let the last command decide the job.
+endofmodel scan . --fail-under-days 30 --format sarif -o endofmodel.sarif || [ $? -eq 1 ]
+endofmodel scan . --fail-under-days 30 --format json -o endofmodel.json || [ $? -eq 1 ]
+
+endofmodel scan . --fail-under-days 30                    # text report; fails the job
 
 # To accept one line on purpose, add "endofmodel: ignore" anywhere on it:
 #   LEGACY_MODEL = "gpt-4o-2024-05-13"  # endofmodel: ignore

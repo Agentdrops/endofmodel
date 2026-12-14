@@ -17,6 +17,12 @@ print(endofmodel.check("anthropic.claude-sonnet-4-5-20250929-v1:0").describe())
 # anthropic.claude-sonnet-4-5-20250929-v1:0 (bedrock) is deprecated and retires on 2027-04-08
 #   (115 days left) -> use claude-sonnet-5-5 [...]
 
+print(endofmodel.check("claude-sonnet-4-5@20250929").describe())
+# claude-sonnet-4-5@20250929 (vertex) was retired on 2026-12-08 and no longer works
+#   -> use claude-sonnet-4-6 [...]
+
+# Platforms can also keep a model longer than its author: Vertex ran Claude 3 Haiku for
+# four months after Anthropic's API retired it.
 print(endofmodel.check("claude-3-haiku-20240307").describe())
 # claude-3-haiku-20240307 (anthropic) was retired on 2026-04-20 and no longer works
 #   -> use claude-haiku-4-5-20251001 [...]

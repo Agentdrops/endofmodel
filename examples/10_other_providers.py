@@ -66,6 +66,7 @@ if os.environ.get("DEEPSEEK_API_KEY"):
         http_client=endofmodel.http_client(),
     )
     ask(deepseek, "deepseek-chat")
+    # Expected output (not captured: no DeepSeek key was at hand):
     # WARNING:endofmodel:endofmodel: deepseek-chat (deepseek) was retired on 2026-07-24 [...]
     # deepseek-chat (deepseek) was retired on 2026-07-24 and no longer works -> use deepseek-flash
 
@@ -87,6 +88,7 @@ if os.environ.get("AZURE_OPENAI_API_KEY") and os.environ.get("AZURE_OPENAI_ENDPO
         http_client=endofmodel.http_client(),
     )
     ask(azure, "gpt-4o-mini")
+    # Expected output (not captured: no Azure key was at hand), then the model's reply:
     # WARNING:endofmodel:endofmodel: gpt-4o-mini (azure) is deprecated and retires on 2027-04-14
     #   (121 days left) -> use gpt-6-luna [...]
 

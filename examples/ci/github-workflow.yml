@@ -10,6 +10,7 @@ jobs:
     permissions:
       contents: read
       security-events: write # only needed for upload-sarif
+      actions: read # only needed for upload-sarif in private repos
     steps:
       - uses: actions/checkout@v4
       - uses: Agentdrops/endofmodel@v0.6.1
