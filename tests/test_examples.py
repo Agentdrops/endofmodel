@@ -24,6 +24,10 @@ NEEDS_API = {
     "08_litellm.py": ("litellm", "OPENAI_API_KEY"),
     "09_langchain.py": ("langchain_openai", "OPENAI_API_KEY"),
 }
+# Examples that import an SDK but run without an API key (their live parts are skipped).
+NEEDS_PACKAGE = {
+    "10_other_providers.py": "openai",
+}
 
 
 @pytest.mark.parametrize("script", EXAMPLES, ids=lambda p: p.name)
@@ -40,6 +44,8 @@ def test_example_runs(script):
         pytest.importorskip(package)
         if not os.environ.get(key):
             pytest.skip(f"calls a real API; set {key} to run it")
+    if script.name in NEEDS_PACKAGE:
+        pytest.importorskip(NEEDS_PACKAGE[script.name])
     proc = subprocess.run(
         [sys.executable, str(script)], capture_output=True, text=True, env=env, timeout=120
     )
@@ -50,5 +56,5 @@ def test_example_runs(script):
 
 def test_all_examples_listed_in_readme():
     readme = (EXAMPLES_DIR / "README.md").read_text()
-    for script in EXAMPLES:
+    for script in EXAMPLES + sorted((EXAMPLES_DIR / "ci").iterdir()):
         assert script.name in readme, script.name

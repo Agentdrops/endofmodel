@@ -1,0 +1,22 @@
+# Copy to .github/workflows/endofmodel.yml
+# Fails the pull request when a model ID is retired or retires within 30 days, and shows
+# each finding as a comment on the exact line of the diff.
+name: endofmodel
+on: [pull_request]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # only needed for upload-sarif
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Agentdrops/endofmodel@v0.6.1
+        with:
+          path: . # files or folders, separated by spaces
+          fail-under-days: 30
+          # fail-on-findings: false   # report without failing the job
+          # Also list findings under Security -> Code scanning (public repos, or private
+          # repos with GitHub Advanced Security):
+          upload-sarif: true

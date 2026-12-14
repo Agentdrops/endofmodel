@@ -4,6 +4,9 @@ pip install endofmodel
 
 CLI equivalent (exits 1 when the build should fail):
     endofmodel scan ./src --fail-under-days 30
+    endofmodel scan ./src --format sarif -o endofmodel.sarif   # or --format json
+
+GitHub Action, pre-commit and other CI setups: see examples/ci/.
 """
 
 import sys
@@ -17,7 +20,11 @@ if len(sys.argv) > 1:
     root = Path(sys.argv[1])
 else:
     root = Path(tempfile.mkdtemp())
-    (root / "app.py").write_text('CHAT = "gpt-4o-2024-05-13"\nFAST = "gpt-6-luna"\n')
+    (root / "app.py").write_text(
+        'CHAT = "gpt-4o-2024-05-13"\n'
+        'FAST = "gpt-6-luna"\n'
+        'LEGACY = "gpt-4o-2024-05-13"  # endofmodel: ignore\n'  # skipped on purpose
+    )
     (root / "config.yaml").write_text("model: gpt-5-mini\n")
     (root / "README.md").write_text("We used to run gpt-4o-2024-05-13.\n")
 

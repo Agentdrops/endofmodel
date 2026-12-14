@@ -1,0 +1,8 @@
+# Copy to .pre-commit-config.yaml (or add the repo to yours), then: pre-commit install
+# Stops a commit that adds a retired model ID, or one retiring within 30 days.
+repos:
+  - repo: https://github.com/Agentdrops/endofmodel
+    rev: v0.6.1
+    hooks:
+      - id: endofmodel
+        # args: [--fail-under-days, "14"]
