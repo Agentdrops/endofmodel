@@ -308,6 +308,7 @@ To also get them as alerts in the **Security → Code scanning** tab, upload the
     permissions:
       contents: read
       security-events: write
+      actions: read  # private repos only
     steps:
       - uses: actions/checkout@v4
       - uses: Agentdrops/endofmodel@v0.6.1

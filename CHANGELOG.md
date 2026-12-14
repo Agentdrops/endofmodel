@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Examples for every feature.** Four new runnable examples: other providers through the runtime guard (OpenAI-compatible APIs, Azure OpenAI, native Groq, Mistral and Cohere SDKs), Bedrock and Vertex AI IDs, unknown models and silent redirects, and data refresh with your own registry entries. `examples/ci/` has copy-paste configs for the GitHub Action, pre-commit and other CI systems.
 - **Sync findings now reach a PR, for every provider** (maintainers). Findings the sync can't settle reached a PR only when some data had changed as well; otherwise they appeared only in the job summary. These include an official page listing several dates for one model, naming a model we don't have, or showing a new or removed date; an OpenRouter date a hand-curated file disagrees with; and a date deprecations.info, LiteLLM or models.dev disagrees with. They are now kept in `.github/state/needs-review.json`. A new one opens a PR marked REVIEW even when no data changed; that PR asks the maintainer for a review and doesn't merge itself. Merging it marks the findings as seen. HOLD PRs ask for a review too. Clean data changes still merge themselves.
 - **Sync PR descriptions show sources.** A PR that changes data opens with a "Changes in this PR" table (old value, new value, and a link to the official page or OpenRouter page it came from). A PR with new findings has a "Needs your review" table, with endofmodel's date and the other source's date, each linked to its page. Fixes go in a separate PR to `main`: every sync rebuilds the bot's branch.
 
