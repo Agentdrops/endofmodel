@@ -221,7 +221,8 @@ class PageResult:
     new_dates: list = field(default_factory=list)
     gone_dates: list = field(default_factory=list)
     unknown: set = field(default_factory=set)  # new IDs endofmodel has no entry for
-    # {new date: [model IDs written next to it on the page]}, where the page tells.
+    # {date: [model IDs written next to it on the page]}, where the page tells: for a new
+    # date from the page as it is now, for a removed one from the previous snapshot.
     date_models: dict = field(default_factory=dict)
 
     @property
@@ -241,6 +242,7 @@ def check(pages, state: dict, known: set, get=fetch):
             res.error = str(exc)[:200]
             continue
         ids, found_dates = model_ids(text), dates(text)
+        near = models_by_date(text)
         if len(text) < 500 or not ids:
             # An error page or a page that now needs JavaScript: keep the last good snapshot.
             res.error = f"page loaded but shows no model IDs ({len(text)} characters)"
@@ -252,6 +254,9 @@ def check(pages, state: dict, known: set, get=fetch):
             "provider": provider,
             "ids": sorted(ids),
             "dates": sorted(found_dates),
+            # Which models each date is written next to. Kept so that a date that later
+            # leaves the page can still be reported with its model: by then the text is gone.
+            "date_models": dict(sorted(near.items())),
         }
         if old is None:
             # No earlier snapshot to compare with: every ID on the page is new to the watch,
@@ -264,9 +269,9 @@ def check(pages, state: dict, known: set, get=fetch):
         res.gone_ids = sorted(before_ids - ids)
         res.new_dates = sorted(found_dates - before_dates)
         res.gone_dates = sorted(before_dates - found_dates)
-        if res.new_dates:
-            near = models_by_date(text)
-            res.date_models = {d: near[d] for d in res.new_dates if d in near}
+        was_near = old.get("date_models", {})
+        res.date_models = {d: near[d] for d in res.new_dates if d in near}
+        res.date_models.update({d: was_near[d] for d in res.gone_dates if d in was_near})
         res.unknown = {i for i in res.new_ids if i not in known and normalize(i)[0] not in known}
     return results
 
@@ -289,7 +294,7 @@ def review_doc(results) -> dict:
         rows = [(UNKNOWN_CHECK, i, None) for i in sorted(r.unknown)]
         # One row per model written next to the date; none when the page doesn't tell.
         rows += [(NEW_DATE_CHECK, m, d) for d in r.new_dates for m in r.date_models.get(d, [""])]
-        rows += [(GONE_DATE_CHECK, "", d) for d in r.gone_dates]
+        rows += [(GONE_DATE_CHECK, m, d) for d in r.gone_dates for m in r.date_models.get(d, [""])]
         items += [
             {
                 "check": check,
@@ -303,6 +308,11 @@ def review_doc(results) -> dict:
             for check, model, theirs in rows
         ]
     return {"checked": checked, "items": items}
+
+
+def _dated(r, some_dates: list) -> str:
+    """The dates, each followed by the models written next to it, where known."""
+    return ", ".join(d + "".join(f" (`{m}`)" for m in r.date_models.get(d, [])) for d in some_dates)
 
 
 def markdown(results) -> str:
@@ -324,16 +334,11 @@ def markdown(results) -> str:
             ]
             out.append("- New model IDs: " + ", ".join(marked))
         if r.new_dates:
-            out.append(
-                "- New dates: "
-                + ", ".join(
-                    d + "".join(f" (`{m}`)" for m in r.date_models.get(d, [])) for d in r.new_dates
-                )
-            )
+            out.append("- New dates: " + _dated(r, r.new_dates))
         if r.gone_ids:
             out.append("- No longer on the page: " + ", ".join(f"`{i}`" for i in r.gone_ids))
         if r.gone_dates:
-            out.append("- Dates no longer on the page: " + ", ".join(r.gone_dates))
+            out.append("- Dates no longer on the page: " + _dated(r, r.gone_dates))
         out.append("")
     if failed:
         out += ["### Unreachable (previous snapshot kept)", ""]
