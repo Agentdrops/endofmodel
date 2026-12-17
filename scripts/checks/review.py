@@ -61,14 +61,16 @@ def load(paths: list) -> tuple:
 
 def load_from_docs(docs: list) -> tuple:
     """``(items, changes, checked)`` from the steps' ``--review-out`` documents. Items are
-    deduplicated and sorted."""
+    deduplicated and sorted; one that names no model is left out."""
     found, changes, checked = {}, [], set()
     for doc in docs:
         if not isinstance(doc, dict):
             continue
         checked.update(c for c in doc.get("checked", []) if isinstance(c, str))
         for item in doc.get("items", []):
-            if isinstance(item, dict):
+            # Every finding names its model: one without a model is dropped, whichever step
+            # wrote it, so the PR never shows a row with an empty model.
+            if isinstance(item, dict) and str(item.get("model") or "").strip():
                 clean = {f: item.get(f) for f in (*FIELDS, "url")}
                 if not clean["scope"]:
                     del clean["scope"]
@@ -199,10 +201,9 @@ def markdown(new: list, changes: list, seen: int, sources: Sources) -> str:
             "|---|---|---|---|---|",
         ]
         for i in new:
-            ours = _link(i["ours"] or "no date", sources.url(i["provider"], i["model"] or ""))
+            ours = _link(i["ours"] or "no date", sources.url(i["provider"], i["model"]))
             theirs = _link(i["theirs"] or "no date", i.get("url"))
-            model = f"`{i['model']}`" if i["model"] else "(see page)"
-            out.append(f"| {i['check']} | {i['provider']} | {model} | {ours} | {theirs} |")
+            out.append(f"| {i['check']} | {i['provider']} | `{i['model']}` | {ours} | {theirs} |")
         out.append("")
     return "\n".join(out)
 

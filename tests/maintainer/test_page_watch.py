@@ -71,8 +71,8 @@ def test_a_new_date_names_the_model_written_next_to_it():
     assert dated == {
         ("2026-12-28", "pplx-flash-v1.2"),
         ("2027-01-05", "old-model-1"),
-        ("2027-01-09", ""),  # no model near it: the PR says "(see page)"
-    }
+    }  # 2027-01-09 has no model near it: not a finding
+    assert all(i["model"] for i in items)
     assert "2026-12-28 (`pplx-flash-v1.2`)" in page_watch.markdown([res])
 
     # The date leaves the page: its model is taken from the snapshot of the run before.
@@ -84,8 +84,8 @@ def test_a_new_date_names_the_model_written_next_to_it():
     assert removed == {
         ("2026-12-28", "pplx-flash-v1.2"),
         ("2027-01-05", "old-model-1"),
-        ("2027-01-09", ""),
     }
+    assert all(i["model"] for i in items)
     assert "2026-12-28 (`pplx-flash-v1.2`)" in page_watch.markdown([gone])
     # A snapshot written before models were kept has none: the date is reported without one.
     state[PAGES[0][1]].pop("date_models")

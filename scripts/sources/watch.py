@@ -292,9 +292,10 @@ def review_doc(results) -> dict:
             continue
         checked += [f"{c} @ {r.url}" for c in checks]
         rows = [(UNKNOWN_CHECK, i, None) for i in sorted(r.unknown)]
-        # One row per model written next to the date; none when the page doesn't tell.
-        rows += [(NEW_DATE_CHECK, m, d) for d in r.new_dates for m in r.date_models.get(d, [""])]
-        rows += [(GONE_DATE_CHECK, m, d) for d in r.gone_dates for m in r.date_models.get(d, [""])]
+        # One row per model written next to the date. A date the page gives no model for is
+        # not a finding (a person can't act on a date alone); it stays in the page report.
+        rows += [(NEW_DATE_CHECK, m, d) for d in r.new_dates for m in r.date_models.get(d, [])]
+        rows += [(GONE_DATE_CHECK, m, d) for d in r.gone_dates for m in r.date_models.get(d, [])]
         items += [
             {
                 "check": check,
