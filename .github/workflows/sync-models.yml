@@ -5,8 +5,9 @@ name: Sync model data
 # the tests pass, unless a person has to look. Then it stays open, asks MAINTAINER (below)
 # for a review, and only a person merges it:
 #
-#   * HOLD (a draft PR): a safety rule below tripped, OpenRouter's response was refused, or
-#     an official page disagrees with most of our data.
+#   * HOLD (a draft PR): a safety rule below tripped, OpenRouter's response was refused,
+#     an official page disagrees with most of our data, or the tests fail on the synced
+#     data (a test expects a date a source has changed: the PR lists the failing tests).
 #   * REVIEW: an official page shows a model ID endofmodel has no entry for, which a person
 #     must add (step 3), or there is a new finding a script may not settle (step 6).
 #
@@ -132,11 +133,39 @@ jobs:
           done > "$RUNNER_TEMP/sync-report.md"
           cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # The sync only writes data, so a failing test means a source changed a value a test
+      # expects (OpenRouter gave a model a date, say). That must not stop the run with
+      # nothing to show: the PR is still opened, as HOLD, with the failing tests at the top
+      # of its description, and the run ends red (last step).
       - name: Validate registry
+        id: validate
         run: |
           ruff check .
           ruff format --check .
-          pytest -q
+          if pytest -q -p no:warnings > "$RUNNER_TEMP/pytest.txt" 2>&1; then
+            tail -n 3 "$RUNNER_TEMP/pytest.txt"
+            echo "tests=passed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/pytest.txt"
+          echo "tests=failed" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Tests fail on the synced data"
+            echo
+            echo "A source changed a value these tests expect, so this PR is held. Check the"
+            echo "change below against the official page. Where it is right, update the tests"
+            echo "in a separate PR to \`main\`: the next sync then passes and this PR is"
+            echo "no longer held."
+            echo
+            echo '```'
+            grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.txt" | cut -c1-300 | head -n 40
+            tail -n 1 "$RUNNER_TEMP/pytest.txt"
+            echo '```'
+            echo
+          } > "$RUNNER_TEMP/tests.md"
+          cat "$RUNNER_TEMP/tests.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/tests.md" "$RUNNER_TEMP/sync-report.md" > "$RUNNER_TEMP/body.md"
+          mv "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/sync-report.md"
 
       - name: Open or update PR
         id: pr
@@ -153,11 +182,13 @@ jobs:
             .github/state/providers-seen.json
             .github/state/needs-review.json
           commit-message: "chore(registry): daily model data sync"
-          # HOLD when the safety rules flag a change, OpenRouter's response was refused, or an
-          # official page disagrees with most of our data (its layout probably changed).
+          # HOLD when the safety rules flag a change, OpenRouter's response was refused, an
+          # official page disagrees with most of our data (its layout probably changed), or
+          # the tests fail on the synced data.
           title: >-
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
-            || steps.pages.outputs.hold == 'true') && 'HOLD: '
+            || steps.pages.outputs.hold == 'true' || steps.validate.outputs.tests == 'failed')
+            && 'HOLD: '
             || ((steps.watch.outputs.review == 'true' || steps.review.outputs.review == 'true')
             && 'REVIEW: ' || '') }}chore(registry):
             daily model data sync
@@ -165,12 +196,14 @@ jobs:
           # HOLD (plain true only applies when the PR is created).
           draft: >-
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
-            || steps.pages.outputs.hold == 'true') && 'always-true' || 'false' }}
+            || steps.pages.outputs.hold == 'true' || steps.validate.outputs.tests == 'failed')
+            && 'always-true' || 'false' }}
           body-path: ${{ runner.temp }}/sync-report.md
           # Ask for a review only when the PR waits for a person; a clean one merges itself.
           reviewers: >-
             ${{ (steps.guard.outputs.hold == 'true' || steps.openrouter.outputs.hold == 'true'
-            || steps.pages.outputs.hold == 'true' || steps.watch.outputs.review == 'true'
+            || steps.pages.outputs.hold == 'true' || steps.validate.outputs.tests == 'failed'
+            || steps.watch.outputs.review == 'true'
             || steps.review.outputs.review == 'true') && env.MAINTAINER || '' }}
 
       # Merge only a clean run: tests passed (the step above), nothing held, no new model
@@ -181,8 +214,8 @@ jobs:
       - name: Merge the PR when nothing needs a person
         if: >-
           steps.guard.outputs.hold != 'true' && steps.openrouter.outputs.hold != 'true'
-          && steps.pages.outputs.hold != 'true' && steps.watch.outputs.review != 'true'
-          && steps.review.outputs.review != 'true'
+          && steps.pages.outputs.hold != 'true' && steps.validate.outputs.tests == 'passed'
+          && steps.watch.outputs.review != 'true' && steps.review.outputs.review != 'true'
         env:
           GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
         run: |
@@ -190,3 +223,10 @@ jobs:
           if [ -z "$PR" ]; then echo "No open sync PR: nothing to merge."; exit 0; fi
           gh pr ready "$PR" || true
           gh pr merge "$PR" --squash --delete-branch
+
+      # The PR above is open and held; the run still ends red so the failure shows in Actions.
+      - name: Fail the run when the tests failed
+        if: steps.validate.outputs.tests == 'failed'
+        run: |
+          echo "::error::Tests fail on the synced data. See the HOLD sync PR for the list."
+          exit 1

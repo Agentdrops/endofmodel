@@ -163,6 +163,32 @@ def dates(text: str) -> set:
     return found
 
 
+# A line with more IDs than this is a whole table or page on one line: no help in telling
+# which model a date belongs to.
+_MAX_IDS_PER_DATE = 4
+
+
+def models_by_date(text: str) -> dict:
+    """``{date: [model IDs written next to it]}``: the IDs on the same line as the date (a
+    table row, a sentence), else in the same paragraph. A date with no ID nearby, or with
+    too many to tell, is left out."""
+    out: dict = {}
+    for block in re.split(r"\n\s*\n", text):
+        in_block = dates(block)
+        if not in_block:
+            continue
+        on_lines: dict = {}
+        for line in block.splitlines():
+            ids = model_ids(line)
+            for d in dates(line):
+                on_lines.setdefault(d, set()).update(ids)
+        for d in in_block:
+            ids = on_lines.get(d) or model_ids(block)
+            if 0 < len(ids) <= _MAX_IDS_PER_DATE:
+                out.setdefault(d, set()).update(ids)
+    return {d: sorted(ids) for d, ids in out.items() if len(ids) <= _MAX_IDS_PER_DATE}
+
+
 def known_ids(data_dir: Path = DATA_DIR) -> set:
     """Every model ID endofmodel has, in several spellings, to tell new IDs from known ones."""
     known = set()
@@ -195,6 +221,8 @@ class PageResult:
     new_dates: list = field(default_factory=list)
     gone_dates: list = field(default_factory=list)
     unknown: set = field(default_factory=set)  # new IDs endofmodel has no entry for
+    # {new date: [model IDs written next to it on the page]}, where the page tells.
+    date_models: dict = field(default_factory=dict)
 
     @property
     def changed(self) -> bool:
@@ -236,6 +264,9 @@ def check(pages, state: dict, known: set, get=fetch):
         res.gone_ids = sorted(before_ids - ids)
         res.new_dates = sorted(found_dates - before_dates)
         res.gone_dates = sorted(before_dates - found_dates)
+        if res.new_dates:
+            near = models_by_date(text)
+            res.date_models = {d: near[d] for d in res.new_dates if d in near}
         res.unknown = {i for i in res.new_ids if i not in known and normalize(i)[0] not in known}
     return results
 
@@ -256,7 +287,8 @@ def review_doc(results) -> dict:
             continue
         checked += [f"{c} @ {r.url}" for c in checks]
         rows = [(UNKNOWN_CHECK, i, None) for i in sorted(r.unknown)]
-        rows += [(NEW_DATE_CHECK, "", d) for d in r.new_dates]
+        # One row per model written next to the date; none when the page doesn't tell.
+        rows += [(NEW_DATE_CHECK, m, d) for d in r.new_dates for m in r.date_models.get(d, [""])]
         rows += [(GONE_DATE_CHECK, "", d) for d in r.gone_dates]
         items += [
             {
@@ -292,7 +324,12 @@ def markdown(results) -> str:
             ]
             out.append("- New model IDs: " + ", ".join(marked))
         if r.new_dates:
-            out.append("- New dates: " + ", ".join(r.new_dates))
+            out.append(
+                "- New dates: "
+                + ", ".join(
+                    d + "".join(f" (`{m}`)" for m in r.date_models.get(d, [])) for d in r.new_dates
+                )
+            )
         if r.gone_ids:
             out.append("- No longer on the page: " + ", ".join(f"`{i}`" for i in r.gone_ids))
         if r.gone_dates:
