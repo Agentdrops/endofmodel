@@ -71,9 +71,26 @@ def test_a_new_date_names_the_model_written_next_to_it():
     assert dated == {
         ("2026-12-28", "pplx-flash-v1.2"),
         ("2027-01-05", "old-model-1"),
-        ("2027-01-09", ""),  # no model near it: the PR says "(see page)"
-    }
+    }  # 2027-01-09 has no model near it: not a finding
+    assert all(i["model"] for i in items)
     assert "2026-12-28 (`pplx-flash-v1.2`)" in page_watch.markdown([res])
+
+    # The date leaves the page: its model is taken from the snapshot of the run before.
+    assert state[PAGES[0][1]]["date_models"]["2026-12-28"] == ["pplx-flash-v1.2"]
+    gone = run(state, WEEK1)
+    assert "2026-12-28" in gone.gone_dates
+    items = page_watch.review_doc([gone])["items"]
+    removed = {(i["theirs"], i["model"]) for i in items if i["check"] == page_watch.GONE_DATE_CHECK}
+    assert removed == {
+        ("2026-12-28", "pplx-flash-v1.2"),
+        ("2027-01-05", "old-model-1"),
+    }
+    assert all(i["model"] for i in items)
+    assert "2026-12-28 (`pplx-flash-v1.2`)" in page_watch.markdown([gone])
+    # A snapshot written before models were kept has none: the date is reported without one.
+    state[PAGES[0][1]].pop("date_models")
+    state[PAGES[0][1]]["dates"].append("2027-08-08")
+    assert run(state, WEEK1).date_models == {}
 
 
 def test_a_failed_or_empty_page_keeps_the_last_snapshot():

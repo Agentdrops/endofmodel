@@ -47,6 +47,13 @@ def _key(item: dict) -> tuple:
     return tuple(item.get(f) or "" for f in FIELDS)
 
 
+def _named(item) -> bool:
+    """Whether ``item`` is a finding that names its model. One that doesn't is never
+    reported or stored, whichever step wrote it and whenever: the PR shows no row with an
+    empty model."""
+    return isinstance(item, dict) and bool(str(item.get("model") or "").strip())
+
+
 def load(paths: list) -> tuple:
     """``(items, changes, checked)`` from the given files. A missing or unreadable file (its
     step failed) adds nothing."""
@@ -61,14 +68,14 @@ def load(paths: list) -> tuple:
 
 def load_from_docs(docs: list) -> tuple:
     """``(items, changes, checked)`` from the steps' ``--review-out`` documents. Items are
-    deduplicated and sorted."""
+    deduplicated and sorted; one that names no model is left out."""
     found, changes, checked = {}, [], set()
     for doc in docs:
         if not isinstance(doc, dict):
             continue
         checked.update(c for c in doc.get("checked", []) if isinstance(c, str))
         for item in doc.get("items", []):
-            if isinstance(item, dict):
+            if _named(item):
                 clean = {f: item.get(f) for f in (*FIELDS, "url")}
                 if not clean["scope"]:
                     del clean["scope"]
@@ -96,7 +103,9 @@ def update(items: list, state: Path = STATE, checked: set | None = None) -> list
     if state.exists():
         try:
             doc = json.loads(state.read_text(encoding="utf-8"))
-            old = [i for i in doc.get("items", []) if isinstance(i, dict)]
+            # Not the ones stored without a model (the page watch used to write them):
+            # kept below when their check couldn't run, they would stay in the file.
+            old = [i for i in doc.get("items", []) if _named(i)]
         except (ValueError, AttributeError):
             old = []
     before = {_key(i) for i in old}
@@ -199,10 +208,9 @@ def markdown(new: list, changes: list, seen: int, sources: Sources) -> str:
             "|---|---|---|---|---|",
         ]
         for i in new:
-            ours = _link(i["ours"] or "no date", sources.url(i["provider"], i["model"] or ""))
+            ours = _link(i["ours"] or "no date", sources.url(i["provider"], i["model"]))
             theirs = _link(i["theirs"] or "no date", i.get("url"))
-            model = f"`{i['model']}`" if i["model"] else "(see page)"
-            out.append(f"| {i['check']} | {i['provider']} | {model} | {ours} | {theirs} |")
+            out.append(f"| {i['check']} | {i['provider']} | `{i['model']}` | {ours} | {theirs} |")
         out.append("")
     return "\n".join(out)
 

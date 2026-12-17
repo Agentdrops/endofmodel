@@ -161,11 +161,12 @@ def test_every_source_writes_review_rows():
     assert doc["items"][0]["theirs"] == "2027-01-01, 2027-02-01"
     assert doc["checked"] == [pages.CONFLICT_CHECK]
 
-    w = watch.PageResult("xai", "https://docs.x.ai/models", new_dates=["2027-05-01"])
+    w = watch.PageResult("xai", "https://docs.x.ai/models", new_dates=["2027-05-01", "2027-06-01"])
+    w.date_models = {"2027-05-01": ["grok-9"]}  # 2027-06-01 has no model: not a finding
     w.unknown = {"grok-9"}
     doc = watch.review_doc([w])
     assert [i["check"] for i in doc["items"]] == [watch.UNKNOWN_CHECK, watch.NEW_DATE_CHECK]
-    assert all(i["url"] == "https://docs.x.ai/models" for i in doc["items"])
+    assert all(i["url"] == "https://docs.x.ai/models" and i["model"] for i in doc["items"])
     failed = watch.PageResult("xai", "https://docs.x.ai/models", error="timeout")
     assert watch.review_doc([failed])["checked"] == []  # keeps earlier findings
 
@@ -215,8 +216,10 @@ def test_watch_findings_are_scoped_to_their_page(tmp_path):
     from scripts.sources import watch
 
     a, b = "https://a.example/deprecations", "https://b.example/changelog"
-    ok = watch.PageResult("xai", a, new_dates=["2027-05-01"])
-    first = watch.review_doc([ok, watch.PageResult("xai", b, new_dates=["2027-05-01"])])
+    near = {"2027-05-01": ["grok-9"]}
+    ok = watch.PageResult("xai", a, new_dates=["2027-05-01"], date_models=near)
+    other = watch.PageResult("xai", b, new_dates=["2027-05-01"], date_models=near)
+    first = watch.review_doc([ok, other])
     items, _, checked = review.load_from_docs([first])
     assert len(items) == 2  # the same date on two pages is two findings
     state = tmp_path / "state.json"
@@ -227,3 +230,42 @@ def test_watch_findings_are_scoped_to_their_page(tmp_path):
     review.update(items, state, checked)
     kept = json.loads(state.read_text())["items"]
     assert [i["scope"] for i in kept] == [b]  # a's resolved finding dropped, b's kept
+
+
+def test_a_finding_without_a_model_is_never_reported(tmp_path):
+    # Whichever step writes it: no row with an empty model reaches the PR or the state file.
+    named = {
+        "check": "c",
+        "provider": "xai",
+        "model": "grok-9",
+        "ours": None,
+        "theirs": "2027-05-01",
+    }
+    docs = [
+        {
+            "items": [
+                named,
+                {**named, "model": ""},
+                {**named, "model": None},
+                {**named, "model": " "},
+            ]
+        }
+    ]
+    items, _, checked = review.load_from_docs(docs)
+    assert [i["model"] for i in items] == ["grok-9"]
+    state = tmp_path / "state.json"
+    review.update(items, state, checked)
+    assert all(i["model"] for i in json.loads(state.read_text())["items"])
+    text = review.markdown(items, [], 0, review.Sources())
+    assert "| `grok-9` |" in text and "(see page)" not in text and "| `` |" not in text
+
+
+def test_a_stored_finding_without_a_model_is_not_kept(tmp_path):
+    # The page watch used to store removed dates with no model. When its check can't run
+    # (the page failed to load), stored findings are kept: but not one without a model.
+    stored = {"check": "c", "provider": "xai", "ours": None, "theirs": "2027-05-01", "scope": "u"}
+    state = tmp_path / "state.json"
+    old = [{**stored, "model": ""}, {**stored, "model": None}, {**stored, "model": "grok-9"}]
+    state.write_text(json.dumps({"items": old}))
+    assert review.update([], state, checked=set()) == []  # "c @ u" didn't run
+    assert [i["model"] for i in json.loads(state.read_text())["items"]] == ["grok-9"]
