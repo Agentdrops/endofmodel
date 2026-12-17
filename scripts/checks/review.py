@@ -47,6 +47,13 @@ def _key(item: dict) -> tuple:
     return tuple(item.get(f) or "" for f in FIELDS)
 
 
+def _named(item) -> bool:
+    """Whether ``item`` is a finding that names its model. One that doesn't is never
+    reported or stored, whichever step wrote it and whenever: the PR shows no row with an
+    empty model."""
+    return isinstance(item, dict) and bool(str(item.get("model") or "").strip())
+
+
 def load(paths: list) -> tuple:
     """``(items, changes, checked)`` from the given files. A missing or unreadable file (its
     step failed) adds nothing."""
@@ -68,9 +75,7 @@ def load_from_docs(docs: list) -> tuple:
             continue
         checked.update(c for c in doc.get("checked", []) if isinstance(c, str))
         for item in doc.get("items", []):
-            # Every finding names its model: one without a model is dropped, whichever step
-            # wrote it, so the PR never shows a row with an empty model.
-            if isinstance(item, dict) and str(item.get("model") or "").strip():
+            if _named(item):
                 clean = {f: item.get(f) for f in (*FIELDS, "url")}
                 if not clean["scope"]:
                     del clean["scope"]
@@ -98,7 +103,9 @@ def update(items: list, state: Path = STATE, checked: set | None = None) -> list
     if state.exists():
         try:
             doc = json.loads(state.read_text(encoding="utf-8"))
-            old = [i for i in doc.get("items", []) if isinstance(i, dict)]
+            # Not the ones stored without a model (the page watch used to write them):
+            # kept below when their check couldn't run, they would stay in the file.
+            old = [i for i in doc.get("items", []) if _named(i)]
         except (ValueError, AttributeError):
             old = []
     before = {_key(i) for i in old}

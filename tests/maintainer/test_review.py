@@ -258,3 +258,14 @@ def test_a_finding_without_a_model_is_never_reported(tmp_path):
     assert all(i["model"] for i in json.loads(state.read_text())["items"])
     text = review.markdown(items, [], 0, review.Sources())
     assert "| `grok-9` |" in text and "(see page)" not in text and "| `` |" not in text
+
+
+def test_a_stored_finding_without_a_model_is_not_kept(tmp_path):
+    # The page watch used to store removed dates with no model. When its check can't run
+    # (the page failed to load), stored findings are kept: but not one without a model.
+    stored = {"check": "c", "provider": "xai", "ours": None, "theirs": "2027-05-01", "scope": "u"}
+    state = tmp_path / "state.json"
+    old = [{**stored, "model": ""}, {**stored, "model": None}, {**stored, "model": "grok-9"}]
+    state.write_text(json.dumps({"items": old}))
+    assert review.update([], state, checked=set()) == []  # "c @ u" didn't run
+    assert [i["model"] for i in json.loads(state.read_text())["items"]] == ["grok-9"]
