@@ -159,14 +159,19 @@ def test_upstage_deprecated_document_models(model, deprecated_on, retires_on, re
     [
         ("gpt-5", None, "2026-12-11", Status.DEPRECATED),
         ("openai/gpt-5", None, "2026-12-11", Status.DEPRECATED),
-        # OpenRouter lists it as available (its "active" list), with no date of its own.
-        ("openai/gpt-5", "openrouter", None, Status.ACTIVE),
     ],
 )
-def test_perplexity_entries_do_not_change_author_or_openrouter_answers(
-    model, provider, retires_on, status
-):
+def test_perplexity_entries_do_not_change_the_author_answer(model, provider, retires_on, status):
     result = check(model, provider, today=TODAY)
     assert result.status == status
     assert result.provider == (provider or "openai")
     assert result.retires_on == (date.fromisoformat(retires_on) if retires_on else None)
+
+
+def test_perplexity_entries_do_not_change_the_openrouter_answer():
+    # openrouter.json is rewritten by the daily sync, so no date of OpenRouter's is fixed
+    # here (a fixed one fails the sync the day OpenRouter changes it). Asked about
+    # OpenRouter, the answer comes from OpenRouter's file, never OpenAI's date.
+    result = check("openai/gpt-5", "openrouter", today=TODAY)
+    assert result.provider == "openrouter"
+    assert result.retires_on != date(2026, 12, 11)

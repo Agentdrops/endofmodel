@@ -40,11 +40,40 @@ def test_first_run_records_then_reports_only_changes():
     assert res.new_ids == ["gpt-made-up-0009"]
     assert res.unknown == {"gpt-made-up-0009"}  # not in endofmodel's data
     assert res.new_dates == ["2027-03-03"]
+    assert res.date_models == {"2027-03-03": ["gpt-4.1", "gpt-made-up-0009"]}  # its table row
     text = page_watch.markdown([res])
     assert "`gpt-made-up-0009` **(not in endofmodel)**" in text and "1 changed" in text
 
     gone = run(state, WEEK1)
     assert gone.gone_ids == ["gpt-made-up-0009"] and gone.gone_dates == ["2027-03-03"]
+
+
+def test_a_new_date_names_the_model_written_next_to_it():
+    # A changelog in prose: the model is on the date's line, or in its paragraph.
+    prose = (
+        "**Decisions API**\n\n`pplx-flash-v1.2` is deprecated. It sunsets on December 28, 2026.\n\n"
+        "Change to `pplx-flash-v1.3` before that date.\n\n"
+        "`old-model-1` is deprecated.\nIt retires on 2027-01-05.\n\n"
+        "Office hours move to January 9, 2027.\n"
+    )
+    near = page_watch.models_by_date(prose)
+    assert near == {"2026-12-28": ["pplx-flash-v1.2"], "2027-01-05": ["old-model-1"]}
+    # A whole table on one line tells nothing: the date is left without a model.
+    row = " ".join(f"model-{n}" for n in range(9)) + " 2027-02-02"
+    assert page_watch.models_by_date(row) == {}
+
+    state = {}
+    run(state, WEEK1)
+    res = run(state, WEEK1 + "\n" + prose)
+    assert res.date_models["2026-12-28"] == ["pplx-flash-v1.2"]
+    items = page_watch.review_doc([res])["items"]
+    dated = {(i["theirs"], i["model"]) for i in items if i["check"] == page_watch.NEW_DATE_CHECK}
+    assert dated == {
+        ("2026-12-28", "pplx-flash-v1.2"),
+        ("2027-01-05", "old-model-1"),
+        ("2027-01-09", ""),  # no model near it: the PR says "(see page)"
+    }
+    assert "2026-12-28 (`pplx-flash-v1.2`)" in page_watch.markdown([res])
 
 
 def test_a_failed_or_empty_page_keeps_the_last_snapshot():

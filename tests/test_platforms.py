@@ -425,9 +425,12 @@ def test_azure_deployment_named_after_a_model_is_still_checked():
 def test_retirement_is_per_platform():
     # OpenAI retires gpt-5 on its API on 2026-12-11; OpenRouter keeps serving it through
     # Azure, and Azure has its own date. Each platform only gets its own schedule.
+    # OpenRouter's own date is rewritten by the daily sync, so it isn't fixed here.
     day = date(2026, 12, 12)
     assert check("gpt-5", "openai", today=day).status is Status.RETIRED
-    assert check("openai/gpt-5", "openrouter", today=day).is_ok
+    on_openrouter = check("openai/gpt-5", "openrouter", today=day)
+    assert on_openrouter.status is not Status.RETIRED
+    assert on_openrouter.retires_on != date(2026, 12, 11)
     assert check("gpt-5", "azure", today=day).retires_on == date(2027, 2, 9)
     # Every OpenRouter provider leaves o3 that day, so OpenRouter retires it too.
     assert check("openai/o3", "openrouter", today=day).status is Status.RETIRED
