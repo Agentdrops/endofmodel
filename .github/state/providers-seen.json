@@ -1,6 +1,8 @@
 {
  "LiteLLM": [
+  "abliteration",
   "aiand",
+  "anthropic_google_cloud",
   "baseten",
   "cerebras",
   "chatgpt",
@@ -25,6 +27,7 @@
   "above",
   "agnes",
   "aihubmix",
+  "aixy",
   "alibaba-cn",
   "alibaba-coding-plan",
   "alibaba-coding-plan-cn",
@@ -37,6 +40,7 @@
   "baseten",
   "boundless",
   "cline-pass",
+  "cloudflare-workers-ai",
   "crusoe",
   "databricks",
   "deepinfra",
@@ -56,6 +60,7 @@
   "kimi-code-plan-global",
   "llmgateway",
   "merge-gateway",
+  "meta",
   "minimax",
   "minimax-cn",
   "minimax-cn-coding-plan",
@@ -87,6 +92,7 @@
   "vercel",
   "volcengine",
   "volcengine-coding-plan",
+  "wandb",
   "xpersona",
   "zai-coding-plan",
   "zenmux"
