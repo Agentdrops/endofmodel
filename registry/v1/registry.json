@@ -1,7 +1,7 @@
 {
  "format": 1,
- "data_version": "2026-12-14.75a61681",
- "snapshot_date": "2026-12-14",
+ "data_version": "2026-12-17.88f67b9a",
+ "snapshot_date": "2026-12-17",
  "providers": [
   {
    "provider": "ai21",
@@ -6851,7 +6851,7 @@
   },
   {
    "provider": "openrouter",
-   "snapshot_date": "2026-12-14",
+   "snapshot_date": "2026-12-17",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -7074,6 +7074,51 @@
     },
     {
      "ids": [
+      "google/gemini-2.5-pro-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-28",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/google/gemini-2.5-pro-preview"
+    },
+    {
+     "ids": [
+      "google/gemini-3-pro-image-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-28",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/google/gemini-3-pro-image-preview"
+    },
+    {
+     "ids": [
+      "google/gemini-3.1-flash-image-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-28",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/google/gemini-3.1-flash-image-preview"
+    },
+    {
+     "ids": [
+      "google/gemini-3.1-flash-lite-preview"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-28",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/google/gemini-3.1-flash-lite-preview"
+    },
+    {
+     "ids": [
+      "perplexity/pplx-decider-flash-v1.2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-28",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/perplexity/pplx-decider-flash-v1.2"
+    },
+    {
+     "ids": [
       "fish-audio/s1"
      ],
      "deprecated_on": null,
@@ -7137,6 +7182,15 @@
     },
     {
      "ids": [
+      "anthropic/claude-opus-4.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-01-08",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/anthropic/claude-opus-4.1"
+    },
+    {
+     "ids": [
       "inclusionai/lingsante-3.1-air-vl"
      ],
      "deprecated_on": null,
@@ -7155,6 +7209,42 @@
     },
     {
      "ids": [
+      "openai/gpt-audio"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-01-20",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-audio"
+    },
+    {
+     "ids": [
+      "openai/gpt-audio-mini"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-01-20",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-audio-mini"
+    },
+    {
+     "ids": [
+      "openai/gpt-5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-02-09",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-5"
+    },
+    {
+     "ids": [
+      "openai/gpt-5-nano"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-02-09",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-5-nano"
+    },
+    {
+     "ids": [
       "openai/gpt-image-2"
      ],
      "deprecated_on": null,
@@ -7164,12 +7254,30 @@
     },
     {
      "ids": [
+      "google/gemini-2.5-flash-image"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-03-15",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/google/gemini-2.5-flash-image"
+    },
+    {
+     "ids": [
       "anthropic/claude-sonnet-4.5"
      ],
      "deprecated_on": null,
      "retires_on": "2027-03-30",
      "replacement": null,
      "notice_url": "https://openrouter.ai/anthropic/claude-sonnet-4.5"
+    },
+    {
+     "ids": [
+      "openai/gpt-4.1-mini"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-04-14",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-4.1-mini"
     },
     {
      "ids": [
@@ -7368,6 +7476,7 @@
     "google/gemini-4-hydrogen",
     "google/gemini-4-neon",
     "google/gemini-decision-1",
+    "google/gemini-decision-2",
     "google/gemini-embedding-001",
     "google/gemini-embedding-2",
     "google/gemini-embedding-2-preview",
@@ -7383,6 +7492,7 @@
     "google/gemma-4-31b-it",
     "google/lyria-3-clip-preview",
     "google/lyria-3-pro-preview",
+    "google/lyria-4",
     "google/veo-3.1",
     "google/veo-3.1-fast",
     "google/veo-3.1-lite",
@@ -7398,7 +7508,6 @@
     "heygen/heygen-voice-1-turbo",
     "ibm-granite/granite-4.2-8b",
     "inclusionai/ling-3.0-flash",
-    "inclusionai/ling-3.0-flash-vl",
     "inclusionai/ling-3.1-flash",
     "inclusionai/ling-3.2-air",
     "inclusionai/ling-3.2-flash",
@@ -7409,13 +7518,17 @@
     "intfloat/e5-large-v2",
     "intfloat/multilingual-e5-large",
     "jaredpalmer/kev-4b",
+    "juice/juice-1",
     "krea/k3-edit",
     "krea/krea-2-large",
     "krea/krea-2-medium",
     "krea/krea-2-medium-turbo",
     "kt/midm-k-3.0-pro",
+    "langchain/raven-1",
+    "levanto/sage2",
     "liquid/d1-ultra",
     "liquid/d1.2",
+    "liquid/d1.3",
     "liquid/d1.3-ultra",
     "liquid/lfm-2.5-24b-a2b",
     "liquid/lfm-3-1.7b",
@@ -7430,12 +7543,14 @@
     "meta/muse-ember-1.1",
     "meta/muse-glimmer-30b",
     "meta/muse-image",
+    "meta/muse-image-2",
     "meta/muse-spark-1.1",
     "meta/muse-spark-1.2",
     "meta/muse-spark-1.2-contributor",
     "meta/muse-spark-1.3",
     "meta/muse-spark-1.3-contributor",
     "meta/muse-spark-open",
+    "meta/muse-video-2",
     "meta/muse-voice-transcribe-1.0",
     "meta/muse-wonder",
     "microsoft/azure-llm-speech",
@@ -7505,18 +7620,19 @@
     "moonshotai/kimi-k3.1-pro",
     "morph/morph-v3-fast",
     "morph/morph-v3-large",
+    "morph/prism",
     "morph/reflex",
     "motif-technologies/motif-3",
     "nace-ai/drex-max",
     "nace-ai/drex-max-finance",
-    "nace-ai/drex-v1.5",
-    "nace-ai/drex-v2.0",
+    "nace-ai/drex-max-v2",
     "nousresearch/hermes-4-405b",
     "nvidia/nemotron-3-nano-30b-a3b",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "nvidia/nemotron-3-super-120b-a12b",
     "nvidia/nemotron-3-ultra-550b-a55b",
     "nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b",
+    "nvidia/nemotron-3.5-decision-8b",
     "nvidia/nemotron-3.5-embed-1b",
     "nvidia/nemotron-3.5-embed-8b",
     "nvidia/nemotron-3.5-lightning",
@@ -7607,6 +7723,7 @@
     "particle-ai/particle-1",
     "perceptron/perceptron-mk1",
     "perceptron/perceptron-mk1.5",
+    "perplexity/guardian-1-decider",
     "perplexity/pplx-decider-flash-v1.2",
     "perplexity/pplx-decider-flash-v1.3",
     "perplexity/pplx-decider-v1.2",
@@ -7699,6 +7816,7 @@
     "recraft/recraft-v4.1-utility",
     "recraft/recraft-v4.1-utility-pro",
     "recraft/recraft-v4.1-vector",
+    "recraft/remove-background",
     "recursive/flint-v1.1",
     "reflection/beam-1.0-501b-a23b",
     "rekaai/reka-edge",
@@ -7720,6 +7838,7 @@
     "scaledown/extract",
     "scaledown/summarize",
     "scaledown/toolcall",
+    "scaledown/toolcall-fast",
     "sentence-transformers/all-minilm-l12-v2",
     "sentence-transformers/all-minilm-l6-v2",
     "sentence-transformers/all-mpnet-base-v2",
@@ -7734,6 +7853,8 @@
     "speechify/simba-3.5",
     "stepfun/step-3.7-flash",
     "stepfun/step-5",
+    "stepfun/stepaudio-3-asr-max",
+    "stepfun/stepaudio-3-tts",
     "tbc/mischief-1",
     "tencent/hy-image-v3.5-preview",
     "tencent/hy-mt2-1.8b",
@@ -7755,6 +7876,7 @@
     "togethercomputer/tev1-4b-experimental",
     "typesafe/jev-1.13",
     "typesafe/jev-1.14",
+    "typesafe/jev-1.16",
     "typesafe/jev-router",
     "upstage/solar-decide",
     "upstage/solar-decide-flash",
@@ -7804,6 +7926,7 @@
     "~deepseek/deepseek-pro-latest",
     "~deepseek/deepseek-v4-flash-latest",
     "~google/gemini-carbon-latest",
+    "~google/gemini-decision-latest",
     "~google/gemini-flash-latest",
     "~google/gemini-hydrogen-latest",
     "~google/gemini-neon-latest",
@@ -7817,6 +7940,7 @@
     "~openai/gpt-mini-latest",
     "~openai/gpt-sol-latest",
     "~openai/gpt-terra-latest",
+    "~perplexity/guardian-decider-latest",
     "~perplexity/pplx-decider-flash-latest",
     "~perplexity/pplx-decider-latest",
     "~recursive/flint-latest",
@@ -8487,7 +8611,7 @@
   },
   {
    "provider": "together",
-   "snapshot_date": "2026-12-10",
+   "snapshot_date": "2026-12-17",
    "source_url": "https://docs.together.ai/docs/deprecations",
    "models": [
     {
@@ -10647,6 +10771,564 @@
      "retires_on": "2026-12-18",
      "replacement": "thinkingmachines/inkling-2-small",
      "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.0-i2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.0-r2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.0-t2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.0-video-edit"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.1-i2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.1-r2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "alibaba/happyhorse-1.1-t2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux-3"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.1-kontext-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.1-kontext-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.1.1-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.2-dev"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.2-flex"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.2-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "black-forest-labs/flux.2-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance-seed/seedream-3.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance-seed/seedream-4.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance/seedance-1.0-lite"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance/seedance-1.0-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance/seedance-2.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance/seedance-2.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "bytedance/seedream-5.0-lite"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "cartesia/sonic-3"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/flash-image-2.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/flash-image-3.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/flash-image-3.1-lite"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/gemini-3-pro-image"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/veo-3.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "google/veo-3.1-lite"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "happyhorse/happyhorse-1.0-i2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "happyhorse/happyhorse-1.0-t2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "ideogram/ideogram-3.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "ideogram/ideogram-4.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "minimax/hailuo-02"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "minimax/video-01-director"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "minimaxai/minimax-h3"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "openai/gpt-image-1.5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "openai/gpt-image-2"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "pixverse/pixverse-v5"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "pixverse/pixverse-v5.6"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "pixverse/pixverse-v6"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "prunaai/p-image-ideogram"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "prunaai/p-video-animate"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "prunaai/p-video-replace"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen-image"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen-image-2.0"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen-image-2.0-pro"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen3.6-plus"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen3.7-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen3.7-plus"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen3.8-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "qwen/qwen4-max"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "rundiffusion/juggernaut-lightning-flux"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "rundiffusion/juggernaut-pro-flux"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "vidu/vidu-q1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "vidu/vidu-q3"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "vidu/vidu-q3-turbo"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.6-image"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.7-i2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.7-r2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.7-t2v"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+     "ids": [
+      "wan-ai/wan2.7-videoedit"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-18",
+     "replacement": null,
+     "notice_url": "https://docs.together.ai/docs/deprecations"
     }
    ]
   },
@@ -11068,7 +11750,7 @@
   },
   {
    "provider": "vertex",
-   "snapshot_date": "2026-12-10",
+   "snapshot_date": "2026-12-17",
    "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models",
    "models": [
     {
@@ -11629,7 +12311,7 @@
       "gemini-live-2.5-flash-native-audio"
      ],
      "deprecated_on": null,
-     "retires_on": "2026-12-13",
+     "retires_on": "2027-03-31",
      "replacement": "gemini-3.8-live",
      "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
     },

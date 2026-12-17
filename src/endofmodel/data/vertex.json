@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "vertex",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-17",
   "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models",
   "models": [
     {
@@ -562,7 +562,7 @@
         "gemini-live-2.5-flash-native-audio"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-13",
+      "retires_on": "2027-03-31",
       "replacement": "gemini-3.8-live",
       "notice_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
     },

@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "",
+      "ours": null,
+      "theirs": "2027-09-10",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "",
+      "ours": null,
+      "theirs": "2027-09-10",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "nace-ai",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-11-01",
+      "scope": "https://console.nace.ai/docs/drex/reference/models",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "vertex",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-12-13",
+      "scope": "https://docs.cloud.google.com/gemini/platform/models/model-versions",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+    },
+    {
       "check": "LiteLLM has a different date",
       "provider": "azure",
       "model": "ada",
@@ -26,14 +62,6 @@
     },
     {
       "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "whisper",
-      "ours": "2027-02-26",
-      "theirs": "2026-12-15",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "LiteLLM has a different date",
       "provider": "fireworks",
       "model": "accounts/fireworks/models/deepseek-v4-flash",
       "ours": null,
@@ -47,6 +75,14 @@
       "ours": "2026-11-20",
       "theirs": "2026-11-07",
       "url": "https://docs.fireworks.ai/api-reference/list-models.md"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "stabilityai/stable-diffusion-xl-base-1.0",
+      "ours": "2025-04-14",
+      "theirs": "2026-12-18",
+      "url": "https://docs.together.ai/docs/deprecations"
     },
     {
       "check": "LiteLLM has a different date",
@@ -81,12 +117,345 @@
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-flash-preview"
     },
     {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "cohere",
+      "model": "changelog/parse-v5-1",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "cohere",
+      "model": "parse-v5.0",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "cohere",
+      "model": "parse-v5.1",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "gemini",
+      "model": "docs/models/gemini-decision-2",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "gemini",
+      "model": "docs/models/lyria-4",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "gemini",
+      "model": "gemini-4-deprecated-models",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "gemini",
+      "model": "gemini-live-1",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "gemini",
+      "model": "gemini-live-duplex-1",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "perplexity",
+      "model": "perplexity/hydra-1-flash",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "upstage",
+      "model": "information-extract-kr-260904",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://console.upstage.ai/docs/resources/changelog",
+      "url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "cohere",
+      "model": "changelog/parse-v5-1",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "cohere",
+      "model": "parse-v5.0",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "cohere",
+      "model": "parse-v5.0",
+      "ours": null,
+      "theirs": "2027-02-15",
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "cohere",
+      "model": "parse-v5.1",
+      "ours": null,
+      "theirs": "2027-02-15",
+      "scope": "https://docs.cohere.com/docs/deprecations",
+      "url": "https://docs.cohere.com/docs/deprecations"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "fireworks",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-12-14",
+      "scope": "https://docs.fireworks.ai/updates/changelog",
+      "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "gemini",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "inclusionai",
+      "model": "ling-3.0-flash",
+      "ours": null,
+      "theirs": "2026-12-31",
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "inclusionai",
+      "model": "ling-3.0-flash-vl",
+      "ours": null,
+      "theirs": "2026-12-31",
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "inclusionai",
+      "model": "ling-3.2-flash",
+      "ours": null,
+      "theirs": "2026-12-31",
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "nace-ai",
+      "model": "drex-max-v1.2",
+      "ours": null,
+      "theirs": "2026-12-05",
+      "scope": "https://console.nace.ai/docs/drex/reference/models",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/deepseek-v4.1-flash",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/deepseek-v4.1-flash-1214",
+      "ours": null,
+      "theirs": "2026-12-14",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/glm-5.3-flash",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/hydra-1-flash",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "pplx-decider-flash-v1.2",
+      "ours": null,
+      "theirs": "2026-12-28",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "upstage",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-12-11",
+      "scope": "https://console.upstage.ai/docs/resources/changelog",
+      "url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "upstage",
+      "model": "",
+      "ours": null,
+      "theirs": "2026-12-14",
+      "scope": "https://console.upstage.ai/docs/resources/changelog",
+      "url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "upstage",
+      "model": "solar-mini-4-5",
+      "ours": null,
+      "theirs": "2026-12-16",
+      "scope": "https://console.upstage.ai/docs/resources/changelog",
+      "url": "https://console.upstage.ai/docs/resources/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "vertex",
+      "model": "",
+      "ours": null,
+      "theirs": "2027-03-31",
+      "scope": "https://docs.cloud.google.com/gemini/platform/models/model-versions",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "anthropic",
+      "model": "anthropic/claude-opus-4.1",
+      "ours": "2026-08-05",
+      "theirs": "2026-12-28",
+      "url": "https://openrouter.ai/anthropic/claude-opus-4.1"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-2.5-pro-preview",
+      "ours": null,
+      "theirs": "2026-12-28",
+      "url": "https://openrouter.ai/google/gemini-2.5-pro-preview"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-3-pro-image-preview",
+      "ours": "2026-06-25",
+      "theirs": "2026-12-28",
+      "url": "https://openrouter.ai/google/gemini-3-pro-image-preview"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-3.1-flash-image-preview",
+      "ours": "2026-06-25",
+      "theirs": "2026-12-28",
+      "url": "https://openrouter.ai/google/gemini-3.1-flash-image-preview"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-3.1-flash-lite-preview",
+      "ours": "2026-05-25",
+      "theirs": "2026-12-28",
+      "url": "https://openrouter.ai/google/gemini-3.1-flash-lite-preview"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-3.6-flash",
+      "ours": null,
+      "theirs": "2027-01-28",
+      "url": "https://openrouter.ai/google/gemini-3.6-flash"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "gemini",
+      "model": "google/gemini-3.7-flash",
+      "ours": "2026-10-08",
+      "theirs": "2027-01-28",
+      "url": "https://openrouter.ai/google/gemini-3.7-flash"
+    },
+    {
       "check": "OpenRouter disagrees with a hand-curated file",
       "provider": "openai",
       "model": "openai/gpt-4o-2024-05-13",
       "ours": "2026-10-23",
       "theirs": "2027-01-13",
       "url": "https://openrouter.ai/openai/gpt-4o-2024-05-13"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "openai",
+      "model": "openai/gpt-5",
+      "ours": "2026-12-11",
+      "theirs": "2027-02-09",
+      "url": "https://openrouter.ai/openai/gpt-5"
+    },
+    {
+      "check": "OpenRouter disagrees with a hand-curated file",
+      "provider": "openai",
+      "model": "openai/gpt-5-nano",
+      "ours": "2026-12-11",
+      "theirs": "2027-02-09",
+      "url": "https://openrouter.ai/openai/gpt-5-nano"
     },
     {
       "check": "OpenRouter dropped the expiry date",
@@ -111,6 +480,14 @@
       "ours": "2027-04-30",
       "theirs": null,
       "url": "https://openrouter.ai/mistralai/voxtral-mini-transcribe"
+    },
+    {
+      "check": "OpenRouter dropped the expiry date",
+      "provider": "zai",
+      "model": "glm-4.7",
+      "ours": "2026-12-31",
+      "theirs": null,
+      "url": "https://openrouter.ai/z-ai/glm-4.7"
     },
     {
       "check": "deprecations.info has a different date",
