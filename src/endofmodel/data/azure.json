@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "azure",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-19",
   "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
   "models": [
     {
@@ -1700,8 +1700,8 @@
         "gpt-image-1-mini"
       ],
       "deprecated_on": null,
-      "retires_on": "2027-04-07",
-      "replacement": null,
+      "retires_on": "2027-03-01",
+      "replacement": "gpt-image-2.6-flare",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
     },
     {
@@ -1940,8 +1940,8 @@
         "gpt-image-1.5"
       ],
       "deprecated_on": null,
-      "retires_on": "2027-06-16",
-      "replacement": null,
+      "retires_on": "2027-03-01",
+      "replacement": "gpt-image-2.6-flare",
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
     },
     {
@@ -2229,7 +2229,7 @@
         "gpt-image-2"
       ],
       "deprecated_on": null,
-      "retires_on": "2027-10-21",
+      "retires_on": "2027-03-01",
       "replacement": null,
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
     },
