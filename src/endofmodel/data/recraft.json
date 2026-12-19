@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "provider": "recraft",
+  "snapshot_date": "2026-12-19",
+  "source_url": "https://openrouter.ai/models",
+  "models": [
+    {
+      "ids": [
+        "recraft-v2",
+        "recraft/recraft-v2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-30",
+      "replacement": null,
+      "notice_url": "https://openrouter.ai/recraft/recraft-v2"
+    }
+  ]
+}
