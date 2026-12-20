@@ -1,6 +1,141 @@
 {
   "items": [
     {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-image-1.5",
+      "ours": null,
+      "theirs": "2027-06-16",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-image-1.5",
+      "ours": null,
+      "theirs": "2027-06-16",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-image-2",
+      "ours": null,
+      "theirs": "2027-10-21",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-image-2",
+      "ours": null,
+      "theirs": "2027-10-21",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1",
+      "ours": null,
+      "theirs": "2026-07-07",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1",
+      "ours": null,
+      "theirs": "2026-07-07",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1",
+      "ours": null,
+      "theirs": "2027-07-31",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1",
+      "ours": null,
+      "theirs": "2027-07-31",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1-mini",
+      "ours": null,
+      "theirs": "2026-07-07",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1-mini",
+      "ours": null,
+      "theirs": "2026-07-07",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1-mini",
+      "ours": null,
+      "theirs": "2027-07-31",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "gpt-realtime-2.1-mini",
+      "ours": null,
+      "theirs": "2027-07-31",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "text-embedding-3-large",
+      "ours": null,
+      "theirs": "2027-04-15",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "text-embedding-3-small",
+      "ours": null,
+      "theirs": "2027-04-15",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
+      "check": "A date was removed from the official page",
+      "provider": "azure",
+      "model": "text-embedding-ada-002",
+      "ours": null,
+      "theirs": "2027-04-15",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
       "check": "LiteLLM has a different date",
       "provider": "azure",
       "model": "ada",
@@ -23,6 +158,46 @@
       "ours": "2027-02-15",
       "theirs": "2027-02-16",
       "url": "https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/eastus/models?api-version=2024-10-01"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "gpt-image-1-mini",
+      "ours": "2027-03-01",
+      "theirs": "2027-04-07",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "gpt-image-1.5",
+      "ours": "2027-03-01",
+      "theirs": "2027-06-16",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "gpt-image-1.5-2025-12-16",
+      "ours": "2027-03-01",
+      "theirs": "2027-06-16",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "gpt-image-2",
+      "ours": "2027-03-01",
+      "theirs": "2027-10-21",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "azure",
+      "model": "gpt-image-2-2026-04-21",
+      "ours": "2027-03-01",
+      "theirs": "2027-10-21",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
     },
     {
       "check": "LiteLLM has a different date",
@@ -82,30 +257,102 @@
     },
     {
       "check": "Official page names a model endofmodel doesn't have",
-      "provider": "fish-audio",
-      "model": "live-3",
+      "provider": "perplexity",
+      "model": "bytedance/seedance-2-5",
       "ours": null,
       "theirs": null,
-      "scope": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
-      "url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
     },
     {
       "check": "Official page names a model endofmodel doesn't have",
-      "provider": "fish-audio",
-      "model": "realtime-1-mini",
+      "provider": "perplexity",
+      "model": "bytedance/seedream-5",
       "ours": null,
       "theirs": null,
-      "scope": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
-      "url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
     },
     {
       "check": "Official page names a model endofmodel doesn't have",
-      "provider": "fish-audio",
-      "model": "realtime1-mini",
+      "provider": "perplexity",
+      "model": "google/nano-banana-2.1",
       "ours": null,
       "theirs": null,
-      "scope": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
-      "url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "perplexity",
+      "model": "google/nano-banana-3",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "azure",
+      "model": "text-embedding-3-large",
+      "ours": null,
+      "theirs": "2028-02-09",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "azure",
+      "model": "text-embedding-3-small",
+      "ours": null,
+      "theirs": "2028-02-09",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "azure",
+      "model": "text-embedding-ada-002",
+      "ours": null,
+      "theirs": "2028-02-09",
+      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "nace-ai",
+      "model": "drex-max-v1.2",
+      "ours": null,
+      "theirs": "2026-12-19",
+      "scope": "https://console.nace.ai/docs/drex/reference/models",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "nace-ai",
+      "model": "drex-max-v2",
+      "ours": null,
+      "theirs": "2026-12-19",
+      "scope": "https://console.nace.ai/docs/drex/reference/models",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/deepseek-v4.1-flash",
+      "ours": null,
+      "theirs": "2026-12-18",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/deepseek-v4.1-flash-1214",
+      "ours": null,
+      "theirs": "2026-12-18",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
     },
     {
       "check": "OpenRouter disagrees with a hand-curated file",
@@ -220,6 +467,38 @@
       "url": "https://openrouter.ai/z-ai/glm-4.7"
     },
     {
+      "check": "OpenRouter no longer lists the model",
+      "provider": "openrouter",
+      "model": "z-ai/glm-4.5",
+      "ours": "2026-12-31",
+      "theirs": null,
+      "url": "https://openrouter.ai/z-ai/glm-4.5"
+    },
+    {
+      "check": "OpenRouter no longer lists the model",
+      "provider": "openrouter",
+      "model": "z-ai/glm-4.5v",
+      "ours": "2026-12-31",
+      "theirs": null,
+      "url": "https://openrouter.ai/z-ai/glm-4.5v"
+    },
+    {
+      "check": "OpenRouter no longer lists the model",
+      "provider": "zai",
+      "model": "glm-4.5",
+      "ours": "2026-12-31",
+      "theirs": null,
+      "url": "https://openrouter.ai/z-ai/glm-4.5"
+    },
+    {
+      "check": "OpenRouter no longer lists the model",
+      "provider": "zai",
+      "model": "glm-4.5v",
+      "ours": "2026-12-31",
+      "theirs": null,
+      "url": "https://openrouter.ai/z-ai/glm-4.5v"
+    },
+    {
       "check": "deprecations.info has a different date",
       "provider": "fireworks",
       "model": "accounts/fireworks/models/gpt-oss-120b",
@@ -242,6 +521,30 @@
       "ours": null,
       "theirs": "2026-06-26",
       "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-preview-tts",
+      "ours": "2027-01-30",
+      "theirs": "2026-12-18",
+      "url": "https://aistudio.google.com/docs/deprecations#audio-preview-models"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "gemini",
+      "model": "gemini-2.5-pro-preview-tts",
+      "ours": "2027-01-30",
+      "theirs": "2026-12-18",
+      "url": "https://aistudio.google.com/docs/deprecations#audio-preview-models"
+    },
+    {
+      "check": "deprecations.info has a different date",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-tts-preview",
+      "ours": "2027-01-30",
+      "theirs": "2026-12-18",
+      "url": "https://aistudio.google.com/docs/deprecations#gemini-3-preview-models"
     },
     {
       "check": "deprecations.info has a different date",

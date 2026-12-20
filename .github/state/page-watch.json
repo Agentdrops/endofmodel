@@ -106,6 +106,7 @@
    "2026-12-15",
    "2026-12-16",
    "2026-12-18",
+   "2027-01-30",
    "2027-03-15",
    "2027-03-31",
    "2027-05-07",
@@ -579,29 +580,33 @@
  "https://console.nace.ai/docs/drex/reference/models": {
   "date_models": {
    "2026-09-28": [
-    "drex-max-v1.2",
+    "drex-max-v2",
     "drex-v1.1"
    ],
    "2026-10-21": [
-    "drex-max-v1.2",
+    "drex-max-v2",
     "drex-v1.0"
    ],
    "2026-11-08": [
-    "drex-max-v1.2",
+    "drex-max-v2",
     "drex-v1.5"
    ],
    "2026-11-24": [
-    "drex-max-v1.2",
+    "drex-max-v2",
     "drex-v2.0"
    ],
    "2026-11-25": [
     "drex-max-v1.1",
-    "drex-max-v1.2"
+    "drex-max-v2"
    ],
    "2026-12-05": [
-    "drex-max-v1.2"
+    "drex-max-v2"
    ],
    "2026-12-11": [
+    "drex-max-v2"
+   ],
+   "2026-12-19": [
+    "drex-max-v1.2",
     "drex-max-v2"
    ]
   },
@@ -612,7 +617,8 @@
    "2026-11-24",
    "2026-11-25",
    "2026-12-05",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-19"
   ],
   "ids": [
    "drex-20-retirement",
@@ -2201,6 +2207,7 @@
    "2026-11-23",
    "2026-12-02",
    "2026-12-08",
+   "2026-12-18",
    "2027-01-28",
    "2027-03-15",
    "2027-03-31",
@@ -2784,6 +2791,10 @@
     "perplexity/glm-5.3-flash",
     "perplexity/hydra-1-flash"
    ],
+   "2026-12-18": [
+    "perplexity/deepseek-v4.1-flash",
+    "perplexity/deepseek-v4.1-flash-1214"
+   ],
    "2026-12-28": [
     "pplx-decider-flash-v1.2"
    ],
@@ -2822,6 +2833,7 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
+   "2026-12-18",
    "2026-12-28",
    "2026-12-31",
    "2027-01-22"
@@ -2843,6 +2855,8 @@
    "anthropic/claude-sonnet-4-6",
    "anthropic/claude-sonnet-5",
    "anthropic/claude-sonnet-5-5",
+   "bytedance/seedance-2-5",
+   "bytedance/seedream-5",
    "codellama-70b-instruct",
    "fast@2026-10-16.0",
    "gemini-4-neon",
@@ -2862,6 +2876,8 @@
    "google/gemini-4-carbon",
    "google/gemini-4-hydrogen",
    "google/gemini-4-neon",
+   "google/nano-banana-2.1",
+   "google/nano-banana-3",
    "gpt-5",
    "gpt-5-mini",
    "gpt-5-nano",
@@ -2916,6 +2932,11 @@
    "openai/gpt-6.2-astra",
    "openai/gpt-6.2-sol",
    "openai/gpt-6.3-astra",
+   "openai/gpt-image-2",
+   "openai/gpt-image-2.5-flare",
+   "openai/gpt-image-2.5-sunburst",
+   "openai/gpt-image-2.6-flare",
+   "openai/gpt-image-2.6-sunburst",
    "perplexity/deepseek-v4-pro-0813",
    "perplexity/deepseek-v4.1-flash",
    "perplexity/deepseek-v4.1-flash-1214",
@@ -3598,21 +3619,19 @@
     "gpt-5.1"
    ],
    "2024-07-18": [
-    "gpt-4.1-mini",
-    "gpt-4o",
-    "gpt-4o-mini"
+    "gpt-4o-mini",
+    "gpt-5-mini",
+    "gpt-6-luna"
    ],
    "2024-08-06": [
-    "gpt-4.1-mini",
     "gpt-4o",
-    "gpt-4o-mini",
-    "gpt-5.1"
+    "gpt-5.1",
+    "gpt-6-luna"
    ],
    "2024-11-20": [
-    "gpt-4.1-mini",
     "gpt-4o",
-    "gpt-4o-mini",
-    "gpt-5.1"
+    "gpt-5.1",
+    "gpt-6-luna"
    ],
    "2024-12-17": [
     "gpt-5.6-sol"
@@ -3644,7 +3663,8 @@
    "2025-08-07": [
     "gpt-5",
     "gpt-5-mini",
-    "gpt-5-nano"
+    "gpt-5-nano",
+    "gpt-6-luna"
    ],
    "2025-08-28": [
     "gpt-audio-1.5",
@@ -3653,21 +3673,9 @@
    "2025-09-15": [
     "gpt-5-codex"
    ],
-   "2025-10-06": [
-    "gpt-5-pro",
-    "gpt-audio-1.5",
-    "gpt-image-1-mini",
-    "gpt-realtime-2.1-mini"
-   ],
    "2025-10-15": [
     "gpt-4o-transcribe-diarize",
     "mai-transcribe-2.5"
-   ],
-   "2025-11-13": [
-    "gpt-4o",
-    "gpt-5.1",
-    "gpt-5.1-codex",
-    "gpt-5.1-codex-mini"
    ],
    "2025-12-04": [
     "gpt-5.1-codex-max"
@@ -3676,7 +3684,8 @@
     "gpt-5.2"
    ],
    "2025-12-16": [
-    "gpt-image-1.5"
+    "gpt-image-1.5",
+    "gpt-image-2.6-flare"
    ],
    "2026-01-14": [
     "gpt-5.2-codex"
@@ -3686,9 +3695,7 @@
     "mai-transcribe-1.5"
    ],
    "2026-02-23": [
-    "gpt-audio-1.5",
-    "gpt-realtime-1.5",
-    "gpt-realtime-2.1"
+    "gpt-audio-1.5"
    ],
    "2026-02-24": [
     "gpt-5.3-codex"
@@ -3714,7 +3721,9 @@
     "kimi-k2.6"
    ],
    "2026-04-21": [
-    "gpt-image-2"
+    "gpt-image-2",
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst"
    ],
    "2026-04-23": [
     "deepseek-v4-flash",
@@ -3740,10 +3749,6 @@
    ],
    "2026-06-19": [
     "mai-image-2.5-pro"
-   ],
-   "2026-07-07": [
-    "gpt-realtime-2.1",
-    "gpt-realtime-2.1-mini"
    ],
    "2026-07-09": [
     "gpt-5.6-luna",
@@ -3786,6 +3791,8 @@
     "mai-transcribe-1.5"
    ],
    "2026-09-22": [
+    "gpt-5-mini",
+    "gpt-5.1",
     "gpt-6-luna",
     "gpt-6-sol"
    ],
@@ -3811,6 +3818,8 @@
     "gpt-image-1"
    ],
    "2026-11-04": [
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst",
     "kimi-k3.1-pro"
    ],
    "2026-11-06": [
@@ -3898,8 +3907,7 @@
     "gpt-4o-mini"
    ],
    "2027-04-07": [
-    "gpt-5-pro",
-    "gpt-image-1-mini"
+    "gpt-5-pro"
    ],
    "2027-04-15": [
     "gpt-4o-transcribe-diarize",
@@ -3936,9 +3944,6 @@
    "2027-06-08": [
     "gpt-5.2"
    ],
-   "2027-06-16": [
-    "gpt-image-1.5"
-   ],
    "2027-06-30": [
     "claude-sonnet-5"
    ],
@@ -3950,15 +3955,16 @@
     "gpt-5.1",
     "gpt-5.2-codex"
    ],
-   "2027-07-31": [
-    "gpt-realtime-2.1",
-    "gpt-realtime-2.1-mini"
-   ],
    "2027-08-10": [
     "cohere-embed-v5-fast",
     "cohere-embed-v5-pro",
     "cohere-rerank-v5-fast",
     "cohere-rerank-v5-pro"
+   ],
+   "2027-08-24": [
+    "gpt-5.3-codex",
+    "gpt-audio-1.5",
+    "grok-4.6"
    ],
    "2027-09-01": [
     "claude-opus-4-8"
@@ -3999,9 +4005,6 @@
     "gpt-4.1",
     "gpt-4.1-mini"
    ],
-   "2027-10-21": [
-    "gpt-image-2"
-   ],
    "2027-10-26": [
     "gpt-5.5",
     "gpt-6.1-terra"
@@ -4015,6 +4018,8 @@
     "deepseek-v4.1-flash"
    ],
    "2027-11-04": [
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst",
     "kimi-k3.1-pro"
    ],
    "2027-11-19": [
@@ -4097,7 +4102,6 @@
    "2026-06-12",
    "2026-06-19",
    "2026-06-24",
-   "2026-07-07",
    "2026-07-09",
    "2026-07-28",
    "2026-07-31",
@@ -4128,6 +4132,7 @@
    "2026-12-08",
    "2026-12-09",
    "2026-12-15",
+   "2026-12-16",
    "2027-01-05",
    "2027-01-12",
    "2027-01-14",
@@ -4144,6 +4149,7 @@
    "2027-02-15",
    "2027-02-22",
    "2027-02-26",
+   "2027-03-01",
    "2027-03-02",
    "2027-03-06",
    "2027-03-17",
@@ -4163,11 +4169,9 @@
    "2027-06-01",
    "2027-06-08",
    "2027-06-15",
-   "2027-06-16",
    "2027-06-30",
    "2027-07-08",
    "2027-07-13",
-   "2027-07-31",
    "2027-08-10",
    "2027-08-24",
    "2027-09-01",
@@ -4180,7 +4184,6 @@
    "2027-10-01",
    "2027-10-05",
    "2027-10-14",
-   "2027-10-21",
    "2027-10-26",
    "2027-11-01",
    "2027-11-02",
@@ -4281,8 +4284,9 @@
    "gpt-image-2",
    "gpt-image-2.5-flare",
    "gpt-image-2.5-sunburst",
+   "gpt-image-2.6-flare",
+   "gpt-image-2.6-sunburst",
    "gpt-oss-120b",
-   "gpt-realtime-1.5",
    "gpt-realtime-2",
    "gpt-realtime-2.1",
    "gpt-realtime-2.1-mini",
@@ -4354,21 +4358,19 @@
     "gpt-5.1"
    ],
    "2024-07-18": [
-    "gpt-4.1-mini",
-    "gpt-4o",
-    "gpt-4o-mini"
+    "gpt-4o-mini",
+    "gpt-5-mini",
+    "gpt-6-luna"
    ],
    "2024-08-06": [
-    "gpt-4.1-mini",
     "gpt-4o",
-    "gpt-4o-mini",
-    "gpt-5.1"
+    "gpt-5.1",
+    "gpt-6-luna"
    ],
    "2024-11-20": [
-    "gpt-4.1-mini",
     "gpt-4o",
-    "gpt-4o-mini",
-    "gpt-5.1"
+    "gpt-5.1",
+    "gpt-6-luna"
    ],
    "2024-12-17": [
     "gpt-5.6-sol"
@@ -4400,7 +4402,8 @@
    "2025-08-07": [
     "gpt-5",
     "gpt-5-mini",
-    "gpt-5-nano"
+    "gpt-5-nano",
+    "gpt-6-luna"
    ],
    "2025-08-28": [
     "gpt-audio-1.5",
@@ -4409,21 +4412,9 @@
    "2025-09-15": [
     "gpt-5-codex"
    ],
-   "2025-10-06": [
-    "gpt-5-pro",
-    "gpt-audio-1.5",
-    "gpt-image-1-mini",
-    "gpt-realtime-2.1-mini"
-   ],
    "2025-10-15": [
     "gpt-4o-transcribe-diarize",
     "mai-transcribe-2.5"
-   ],
-   "2025-11-13": [
-    "gpt-4o",
-    "gpt-5.1",
-    "gpt-5.1-codex",
-    "gpt-5.1-codex-mini"
    ],
    "2025-12-04": [
     "gpt-5.1-codex-max"
@@ -4432,7 +4423,8 @@
     "gpt-5.2"
    ],
    "2025-12-16": [
-    "gpt-image-1.5"
+    "gpt-image-1.5",
+    "gpt-image-2.6-flare"
    ],
    "2026-01-14": [
     "gpt-5.2-codex"
@@ -4442,9 +4434,7 @@
     "mai-transcribe-1.5"
    ],
    "2026-02-23": [
-    "gpt-audio-1.5",
-    "gpt-realtime-1.5",
-    "gpt-realtime-2.1"
+    "gpt-audio-1.5"
    ],
    "2026-02-24": [
     "gpt-5.3-codex"
@@ -4470,7 +4460,9 @@
     "kimi-k2.6"
    ],
    "2026-04-21": [
-    "gpt-image-2"
+    "gpt-image-2",
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst"
    ],
    "2026-04-23": [
     "deepseek-v4-flash",
@@ -4496,10 +4488,6 @@
    ],
    "2026-06-19": [
     "mai-image-2.5-pro"
-   ],
-   "2026-07-07": [
-    "gpt-realtime-2.1",
-    "gpt-realtime-2.1-mini"
    ],
    "2026-07-09": [
     "gpt-5.6-luna",
@@ -4542,6 +4530,8 @@
     "mai-transcribe-1.5"
    ],
    "2026-09-22": [
+    "gpt-5-mini",
+    "gpt-5.1",
     "gpt-6-luna",
     "gpt-6-sol"
    ],
@@ -4567,6 +4557,8 @@
     "gpt-image-1"
    ],
    "2026-11-04": [
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst",
     "kimi-k3.1-pro"
    ],
    "2026-11-06": [
@@ -4654,8 +4646,7 @@
     "gpt-4o-mini"
    ],
    "2027-04-07": [
-    "gpt-5-pro",
-    "gpt-image-1-mini"
+    "gpt-5-pro"
    ],
    "2027-04-15": [
     "gpt-4o-transcribe-diarize",
@@ -4692,9 +4683,6 @@
    "2027-06-08": [
     "gpt-5.2"
    ],
-   "2027-06-16": [
-    "gpt-image-1.5"
-   ],
    "2027-06-30": [
     "claude-sonnet-5"
    ],
@@ -4706,15 +4694,16 @@
     "gpt-5.1",
     "gpt-5.2-codex"
    ],
-   "2027-07-31": [
-    "gpt-realtime-2.1",
-    "gpt-realtime-2.1-mini"
-   ],
    "2027-08-10": [
     "cohere-embed-v5-fast",
     "cohere-embed-v5-pro",
     "cohere-rerank-v5-fast",
     "cohere-rerank-v5-pro"
+   ],
+   "2027-08-24": [
+    "gpt-5.3-codex",
+    "gpt-audio-1.5",
+    "grok-4.6"
    ],
    "2027-09-01": [
     "claude-opus-4-8"
@@ -4755,9 +4744,6 @@
     "gpt-4.1",
     "gpt-4.1-mini"
    ],
-   "2027-10-21": [
-    "gpt-image-2"
-   ],
    "2027-10-26": [
     "gpt-5.5",
     "gpt-6.1-terra"
@@ -4771,6 +4757,8 @@
     "deepseek-v4.1-flash"
    ],
    "2027-11-04": [
+    "gpt-image-2.6-flare",
+    "gpt-image-2.6-sunburst",
     "kimi-k3.1-pro"
    ],
    "2027-11-19": [
@@ -4853,7 +4841,6 @@
    "2026-06-12",
    "2026-06-19",
    "2026-06-24",
-   "2026-07-07",
    "2026-07-09",
    "2026-07-28",
    "2026-07-31",
@@ -4884,6 +4871,7 @@
    "2026-12-08",
    "2026-12-09",
    "2026-12-15",
+   "2026-12-16",
    "2027-01-05",
    "2027-01-12",
    "2027-01-14",
@@ -4900,6 +4888,7 @@
    "2027-02-15",
    "2027-02-22",
    "2027-02-26",
+   "2027-03-01",
    "2027-03-02",
    "2027-03-06",
    "2027-03-17",
@@ -4919,11 +4908,9 @@
    "2027-06-01",
    "2027-06-08",
    "2027-06-15",
-   "2027-06-16",
    "2027-06-30",
    "2027-07-08",
    "2027-07-13",
-   "2027-07-31",
    "2027-08-10",
    "2027-08-24",
    "2027-09-01",
@@ -4936,7 +4923,6 @@
    "2027-10-01",
    "2027-10-05",
    "2027-10-14",
-   "2027-10-21",
    "2027-10-26",
    "2027-11-01",
    "2027-11-02",
@@ -5037,8 +5023,9 @@
    "gpt-image-2",
    "gpt-image-2.5-flare",
    "gpt-image-2.5-sunburst",
+   "gpt-image-2.6-flare",
+   "gpt-image-2.6-sunburst",
    "gpt-oss-120b",
-   "gpt-realtime-1.5",
    "gpt-realtime-2",
    "gpt-realtime-2.1",
    "gpt-realtime-2.1-mini",
@@ -5131,13 +5118,13 @@
     "gpt-4o",
     "gpt-5.1"
    ],
-   "2027-04-15": [
+   "2027-07-13": [
+    "gpt-5.1"
+   ],
+   "2028-02-09": [
     "text-embedding-3-large",
     "text-embedding-3-small",
     "text-embedding-ada-002"
-   ],
-   "2027-07-13": [
-    "gpt-5.1"
    ]
   },
   "dates": [
@@ -5148,8 +5135,8 @@
    "2026-07-28",
    "2026-11-19",
    "2027-04-14",
-   "2027-04-15",
-   "2027-07-13"
+   "2027-07-13",
+   "2028-02-09"
   ],
   "ids": [
    "gpt-4.1",
