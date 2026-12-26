@@ -277,7 +277,8 @@
    "2026-09-14",
    "2026-10-17",
    "2026-11-13",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-25"
   ],
   "ids": [
    "deepseek-coder-v2-0614",
@@ -608,6 +609,9 @@
    "2026-12-19": [
     "drex-max-v1.2",
     "drex-max-v2"
+   ],
+   "2026-12-24": [
+    "drex-max-v2.5"
    ]
   },
   "dates": [
@@ -618,13 +622,15 @@
    "2026-11-25",
    "2026-12-05",
    "2026-12-11",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-24"
   ],
   "ids": [
    "drex-20-retirement",
    "drex-max-v1.1",
    "drex-max-v1.2",
    "drex-max-v2",
+   "drex-max-v2.5",
    "drex-v1.0",
    "drex-v1.1",
    "drex-v1.5",
@@ -1087,13 +1093,7 @@
   "provider": "upstage"
  },
  "https://developer.ant-ling.com/en/docs/models/deprecation": {
-  "date_models": {
-   "2026-12-31": [
-    "ling-3.0-flash",
-    "ling-3.0-flash-vl",
-    "ling-3.2-flash"
-   ]
-  },
+  "date_models": {},
   "dates": [
    "2026-06-15",
    "2026-09-30",
@@ -1112,6 +1112,10 @@
    "ling-3.1-flash",
    "ling-3.2-air",
    "ling-3.2-flash",
+   "ling-3.3-flash",
+   "ming-image-0.1-design",
+   "ming-image-0.1-design-layer",
+   "ming-image-0.2-design",
    "ring-1t",
    "ring-2.5-1t",
    "ring-2.6-1t"
@@ -2208,6 +2212,7 @@
    "2026-12-02",
    "2026-12-08",
    "2026-12-18",
+   "2026-12-23",
    "2027-01-28",
    "2027-03-15",
    "2027-03-31",
@@ -2404,7 +2409,9 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-09",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-22",
+   "2026-12-24"
   ],
   "ids": [
    "accounts/fireworks/models/deepseek-v4p1-flash-1017",
@@ -2413,6 +2420,7 @@
    "accounts/fireworks/models/muse-spark-open-nvfp4",
    "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
    "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+   "accounts/fireworks/routers/glm-5p3-flash-ultrafast",
    "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
    "base64-encoded",
    "cogito-v1-preview-llama-70b",
@@ -2733,6 +2741,10 @@
     "openai/gpt-5.6-luna",
     "openai/gpt-6-luna"
    ],
+   "2026-10-17": [
+    "deepseek-v4.1-flash-1017",
+    "perplexity/deepseek-v4.1-flash"
+   ],
    "2026-10-22": [
     "medium@2026-10-22.1",
     "openai/gpt-6-luna"
@@ -2756,10 +2768,6 @@
     "anthropic/claude-opus-5-5",
     "ultra@2026-11-05.0"
    ],
-   "2026-11-11": [
-    "high@2026-11-11.0",
-    "xhigh@2026-11-11.0"
-   ],
    "2026-11-18": [
     "gpt-6.1",
     "openai/gpt-6.2-sol",
@@ -2769,14 +2777,15 @@
     "google/gemini-4-argon",
     "google/gemini-4-carbon"
    ],
-   "2026-12-01": [
-    "high@2026-12-01.0",
-    "ultra@2026-12-01.0",
-    "xhigh@2026-12-01.0"
-   ],
    "2026-12-02": [
     "openai/gpt-5",
     "openai/gpt-5-mini"
+   ],
+   "2026-12-10": [
+    "high@2026-12-01.0",
+    "high@2026-12-10.0",
+    "xhigh@2026-12-01.0",
+    "xhigh@2026-12-10.0"
    ],
    "2026-12-14": [
     "perplexity/deepseek-v4.1-flash-1214"
@@ -2791,9 +2800,18 @@
     "perplexity/glm-5.3-flash",
     "perplexity/hydra-1-flash"
    ],
+   "2026-12-17": [
+    "medium@2026-11-11.0",
+    "medium@2026-12-17.0",
+    "perplexity/hydra-1-flash"
+   ],
    "2026-12-18": [
     "perplexity/deepseek-v4.1-flash",
     "perplexity/deepseek-v4.1-flash-1214"
+   ],
+   "2026-12-21": [
+    "anthropic/claude-opus-5-6",
+    "anthropic/claude-sonnet-5-6"
    ],
    "2026-12-28": [
     "pplx-decider-flash-v1.2"
@@ -2802,9 +2820,15 @@
     "google/gemini-3.7-flash",
     "google/gemini-3.8-flash"
    ],
+   "2027-01-15": [
+    "perplexity/deepseek-v4.1-flash"
+   ],
    "2027-01-22": [
     "anthropic/claude-opus-4-5",
     "anthropic/claude-sonnet-4-5"
+   ],
+   "2027-02-10": [
+    "openai/gpt-image-2"
    ]
   },
   "dates": [
@@ -2819,6 +2843,7 @@
    "2026-07-28",
    "2026-08-27",
    "2026-10-16",
+   "2026-10-17",
    "2026-10-22",
    "2026-10-24",
    "2026-10-28",
@@ -2829,14 +2854,21 @@
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
+   "2026-12-10",
    "2026-12-11",
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
+   "2026-12-17",
    "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
    "2026-12-28",
    "2026-12-31",
-   "2027-01-22"
+   "2027-01-15",
+   "2027-01-22",
+   "2027-02-10"
   ],
   "ids": [
    "amazon/ergo-1.0",
@@ -2851,13 +2883,17 @@
    "anthropic/claude-opus-4-8",
    "anthropic/claude-opus-5",
    "anthropic/claude-opus-5-5",
+   "anthropic/claude-opus-5-6",
    "anthropic/claude-sonnet-4-5",
    "anthropic/claude-sonnet-4-6",
    "anthropic/claude-sonnet-5",
    "anthropic/claude-sonnet-5-5",
+   "anthropic/claude-sonnet-5-6",
    "bytedance/seedance-2-5",
+   "bytedance/seedance-2-6",
    "bytedance/seedream-5",
    "codellama-70b-instruct",
+   "deepseek-v4.1-flash-1017",
    "fast@2026-10-16.0",
    "gemini-4-neon",
    "google/gemini-2.5-flash",
@@ -2892,6 +2928,7 @@
    "high@2026-10-28.0",
    "high@2026-11-11.0",
    "high@2026-12-01.0",
+   "high@2026-12-10.0",
    "llama-3",
    "llama-3-70b-instruct",
    "llama-3-8b-instruct",
@@ -2909,6 +2946,8 @@
    "llama-3.1-sonar-small-128k-online",
    "low@2026-10-24.0",
    "medium@2026-10-22.1",
+   "medium@2026-11-11.0",
+   "medium@2026-12-17.0",
    "mistral-7b-instruct",
    "mixtral-8x22b-instruct",
    "mixtral-8x7b-instruct",
@@ -2970,7 +3009,8 @@
    "xhigh@2026-10-29.0",
    "xhigh@2026-11-11.0",
    "xhigh@2026-11-18.0",
-   "xhigh@2026-12-01.0"
+   "xhigh@2026-12-01.0",
+   "xhigh@2026-12-10.0"
   ],
   "provider": "perplexity"
  },
@@ -3120,6 +3160,10 @@
     "deepseek-ai/deepseek-v4-pro-0813",
     "openai/gpt-oss-120b",
     "together/tev1-4b-experimental"
+   ],
+   "2026-12-18": [
+    "reflection/beam-1.0-501b-a23b",
+    "thinkingmachines/inkling-2-small"
    ]
   },
   "dates": [
@@ -3173,7 +3217,8 @@
    "2026-11-07",
    "2026-12-01",
    "2026-12-09",
-   "2026-12-18"
+   "2026-12-18",
+   "2027-01-04"
   ],
   "ids": [
    "alibaba/happyhorse-1.0-i2v",
@@ -3860,14 +3905,10 @@
     "gpt-5.1"
    ],
    "2027-01-15": [
-    "claude-opus-5-5-fast",
     "cohere-parse-v5"
    ],
    "2027-01-26": [
     "kimi-k2.5"
-   ],
-   "2027-02-02": [
-    "claude-opus-4-6"
    ],
    "2027-02-04": [
     "microsoft-decision-1"
@@ -3876,12 +3917,7 @@
     "gpt-5",
     "gpt-5-nano"
    ],
-   "2027-02-10": [
-    "claude-sonnet-4-6"
-   ],
    "2027-02-22": [
-    "claude-haiku-4-5",
-    "claude-haiku-5-5",
     "claude-opus-4-5",
     "claude-opus-5-5"
    ],
@@ -4145,7 +4181,6 @@
    "2027-02-03",
    "2027-02-04",
    "2027-02-09",
-   "2027-02-10",
    "2027-02-15",
    "2027-02-22",
    "2027-02-26",
@@ -4202,7 +4237,6 @@
    "claude-fable-5",
    "claude-fable-5-1",
    "claude-haiku-4-5",
-   "claude-haiku-5-5",
    "claude-mythos-5-1",
    "claude-opus-4-5",
    "claude-opus-4-6",
@@ -4599,14 +4633,10 @@
     "gpt-5.1"
    ],
    "2027-01-15": [
-    "claude-opus-5-5-fast",
     "cohere-parse-v5"
    ],
    "2027-01-26": [
     "kimi-k2.5"
-   ],
-   "2027-02-02": [
-    "claude-opus-4-6"
    ],
    "2027-02-04": [
     "microsoft-decision-1"
@@ -4615,12 +4645,7 @@
     "gpt-5",
     "gpt-5-nano"
    ],
-   "2027-02-10": [
-    "claude-sonnet-4-6"
-   ],
    "2027-02-22": [
-    "claude-haiku-4-5",
-    "claude-haiku-5-5",
     "claude-opus-4-5",
     "claude-opus-5-5"
    ],
@@ -4884,7 +4909,6 @@
    "2027-02-03",
    "2027-02-04",
    "2027-02-09",
-   "2027-02-10",
    "2027-02-15",
    "2027-02-22",
    "2027-02-26",
@@ -4941,7 +4965,6 @@
    "claude-fable-5",
    "claude-fable-5-1",
    "claude-haiku-4-5",
-   "claude-haiku-5-5",
    "claude-mythos-5-1",
    "claude-opus-4-5",
    "claude-opus-4-6",
@@ -5506,11 +5529,12 @@
    ],
    "2026-11-30": [
     "claude-sonnet-4-5-20250929",
-    "claude-sonnet-5-5"
+    "claude-sonnet-5-6"
    ],
    "2027-01-22": [
     "claude-opus-4-5-20251101",
-    "claude-opus-5-5"
+    "claude-opus-5-5",
+    "claude-opus-5-6"
    ],
    "2027-02-05": [
     "claude-opus-4-6"
@@ -5550,6 +5574,10 @@
    "2027-11-09": [
     "claude-fable-5-2",
     "claude-mythos-5-2"
+   ],
+   "2027-12-21": [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
    ]
   },
   "dates": [
@@ -5586,7 +5614,8 @@
    "2027-09-22",
    "2027-09-28",
    "2027-10-07",
-   "2027-11-09"
+   "2027-11-09",
+   "2027-12-21"
   ],
   "ids": [
    "claude-1.0",
@@ -5622,14 +5651,17 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-4-20250514",
    "claude-sonnet-4-5",
    "claude-sonnet-4-5-20250929",
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "migrating-from-claude-opus-45",
-   "migrating-from-sonnet-45"
+   "migrating-from-sonnet-45",
+   "opus-4-5"
   ],
   "provider": "anthropic"
  },
@@ -5641,20 +5673,19 @@
   },
   "dates": [
    "2026-03-24",
-   "2027-09-22",
-   "2027-09-28",
    "2027-10-07",
-   "2027-11-09"
+   "2027-11-09",
+   "2027-12-21"
   ],
   "ids": [
    "anthropic.claude-haiku-5-5",
-   "anthropic.claude-opus-5-5",
-   "anthropic.claude-sonnet-5-5",
    "claude-fable-5-2",
    "claude-haiku-5-5",
-   "claude-opus-5-5",
-   "claude-sonnet-5-5",
+   "claude-opus-5-6",
+   "claude-sonnet-5-6",
    "global.anthropic.claude-fable-5-2",
+   "global.anthropic.claude-opus-5-6",
+   "global.anthropic.claude-sonnet-5-6",
    "output-300k-2026-03-24"
   ],
   "provider": "anthropic"

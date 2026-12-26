@@ -3,137 +3,20 @@
     {
       "check": "A date was removed from the official page",
       "provider": "azure",
-      "model": "gpt-image-1.5",
+      "model": "claude-sonnet-4-6",
       "ours": null,
-      "theirs": "2027-06-16",
+      "theirs": "2027-02-10",
       "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
       "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
     },
     {
       "check": "A date was removed from the official page",
       "provider": "azure",
-      "model": "gpt-image-1.5",
+      "model": "claude-sonnet-4-6",
       "ours": null,
-      "theirs": "2027-06-16",
+      "theirs": "2027-02-10",
       "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
       "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-image-2",
-      "ours": null,
-      "theirs": "2027-10-21",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-image-2",
-      "ours": null,
-      "theirs": "2027-10-21",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1",
-      "ours": null,
-      "theirs": "2026-07-07",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1",
-      "ours": null,
-      "theirs": "2026-07-07",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1",
-      "ours": null,
-      "theirs": "2027-07-31",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1",
-      "ours": null,
-      "theirs": "2027-07-31",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1-mini",
-      "ours": null,
-      "theirs": "2026-07-07",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1-mini",
-      "ours": null,
-      "theirs": "2026-07-07",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1-mini",
-      "ours": null,
-      "theirs": "2027-07-31",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "gpt-realtime-2.1-mini",
-      "ours": null,
-      "theirs": "2027-07-31",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "text-embedding-3-large",
-      "ours": null,
-      "theirs": "2027-04-15",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "text-embedding-3-small",
-      "ours": null,
-      "theirs": "2027-04-15",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
-    },
-    {
-      "check": "A date was removed from the official page",
-      "provider": "azure",
-      "model": "text-embedding-ada-002",
-      "ours": null,
-      "theirs": "2027-04-15",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
     },
     {
       "check": "LiteLLM has a different date",
@@ -161,46 +44,6 @@
     },
     {
       "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "gpt-image-1-mini",
-      "ours": "2027-03-01",
-      "theirs": "2027-04-07",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "gpt-image-1.5",
-      "ours": "2027-03-01",
-      "theirs": "2027-06-16",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "gpt-image-1.5-2025-12-16",
-      "ours": "2027-03-01",
-      "theirs": "2027-06-16",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "gpt-image-2",
-      "ours": "2027-03-01",
-      "theirs": "2027-10-21",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement"
-    },
-    {
-      "check": "LiteLLM has a different date",
-      "provider": "azure",
-      "model": "gpt-image-2-2026-04-21",
-      "ours": "2027-03-01",
-      "theirs": "2027-10-21",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
-    },
-    {
-      "check": "LiteLLM has a different date",
       "provider": "fireworks",
       "model": "accounts/fireworks/models/deepseek-v4-flash",
       "ours": null,
@@ -218,9 +61,257 @@
     {
       "check": "LiteLLM has a different date",
       "provider": "together",
+      "model": "black-forest-labs/flux.1-kontext-max",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.1-kontext-pro",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.1.1-pro",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.2-dev",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.2-flex",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.2-max",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "black-forest-labs/flux.2-pro",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "bytedance-seed/seedream-3.0",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "bytedance-seed/seedream-4.0",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "bytedance/seedream-5.0-lite",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "cartesia/sonic-3",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "google/flash-image-2.5",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "google/flash-image-3.1",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "google/flash-image-3.1-lite",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "google/gemini-3-pro-image",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "ideogram/ideogram-3.0",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "ideogram/ideogram-4.0",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "openai/gpt-image-1.5",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "openai/gpt-image-2",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "prunaai/p-image-ideogram",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen-image",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen-image-2.0",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen-image-2.0-pro",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen3.6-plus",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen3.7-max",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen3.7-plus",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen3.8-flash",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "qwen/qwen4-max",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "rundiffusion/juggernaut-lightning-flux",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "rundiffusion/juggernaut-pro-flux",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
       "model": "stabilityai/stable-diffusion-xl-base-1.0",
       "ours": "2025-04-14",
-      "theirs": "2026-12-18",
+      "theirs": "2027-01-04",
+      "url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "check": "LiteLLM has a different date",
+      "provider": "together",
+      "model": "wan-ai/wan2.6-image",
+      "ours": "2026-12-18",
+      "theirs": "2027-01-04",
       "url": "https://docs.together.ai/docs/deprecations"
     },
     {
@@ -257,8 +348,116 @@
     },
     {
       "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "claude-opus-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "claude-opus-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/models/overview",
+      "url": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/models/overview",
+      "url": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "global.anthropic.claude-opus-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/models/overview",
+      "url": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "global.anthropic.claude-sonnet-5-6",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/models/overview",
+      "url": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "anthropic",
+      "model": "opus-4-5",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/routers/glm-5p3-flash-ultrafast",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.fireworks.ai/updates/changelog",
+      "url": "https://docs.fireworks.ai/updates/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "inclusionai",
+      "model": "ling-3.3-flash",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "inclusionai",
+      "model": "ming-image-0.1-design-layer",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "inclusionai",
+      "model": "ming-image-0.2-design",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://developer.ant-ling.com/en/docs/models/deprecation",
+      "url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "nace-ai",
+      "model": "drex-max-v2.5",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://console.nace.ai/docs/drex/reference/models",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
       "provider": "perplexity",
-      "model": "bytedance/seedance-2-5",
+      "model": "anthropic/claude-opus-5-6",
       "ours": null,
       "theirs": null,
       "scope": "https://docs.perplexity.ai/changelog/changelog",
@@ -267,7 +466,7 @@
     {
       "check": "Official page names a model endofmodel doesn't have",
       "provider": "perplexity",
-      "model": "bytedance/seedream-5",
+      "model": "anthropic/claude-sonnet-5-6",
       "ours": null,
       "theirs": null,
       "scope": "https://docs.perplexity.ai/changelog/changelog",
@@ -276,7 +475,7 @@
     {
       "check": "Official page names a model endofmodel doesn't have",
       "provider": "perplexity",
-      "model": "google/nano-banana-2.1",
+      "model": "bytedance/seedance-2-6",
       "ours": null,
       "theirs": null,
       "scope": "https://docs.perplexity.ai/changelog/changelog",
@@ -285,7 +484,34 @@
     {
       "check": "Official page names a model endofmodel doesn't have",
       "provider": "perplexity",
-      "model": "google/nano-banana-3",
+      "model": "high@2026-12-10.0",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "perplexity",
+      "model": "medium@2026-11-11.0",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "perplexity",
+      "model": "medium@2026-12-17.0",
+      "ours": null,
+      "theirs": null,
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page names a model endofmodel doesn't have",
+      "provider": "perplexity",
+      "model": "xhigh@2026-12-10.0",
       "ours": null,
       "theirs": null,
       "scope": "https://docs.perplexity.ai/changelog/changelog",
@@ -293,64 +519,145 @@
     },
     {
       "check": "Official page shows a new date",
-      "provider": "azure",
-      "model": "text-embedding-3-large",
+      "provider": "anthropic",
+      "model": "claude-opus-5-6",
       "ours": null,
-      "theirs": "2028-02-09",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+      "theirs": "2027-12-21",
+      "scope": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
     },
     {
       "check": "Official page shows a new date",
-      "provider": "azure",
-      "model": "text-embedding-3-small",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-6",
       "ours": null,
-      "theirs": "2028-02-09",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
-    },
-    {
-      "check": "Official page shows a new date",
-      "provider": "azure",
-      "model": "text-embedding-ada-002",
-      "ours": null,
-      "theirs": "2028-02-09",
-      "scope": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule-gov"
+      "theirs": "2027-12-21",
+      "scope": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
     },
     {
       "check": "Official page shows a new date",
       "provider": "nace-ai",
-      "model": "drex-max-v1.2",
+      "model": "drex-max-v2.5",
       "ours": null,
-      "theirs": "2026-12-19",
+      "theirs": "2026-12-24",
       "scope": "https://console.nace.ai/docs/drex/reference/models",
       "url": "https://console.nace.ai/docs/drex/reference/models"
     },
     {
       "check": "Official page shows a new date",
-      "provider": "nace-ai",
-      "model": "drex-max-v2",
+      "provider": "perplexity",
+      "model": "anthropic/claude-opus-5-6",
       "ours": null,
-      "theirs": "2026-12-19",
-      "scope": "https://console.nace.ai/docs/drex/reference/models",
-      "url": "https://console.nace.ai/docs/drex/reference/models"
+      "theirs": "2026-12-21",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "anthropic/claude-sonnet-5-6",
+      "ours": null,
+      "theirs": "2026-12-21",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "deepseek-v4.1-flash-1017",
+      "ours": null,
+      "theirs": "2026-10-17",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "high@2026-12-01.0",
+      "ours": null,
+      "theirs": "2026-12-10",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "high@2026-12-10.0",
+      "ours": null,
+      "theirs": "2026-12-10",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "medium@2026-11-11.0",
+      "ours": null,
+      "theirs": "2026-12-17",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "medium@2026-12-17.0",
+      "ours": null,
+      "theirs": "2026-12-17",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "openai/gpt-image-2",
+      "ours": null,
+      "theirs": "2027-02-10",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
     },
     {
       "check": "Official page shows a new date",
       "provider": "perplexity",
       "model": "perplexity/deepseek-v4.1-flash",
       "ours": null,
-      "theirs": "2026-12-18",
+      "theirs": "2026-10-17",
       "scope": "https://docs.perplexity.ai/changelog/changelog",
       "url": "https://docs.perplexity.ai/changelog/changelog"
     },
     {
       "check": "Official page shows a new date",
       "provider": "perplexity",
-      "model": "perplexity/deepseek-v4.1-flash-1214",
+      "model": "perplexity/deepseek-v4.1-flash",
       "ours": null,
-      "theirs": "2026-12-18",
+      "theirs": "2027-01-15",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "perplexity/hydra-1-flash",
+      "ours": null,
+      "theirs": "2026-12-17",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "xhigh@2026-12-01.0",
+      "ours": null,
+      "theirs": "2026-12-10",
+      "scope": "https://docs.perplexity.ai/changelog/changelog",
+      "url": "https://docs.perplexity.ai/changelog/changelog"
+    },
+    {
+      "check": "Official page shows a new date",
+      "provider": "perplexity",
+      "model": "xhigh@2026-12-10.0",
+      "ours": null,
+      "theirs": "2026-12-10",
       "scope": "https://docs.perplexity.ai/changelog/changelog",
       "url": "https://docs.perplexity.ai/changelog/changelog"
     },
@@ -465,22 +772,6 @@
       "ours": "2026-12-31",
       "theirs": null,
       "url": "https://openrouter.ai/z-ai/glm-4.7"
-    },
-    {
-      "check": "OpenRouter no longer lists the model",
-      "provider": "openrouter",
-      "model": "z-ai/glm-4.5",
-      "ours": "2026-12-31",
-      "theirs": null,
-      "url": "https://openrouter.ai/z-ai/glm-4.5"
-    },
-    {
-      "check": "OpenRouter no longer lists the model",
-      "provider": "openrouter",
-      "model": "z-ai/glm-4.5v",
-      "ours": "2026-12-31",
-      "theirs": null,
-      "url": "https://openrouter.ai/z-ai/glm-4.5v"
     },
     {
       "check": "OpenRouter no longer lists the model",

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "data_version": "2026-12-20.30dd9b9b",
- "snapshot_date": "2026-12-20",
+ "data_version": "2026-12-26.dfde36db",
+ "snapshot_date": "2026-12-26",
  "providers": [
   {
    "provider": "ai21",
@@ -6851,7 +6851,7 @@
   },
   {
    "provider": "openrouter",
-   "snapshot_date": "2026-12-20",
+   "snapshot_date": "2026-12-26",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -7128,6 +7128,42 @@
     },
     {
      "ids": [
+      "inclusionai/ling-3.0-flash"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-26",
+     "replacement": null,
+     "notes": "No longer in OpenRouter's model list; the sync first saw it missing on 2026-12-26."
+    },
+    {
+     "ids": [
+      "nousresearch/hermes-4-405b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-26",
+     "replacement": null,
+     "notes": "No longer in OpenRouter's model list; the sync first saw it missing on 2026-12-26."
+    },
+    {
+     "ids": [
+      "nvidia/nemotron-3-nano-30b-a3b"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-26",
+     "replacement": null,
+     "notes": "No longer in OpenRouter's model list; the sync first saw it missing on 2026-12-26."
+    },
+    {
+     "ids": [
+      "togethercomputer/tev1-4b-experimental"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-26",
+     "replacement": null,
+     "notes": "No longer in OpenRouter's model list; the sync first saw it missing on 2026-12-26."
+    },
+    {
+     "ids": [
       "google/gemini-2.5-pro-preview"
      ],
      "deprecated_on": null,
@@ -7191,6 +7227,15 @@
     },
     {
      "ids": [
+      "fish-audio/transcribe-1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/fish-audio/transcribe-1"
+    },
+    {
+     "ids": [
       "microsoft/mai-voice-2"
      ],
      "deprecated_on": null,
@@ -7251,6 +7296,15 @@
      "retires_on": "2027-01-13",
      "replacement": null,
      "notice_url": "https://openrouter.ai/openai/gpt-4o-2024-05-13"
+    },
+    {
+     "ids": [
+      "fireworks/ember-1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-01-19",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/fireworks/ember-1"
     },
     {
      "ids": [
@@ -7381,10 +7435,12 @@
     "anthropic/claude-opus-4.8",
     "anthropic/claude-opus-5",
     "anthropic/claude-opus-5.5",
+    "anthropic/claude-opus-5.6",
     "anthropic/claude-sonnet-4.5",
     "anthropic/claude-sonnet-4.6",
     "anthropic/claude-sonnet-5",
     "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-sonnet-5.6",
     "assemblyai/assemblyai-tts-1",
     "assemblyai/assemblyai-tts-1-1",
     "assemblyai/universal-3-5-pro",
@@ -7427,6 +7483,7 @@
     "bytedance/seedance-2.5",
     "bytedance/seedance-2.5-flash",
     "bytedance/seedance-2.6",
+    "bytedance/seedance-2.6-flash",
     "bytedance/ui-tars-1.5-7b",
     "canopylabs/orpheus-3b-0.1-ft",
     "celeris/celeris-1.1-decision",
@@ -7482,6 +7539,7 @@
     "elevenlabs/eleven-v4-turbo",
     "elevenlabs/scribe-v2",
     "elevenlabs/scribe-v2-medical",
+    "elevenlabs/scribe-v3",
     "elorian/glimpse",
     "fireworks/ember-1",
     "fish-audio/drama-3",
@@ -7555,7 +7613,6 @@
     "heygen/heygen-voice-1",
     "heygen/heygen-voice-1-turbo",
     "ibm-granite/granite-4.2-8b",
-    "inclusionai/ling-3.0-flash",
     "inclusionai/ling-3.1-flash",
     "inclusionai/ling-3.2-air",
     "inclusionai/ling-3.2-flash",
@@ -7565,6 +7622,9 @@
     "intfloat/e5-base-v2",
     "intfloat/e5-large-v2",
     "intfloat/multilingual-e5-large",
+    "inworld/inworld-stt-1.5",
+    "inworld/inworld-tts-2",
+    "inworld/inworld-tts-2-flash",
     "jaredpalmer/kev-4b",
     "juice/juice-1",
     "krea/k3-edit",
@@ -7605,7 +7665,6 @@
     "microsoft/mai-image-2.6-flash",
     "microsoft/mai-image-2.7",
     "microsoft/mai-image-2.7-flash",
-    "microsoft/mai-transcribe-1.5",
     "microsoft/mai-transcribe-2",
     "microsoft/mai-transcribe-2.5",
     "microsoft/mai-voice-2",
@@ -7647,11 +7706,14 @@
     "mistralai/voxtral-mini-3b-2507",
     "mistralai/voxtral-mini-transcribe",
     "mistralai/voxtral-mini-transcribe-3-0",
+    "mistralai/voxtral-mini-transcribe-3-1",
     "mistralai/voxtral-mini-tts-2603",
     "mistralai/voxtral-mini-tts-3-0",
+    "mistralai/voxtral-mini-tts-3-1",
     "mistralai/voxtral-small-24b-2507",
     "mistralai/voxtral-small-24b-2507-stt",
     "mistralai/voxtral-small-transcribe-3-0",
+    "mistralai/voxtral-small-transcribe-3-1",
     "mongodb/rerank-2.5",
     "mongodb/rerank-2.5-lite",
     "mongodb/rerank-3",
@@ -7667,6 +7729,7 @@
     "moonshotai/kimi-k2.7-code",
     "moonshotai/kimi-k3",
     "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3.2-flash",
     "morph/morph-v3-fast",
     "morph/morph-v3-large",
     "morph/prism",
@@ -7674,8 +7737,6 @@
     "motif-technologies/motif-3",
     "nace-ai/drex-max-v2",
     "nex-agi/nex-ic",
-    "nousresearch/hermes-4-405b",
-    "nvidia/nemotron-3-nano-30b-a3b",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "nvidia/nemotron-3-super-120b-a12b",
     "nvidia/nemotron-3-ultra-550b-a55b",
@@ -7739,6 +7800,7 @@
     "openai/gpt-6.1-terra-pro",
     "openai/gpt-6.2-astra",
     "openai/gpt-6.2-astra-pro",
+    "openai/gpt-6.2-cyber",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.2-sol-pro",
     "openai/gpt-6.3-astra",
@@ -7872,6 +7934,8 @@
     "rekaai/reka-flash-3",
     "relace/relace-apply-3",
     "relace/relace-search",
+    "resembleai/chatterbox-multilingual",
+    "resembleai/chatterbox-turbo",
     "respan/span-01",
     "respan/span-01-lite",
     "respan/span-02",
@@ -7899,12 +7963,16 @@
     "sourceful/riverflow-v2.5-fast",
     "sourceful/riverflow-v2.5-pro",
     "sourceful/riverflow-v2.6-pro",
+    "sourceful/riverflow-v2.7-pro",
     "speechify/simba-3.5",
     "stepfun/step-3.7-flash",
     "stepfun/step-5",
     "stepfun/stepaudio-3-asr-max",
     "stepfun/stepaudio-3-tts",
+    "subquadratic/subq-savant-1.5",
+    "subquadratic/subq-snap-1.3",
     "tbc/mischief-1",
+    "tbc/mischief-2",
     "tencent/hy-image-v3.5-preview",
     "tencent/hy-mt2-1.8b",
     "tencent/hy-mt2-30b-a3b",
@@ -7912,6 +7980,7 @@
     "tencent/hy-world-2.1-panorama",
     "tencent/hy4",
     "tencent/hy4-flash",
+    "tencent/hy4.1-flash",
     "thedrummer/cydonia-24b-v4.1",
     "thedrummer/skyfall-36b-v2",
     "thedrummer/unslopnemo-12b",
@@ -7922,7 +7991,6 @@
     "thinkingmachines/inkling-2-small",
     "thinkingmachines/inkling-small",
     "tngtech/deepseek-r1t2-chimera",
-    "togethercomputer/tev1-4b-experimental",
     "typesafe/jev-1.13",
     "typesafe/jev-1.14",
     "typesafe/jev-1.16",
