@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `claude-opus-5-6` and `claude-sonnet-5-6` are known: they were reported as unknown model IDs.
 - **Dates corrected against official pages (2026-12-31).** Together moved 62 removals from 2026-12-18 to 2027-01-04 and scheduled `stable-diffusion-xl-base-1.0` for the same day. Added: Ant Ling's `ling-3.0-flash` and `ming-image-0.1-design`, Perplexity's `deepseek-v4.1-flash` and `gpt-image-2`, Nace's `drex-max-v1.2` and `drex-max-finance`, and first-generation `inkling` on Tinker. Azure no longer gives a date for `claude-sonnet-4-6` or `claude-opus-4-6`, so neither warns there.
 - **inclusionAI, Recraft and Thinking Machines now follow their own pages**, not OpenRouter's dates: OpenRouter drops `ling-3.2-flash` on 2027-01-04, but Ant Ling still lists it as stable. (`lingsante-3.1-air-vl`, which Ant Ling's page doesn't mention, keeps OpenRouter's date.) Tinker still offers `inkling-small`, so it no longer shows as retired there. The page watch now covers Recraft and Thinking Machines.
 - **Examples for every feature.** Four new runnable examples: other providers through the runtime guard (OpenAI-compatible APIs, Azure OpenAI, native Groq, Mistral and Cohere SDKs), Bedrock and Vertex AI IDs, unknown models and silent redirects, and data refresh with your own registry entries. `examples/ci/` has copy-paste configs for the GitHub Action, pre-commit and other CI systems.

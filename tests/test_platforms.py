@@ -113,7 +113,7 @@ def test_bedrock_author_retired_but_no_bedrock_record_is_unknown():
 
 
 def test_bedrock_claude_typo_is_unknown():
-    s = check("us.anthropic.claude-opus-5-6", today=TODAY)
+    s = check("us.anthropic.claude-opuss-5-5", today=TODAY)
     assert s.status is Status.UNKNOWN and s.provider == "bedrock"
 
 
@@ -172,7 +172,7 @@ def test_vertex_author_retired_but_no_vertex_record_is_unknown():
 def test_vertex_active_and_typo():
     assert check("claude-opus-5-5", "vertex", today=TODAY).status is Status.ACTIVE
     assert check("claude-haiku-5-5@default", today=TODAY).status is Status.ACTIVE
-    assert check("vertex_ai/claude-opus-5-6", today=TODAY).status is Status.UNKNOWN
+    assert check("vertex_ai/claude-opuss-5-5", today=TODAY).status is Status.UNKNOWN
 
 
 def test_scan_finds_platform_ids(tmp_path_factory):
