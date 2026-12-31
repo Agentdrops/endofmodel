@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "azure",
-  "snapshot_date": "2026-12-20",
+  "snapshot_date": "2026-12-31",
   "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
   "models": [
     {
@@ -1378,15 +1378,6 @@
     },
     {
       "ids": [
-        "claude-opus-4-6"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2027-02-02",
-      "replacement": null,
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#anthropic"
-    },
-    {
-      "ids": [
         "gpt-chat-latest-2026-10-07"
       ],
       "deprecated_on": null,
@@ -1467,15 +1458,6 @@
       "retires_on": "2027-02-09",
       "replacement": null,
       "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai"
-    },
-    {
-      "ids": [
-        "claude-sonnet-4-6"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2027-02-10",
-      "replacement": null,
-      "notice_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#anthropic"
     },
     {
       "ids": [

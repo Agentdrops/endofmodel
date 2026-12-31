@@ -1,18 +1,19 @@
 {
   "$schema": "./schema.json",
   "provider": "thinkingmachines",
-  "snapshot_date": "2026-12-20",
-  "source_url": "https://openrouter.ai/models",
+  "snapshot_date": "2026-12-31",
+  "source_url": "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
   "models": [
     {
       "ids": [
-        "inkling-small",
-        "thinkingmachines/inkling-small"
+        "inkling",
+        "thinkingmachines/inkling"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-24",
+      "retires_on": "2026-12-14",
       "replacement": null,
-      "notice_url": "https://openrouter.ai/thinkingmachines/inkling-small"
+      "notice_url": "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
+      "notes": "First-generation Inkling on Tinker; Thinking Machines names no replacement."
     }
   ]
 }
