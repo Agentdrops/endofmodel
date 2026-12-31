@@ -1,8 +1,8 @@
 {
   "$schema": "./schema.json",
   "provider": "inclusionai",
-  "snapshot_date": "2026-12-12",
-  "source_url": "https://openrouter.ai/models",
+  "snapshot_date": "2026-12-31",
+  "source_url": "https://developer.ant-ling.com/en/docs/models/deprecation",
   "models": [
     {
       "ids": [
@@ -11,7 +11,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-06-15",
-      "replacement": "Ling-3.1-flash",
+      "replacement": "Ling-3.3-flash",
       "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
     },
     {
@@ -21,7 +21,7 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-09-30",
-      "replacement": "Ling-3.1-flash",
+      "replacement": "Ling-3.3-flash",
       "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
     },
     {
@@ -32,7 +32,17 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-15",
-      "replacement": "Ling-3.1-flash",
+      "replacement": "Ling-3.3-flash",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "ids": [
+        "ling-3.0-flash",
+        "inclusionai/ling-3.0-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "Ling-3.3-flash",
       "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
     },
     {
@@ -41,9 +51,19 @@
         "inclusionai/ling-3.0-flash-vl"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-15",
-      "replacement": null,
-      "notice_url": "https://openrouter.ai/inclusionai/ling-3.0-flash-vl"
+      "retires_on": "2026-12-31",
+      "replacement": "Ling-3.2-flash",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
+    },
+    {
+      "ids": [
+        "ming-image-0.1-design",
+        "inclusionai/ming-image-0.1-design"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "Ming-Image-0.2-Design",
+      "notice_url": "https://developer.ant-ling.com/en/docs/models/deprecation"
     },
     {
       "ids": [
@@ -53,7 +73,8 @@
       "deprecated_on": null,
       "retires_on": "2027-01-10",
       "replacement": null,
-      "notice_url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl"
+      "notice_url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
+      "notes": "OpenRouter's date; Ant Ling's deprecation page doesn't mention this model."
     }
   ]
 }

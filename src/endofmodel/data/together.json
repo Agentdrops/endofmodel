@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "together",
-  "snapshot_date": "2026-12-17",
+  "snapshot_date": "2026-12-31",
   "source_url": "https://docs.together.ai/docs/deprecations",
   "models": [
     {
@@ -897,15 +897,6 @@
     },
     {
       "ids": [
-        "stabilityai/stable-diffusion-xl-base-1.0"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2025-04-14",
-      "replacement": null,
-      "notice_url": "https://docs.together.ai/docs/deprecations"
-    },
-    {
-      "ids": [
         "meta-llama-llama-3-2-1b-instruct-lora"
       ],
       "deprecated_on": null,
@@ -1248,21 +1239,21 @@
     },
     {
       "ids": [
+        "black-forest-labs/flux.1-canny-pro"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2025-10-31",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/changelog"
+    },
+    {
+      "ids": [
         "black-forest-labs/flux.1-pro"
       ],
       "deprecated_on": null,
       "retires_on": "2025-10-31",
       "replacement": "black-forest-labs/flux.1.1-pro",
       "redirects_to": "black-forest-labs/flux.1.1-pro",
-      "notice_url": "https://docs.together.ai/docs/changelog"
-    },
-    {
-      "ids": [
-        "black-forest-labs/flux.1-canny-pro"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2025-10-31",
-      "replacement": null,
       "notice_url": "https://docs.together.ai/docs/changelog"
     },
     {
@@ -2167,7 +2158,7 @@
         "alibaba/happyhorse-1.0-i2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2176,7 +2167,7 @@
         "alibaba/happyhorse-1.0-r2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2185,7 +2176,7 @@
         "alibaba/happyhorse-1.0-t2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2194,7 +2185,7 @@
         "alibaba/happyhorse-1.0-video-edit"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2203,7 +2194,7 @@
         "alibaba/happyhorse-1.1-i2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2212,7 +2203,7 @@
         "alibaba/happyhorse-1.1-r2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2221,7 +2212,7 @@
         "alibaba/happyhorse-1.1-t2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2230,7 +2221,7 @@
         "black-forest-labs/flux-3"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2239,7 +2230,7 @@
         "black-forest-labs/flux.1-kontext-max"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2248,7 +2239,7 @@
         "black-forest-labs/flux.1-kontext-pro"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2257,7 +2248,7 @@
         "black-forest-labs/flux.1.1-pro"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2266,7 +2257,7 @@
         "black-forest-labs/flux.2-dev"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2275,7 +2266,7 @@
         "black-forest-labs/flux.2-flex"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2284,7 +2275,7 @@
         "black-forest-labs/flux.2-max"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2293,7 +2284,7 @@
         "black-forest-labs/flux.2-pro"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2302,7 +2293,7 @@
         "bytedance-seed/seedream-3.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2311,7 +2302,7 @@
         "bytedance-seed/seedream-4.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2320,7 +2311,7 @@
         "bytedance/seedance-1.0-lite"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2329,7 +2320,7 @@
         "bytedance/seedance-1.0-pro"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2338,7 +2329,7 @@
         "bytedance/seedance-2.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2347,7 +2338,7 @@
         "bytedance/seedance-2.5"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2356,7 +2347,7 @@
         "bytedance/seedream-5.0-lite"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2365,7 +2356,7 @@
         "cartesia/sonic-3"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2374,7 +2365,7 @@
         "google/flash-image-2.5"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2383,7 +2374,7 @@
         "google/flash-image-3.1"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2392,7 +2383,7 @@
         "google/flash-image-3.1-lite"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2401,7 +2392,7 @@
         "google/gemini-3-pro-image"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2410,7 +2401,7 @@
         "google/veo-3.1"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2419,7 +2410,7 @@
         "google/veo-3.1-lite"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2428,7 +2419,7 @@
         "happyhorse/happyhorse-1.0-i2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2437,7 +2428,7 @@
         "happyhorse/happyhorse-1.0-t2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2446,7 +2437,7 @@
         "ideogram/ideogram-3.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2455,7 +2446,7 @@
         "ideogram/ideogram-4.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2464,7 +2455,7 @@
         "minimax/hailuo-02"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2473,7 +2464,7 @@
         "minimax/video-01-director"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2482,7 +2473,7 @@
         "minimaxai/minimax-h3"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2491,7 +2482,7 @@
         "openai/gpt-image-1.5"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2500,7 +2491,7 @@
         "openai/gpt-image-2"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2509,7 +2500,7 @@
         "pixverse/pixverse-v5"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2518,7 +2509,7 @@
         "pixverse/pixverse-v5.6"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2527,7 +2518,7 @@
         "pixverse/pixverse-v6"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2536,7 +2527,7 @@
         "prunaai/p-image-ideogram"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2545,7 +2536,7 @@
         "prunaai/p-video-animate"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2554,7 +2545,7 @@
         "prunaai/p-video-replace"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2563,7 +2554,7 @@
         "qwen/qwen-image"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2572,7 +2563,7 @@
         "qwen/qwen-image-2.0"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2581,7 +2572,7 @@
         "qwen/qwen-image-2.0-pro"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2590,7 +2581,7 @@
         "qwen/qwen3.6-plus"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2599,7 +2590,7 @@
         "qwen/qwen3.7-max"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2608,7 +2599,7 @@
         "qwen/qwen3.7-plus"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2617,7 +2608,7 @@
         "qwen/qwen3.8-flash"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2626,7 +2617,7 @@
         "qwen/qwen4-max"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2635,7 +2626,7 @@
         "rundiffusion/juggernaut-lightning-flux"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2644,16 +2635,26 @@
         "rundiffusion/juggernaut-pro-flux"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
+    },
+    {
+      "ids": [
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-04",
+      "replacement": null,
+      "notice_url": "https://docs.together.ai/docs/deprecations",
+      "notes": "Together's history table also lists a 2025-04-14 removal; its scheduled table now gives 2027-01-04."
     },
     {
       "ids": [
         "vidu/vidu-q1"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2662,7 +2663,7 @@
         "vidu/vidu-q3"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2671,7 +2672,7 @@
         "vidu/vidu-q3-turbo"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2680,7 +2681,7 @@
         "wan-ai/wan2.6-image"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2689,7 +2690,7 @@
         "wan-ai/wan2.7-i2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2698,7 +2699,7 @@
         "wan-ai/wan2.7-r2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2707,7 +2708,7 @@
         "wan-ai/wan2.7-t2v"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     },
@@ -2716,7 +2717,7 @@
         "wan-ai/wan2.7-videoedit"
       ],
       "deprecated_on": null,
-      "retires_on": "2026-12-18",
+      "retires_on": "2027-01-04",
       "replacement": null,
       "notice_url": "https://docs.together.ai/docs/deprecations"
     }

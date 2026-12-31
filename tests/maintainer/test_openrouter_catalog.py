@@ -81,3 +81,10 @@ def test_openrouter_sync_never_writes_hand_curated_files(tmp_path):
     sync_openrouter.sync([{"id": "vendor/m0"}], d, TODAY)
     assert json.loads((d / "bedrock.json").read_text()) == curated
     assert "bedrock" in sync_openrouter.hand_curated(d)
+
+
+def test_providers_with_an_official_page_are_not_synced_from_openrouter():
+    # OpenRouter's date is when its hosts leave: it dated ling-3.2-flash 2027-01-04 while
+    # Ant Ling still listed the model as stable.
+    curated = sync_openrouter.hand_curated(sync_openrouter.DATA_DIR)
+    assert {"inclusionai", "recraft", "thinkingmachines"} <= curated

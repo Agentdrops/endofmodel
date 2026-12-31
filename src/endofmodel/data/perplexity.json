@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "perplexity",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-31",
   "source_url": "https://docs.perplexity.ai/changelog/changelog",
   "models": [
     {
@@ -94,6 +94,24 @@
       "retires_on": "2026-04-01",
       "replacement": null,
       "notes": "Perplexity Agent/Orchestrator API model ID; Perplexity's own date, from its changelog (March 2026 entry)."
+    },
+    {
+      "ids": [
+        "perplexity/deepseek-v4.1-flash"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-01-15",
+      "replacement": "perplexity/deepseek-v4.1-flash-1214",
+      "notes": "Perplexity Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
+    },
+    {
+      "ids": [
+        "openai/gpt-image-2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2027-02-10",
+      "replacement": "openai/gpt-image-2.6-sunburst",
+      "notes": "Perplexity Orchestrator API model ID; Perplexity's own date, from its changelog (December 2026 entry)."
     }
   ]
 }

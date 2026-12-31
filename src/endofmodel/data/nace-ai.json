@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "provider": "nace-ai",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-31",
   "source_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
   "models": [
     {
@@ -11,8 +11,8 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-09-28",
-      "replacement": "drex-max-v1.2",
-      "redirects_to": "drex-max-v1.2",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
       "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
     },
     {
@@ -22,8 +22,19 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-10-21",
-      "replacement": "drex-max-v1.2",
-      "redirects_to": "drex-max-v1.2",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
+      "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+    },
+    {
+      "ids": [
+        "drex-max",
+        "nace-ai/drex-max"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-11-08",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
       "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
     },
     {
@@ -33,21 +44,10 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-08",
-      "replacement": "drex-max-v1.2",
+      "replacement": "drex-max-v2",
       "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
-      "redirects_to": "drex-max-v1.2",
-      "notes": "OpenRouter lists it until 2026-12-15, but Nace answers it with drex-max-v1.2 since this date."
-    },
-    {
-      "ids": [
-        "drex-max",
-        "nace-ai/drex-max"
-      ],
-      "deprecated_on": null,
-      "retires_on": "2026-11-08",
-      "replacement": "drex-max-v1.2",
-      "redirects_to": "drex-max-v1.2",
-      "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+      "redirects_to": "drex-max-v2",
+      "notes": "OpenRouter listed it until 2026-12-15, but Nace has answered it with a newer model since this date."
     },
     {
       "ids": [
@@ -56,10 +56,10 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-24",
-      "replacement": "drex-max-v1.2",
+      "replacement": "drex-max-v2",
       "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models",
-      "redirects_to": "drex-max-v1.2",
-      "notes": "OpenRouter lists it until 2026-12-15, but Nace answers it with drex-max-v1.2 since this date."
+      "redirects_to": "drex-max-v2",
+      "notes": "OpenRouter listed it until 2026-12-15, but Nace has answered it with a newer model since this date."
     },
     {
       "ids": [
@@ -68,8 +68,30 @@
       ],
       "deprecated_on": null,
       "retires_on": "2026-11-25",
-      "replacement": "drex-max-v1.2",
-      "redirects_to": "drex-max-v1.2",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
+      "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+    },
+    {
+      "ids": [
+        "drex-max-finance",
+        "nace-ai/drex-max-finance"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-05",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
+      "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
+    },
+    {
+      "ids": [
+        "drex-max-v1.2",
+        "nace-ai/drex-max-v1.2"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-19",
+      "replacement": "drex-max-v2",
+      "redirects_to": "drex-max-v2",
       "notice_url": "https://console.nace.ai/docs/drex/reference/models#retired-models"
     }
   ]

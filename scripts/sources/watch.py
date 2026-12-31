@@ -101,6 +101,13 @@ PAGES = [
     ("fish-audio", "https://docs.fish.audio/developer-guide/models-pricing/deprecations", ".md"),
     ("liquid", "https://docs.liquid.ai/lfm/help/deprecations", ".md"),
     ("nace-ai", "https://console.nace.ai/docs/drex/reference/models", ".md"),
+    ("recraft", "https://www.recraft.ai/docs/api-reference/models/overview", ".md"),
+    # Its .md address is a 404.
+    (
+        "thinkingmachines",
+        "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
+        "",
+    ),
 ]
 
 # Providers with a data file but no page of their own in PAGES, and why. Every other data file
