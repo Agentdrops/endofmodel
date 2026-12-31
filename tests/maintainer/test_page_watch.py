@@ -114,6 +114,23 @@ def test_recraft_ids_have_no_dash():
     assert page_watch.models_by_date(text) == {"2026-12-31": ["recraftv2", "recraftv2_vector"]}
 
 
+def test_bare_inkling_is_a_model_id_but_its_successors_are_not():
+    assert page_watch.model_ids("`Inkling` (first generation)") == {"inkling"}
+    for other in ("Inkling 2 Mini", "Inkling Small", "Inkling-Small", "thinkingmachines/Inkling"):
+        assert "inkling" not in page_watch.model_ids(other)
+
+
+def test_a_new_inkling_date_is_reported_with_its_model():
+    url = "https://example.com/deprecations"
+    row = "<tr>\n<td>{}</td>\n<td><code>Inkling</code> (first generation)</td>\n</tr>\n"
+    page = "<html><body>" + "<p>About deprecations.</p>" * 40 + row + "</body></html>"
+    state: dict = {}
+    pages = [("thinkingmachines", url, "")]
+    page_watch.check(pages, state, set(), get=lambda _: page.format("December 14, 2026"))
+    [r] = page_watch.check(pages, state, set(), get=lambda _: page.format("January 20, 2027"))
+    assert r.date_models == {"2027-01-20": ["inkling"], "2026-12-14": ["inkling"]}
+
+
 def test_every_page_is_https_and_listed_once():
     urls = [url for _, url, _ in page_watch.PAGES]
     assert len(urls) == len(set(urls))

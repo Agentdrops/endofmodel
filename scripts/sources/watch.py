@@ -118,8 +118,12 @@ COVERED_ELSEWHERE = {
 }
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9._:@/-]{2,90}")
-# Recraft joins its IDs with underscores, not dashes: "recraftv2_vector".
-_RECRAFT = re.compile(r"\brecraftv\d[a-z0-9_]*")
+# IDs with no dash, which the rule in model_ids() would miss: Recraft joins its IDs with
+# underscores ("recraftv2_vector"), and Thinking Machines' first model is just "Inkling" (not
+# "Inkling-Small", "Inkling 2 Mini" or another host's "thinkingmachines/Inkling").
+_NO_DASH_ID = re.compile(
+    r"\brecraftv\d[a-z0-9_]*|(?<![\w./-])inkling(?![\w./-]|\s+(?:\d|small|interaction))"
+)
 _NOT_ID = re.compile(r"https?:|www\.|\.(?:com|ai|org|io|html?|md|png|svg|jpe?g|json)\b|^\d|/{2}")
 _ISO = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)\b")
 _MONTHS = "january february march april may june july august september october november december"
@@ -140,7 +144,7 @@ def page_text(raw: str) -> str:
 
 def model_ids(text: str) -> set:
     """Strings that look like model IDs: a letter, a digit and a dash, not a URL or file
-    (or a Recraft ID, which has no dash)."""
+    (or one of the few known IDs without a dash)."""
     out = set()
     for tok in _TOKEN.findall(text.lower()):
         tok = tok.strip("._:/-@")
@@ -152,7 +156,7 @@ def model_ids(text: str) -> set:
             and not _ISO.fullmatch(tok)
         ):
             out.add(tok)
-    return out | set(_RECRAFT.findall(text.lower()))
+    return out | set(_NO_DASH_ID.findall(text.lower()))
 
 
 # "Last updated on December 10, 2026": when the page was edited, not a model's date.
