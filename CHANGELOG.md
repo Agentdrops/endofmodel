@@ -2,7 +2,7 @@
 
 ## 0.6.2 (2026-12-31)
 
-Data release: no change to `check`, `scan`, the runtime guard or the GitHub Action. The package now bundles the data from every daily sync since 0.6.1, for library users who don't turn on `ENDOFMODEL_AUTO_UPDATE`.
+Data release: no code changes to `check`, `scan`, the runtime guard, the GitHub Action or pre-commit hook. The package now bundles the data from every daily sync since 0.6.1 for library and runtime-guard users who don't set `ENDOFMODEL_AUTO_UPDATE=1`; they can also call `endofmodel.refresh()`.
 
 - `claude-opus-5-6` and `claude-sonnet-5-6` are known: they were reported as unknown model IDs.
 - **Dates corrected against official pages (2026-12-31).** Together moved 62 removals from 2026-12-18 to 2027-01-04 and scheduled `stable-diffusion-xl-base-1.0` for the same day. Added: Ant Ling's `ling-3.0-flash` and `ming-image-0.1-design`, Perplexity's `deepseek-v4.1-flash` and `gpt-image-2`, Nace's `drex-max-v1.2` and `drex-max-finance`, and first-generation `inkling` on Tinker. Azure no longer gives a date for `claude-sonnet-4-6` or `claude-opus-4-6`, so neither warns there.
