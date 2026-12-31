@@ -13,7 +13,7 @@ jobs:
       actions: read # only needed for upload-sarif in private repos
     steps:
       - uses: actions/checkout@v4
-      - uses: Agentdrops/endofmodel@v0.6.1
+      - uses: Agentdrops/endofmodel@v0.6.2
         with:
           path: . # files or folders, separated by spaces
           fail-under-days: 30
