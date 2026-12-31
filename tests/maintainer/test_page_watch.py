@@ -108,6 +108,12 @@ def test_a_failed_or_empty_page_keeps_the_last_snapshot():
     assert "Unreachable" in page_watch.markdown([res])
 
 
+def test_recraft_ids_have_no_dash():
+    text = "`recraftv2` and `recraftv2_vector` return an error after December 31, 2026."
+    assert page_watch.model_ids(text) == {"recraftv2", "recraftv2_vector"}
+    assert page_watch.models_by_date(text) == {"2026-12-31": ["recraftv2", "recraftv2_vector"]}
+
+
 def test_every_page_is_https_and_listed_once():
     urls = [url for _, url, _ in page_watch.PAGES]
     assert len(urls) == len(set(urls))

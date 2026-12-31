@@ -7,13 +7,21 @@
     {
       "ids": [
         "recraftv2",
-        "recraftv2_vector",
         "recraft-v2",
         "recraft/recraft-v2"
       ],
       "deprecated_on": null,
       "retires_on": "2026-12-31",
       "replacement": "recraftv4_1",
+      "notice_url": "https://www.recraft.ai/docs/api-reference/models/overview"
+    },
+    {
+      "ids": [
+        "recraftv2_vector"
+      ],
+      "deprecated_on": null,
+      "retires_on": "2026-12-31",
+      "replacement": "recraftv4_1_vector",
       "notice_url": "https://www.recraft.ai/docs/api-reference/models/overview"
     }
   ]

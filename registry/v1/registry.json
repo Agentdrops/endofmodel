@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2026-12-31.200f09f0",
+ "data_version": "2026-12-31.54e3d872",
  "snapshot_date": "2026-12-31",
  "providers": [
   {
@@ -8706,13 +8706,21 @@
     {
      "ids": [
       "recraftv2",
-      "recraftv2_vector",
       "recraft-v2",
       "recraft/recraft-v2"
      ],
      "deprecated_on": null,
      "retires_on": "2026-12-31",
      "replacement": "recraftv4_1",
+     "notice_url": "https://www.recraft.ai/docs/api-reference/models/overview"
+    },
+    {
+     "ids": [
+      "recraftv2_vector"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2026-12-31",
+     "replacement": "recraftv4_1_vector",
      "notice_url": "https://www.recraft.ai/docs/api-reference/models/overview"
     }
    ]

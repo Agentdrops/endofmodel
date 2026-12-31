@@ -407,7 +407,7 @@ provider:
 | Provider | Source |
 |---|---|
 | OpenAI, Gemini, Mistral, Cohere, AI21 | Synced every day from each provider's official deprecation page. |
-| xAI, DeepSeek, Perplexity, Alibaba (Qwen, Wan), inclusionAI, Nace AI, Recraft, Thinking Machines | Copied by hand from each provider's official deprecation page or changelog, which the daily sync watches for changes. |
+| xAI, DeepSeek, Perplexity, Alibaba (Qwen, Wan), inclusionAI, Nace AI, Recraft, Thinking Machines | Copied by hand from each provider's official deprecation, models or changelog page, which the daily sync watches for changes. One exception: inclusionAI's page doesn't mention `lingsante-3.1-air-vl`, so its date is OpenRouter's. |
 | Groq, Fireworks AI, Together AI | From each host's official deprecation page or changelog: Groq's and Together's are synced every day, Fireworks' changelog is copied by hand. Hosts retire models on their own dates, so use the host's prefix (`groq/...`, `fireworks_ai/...`, `together_ai/...`) or pass `provider=`. An ID two hosts retire on different dates is not guessed without one. |
 | Microsoft Foundry (Azure OpenAI) | Synced every day from Microsoft's [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule). Azure sets its own dates. Use `azure/<model>-<version>` (or a deployment named after the model); other deployment names say nothing about the model and are left alone. |
 | Anthropic | Retirement dates synced every day from Anthropic's [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) page. The list of active models is updated by hand from the models overview page. |
