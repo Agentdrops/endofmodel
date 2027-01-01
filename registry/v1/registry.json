@@ -1,6 +1,6 @@
 {
  "format": 1,
- "data_version": "2027-01-01.f2fc759e",
+ "data_version": "2027-01-01.306cfae8",
  "snapshot_date": "2027-01-01",
  "providers": [
   {
@@ -8017,6 +8017,7 @@
     "respan/span-01-lite",
     "respan/span-02",
     "ricursiveai/ripple-65b-preview",
+    "river/river-1-base",
     "runway/aleph-2",
     "runway/gen-4.5",
     "sakana/fugu-max",
