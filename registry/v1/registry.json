@@ -1,7 +1,7 @@
 {
  "format": 1,
- "data_version": "2026-12-31.ba35dd2f",
- "snapshot_date": "2026-12-31",
+ "data_version": "2027-01-01.f2fc759e",
+ "snapshot_date": "2027-01-01",
  "providers": [
   {
    "provider": "ai21",
@@ -6878,7 +6878,7 @@
   },
   {
    "provider": "openrouter",
-   "snapshot_date": "2026-12-31",
+   "snapshot_date": "2027-01-01",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -7458,6 +7458,33 @@
      "retires_on": "2027-04-30",
      "replacement": null,
      "notice_url": "https://openrouter.ai/mistralai/voxtral-mini-transcribe"
+    },
+    {
+     "ids": [
+      "openai/gpt-5.1"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-07-13",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-5.1"
+    },
+    {
+     "ids": [
+      "openai/gpt-5.3-codex"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-08-24",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-5.3-codex"
+    },
+    {
+     "ids": [
+      "openai/gpt-5.4-nano"
+     ],
+     "deprecated_on": null,
+     "retires_on": "2027-09-21",
+     "replacement": null,
+     "notice_url": "https://openrouter.ai/openai/gpt-5.4-nano"
     }
    ],
    "active": [
