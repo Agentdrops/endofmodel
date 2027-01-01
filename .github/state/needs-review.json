@@ -73,33 +73,6 @@
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-flash-preview"
     },
     {
-      "check": "Official page names a model endofmodel doesn't have",
-      "provider": "xai",
-      "model": "developers/models/grok-4.7",
-      "ours": null,
-      "theirs": null,
-      "scope": "https://docs.grok.com/developers/release-notes",
-      "url": "https://docs.grok.com/developers/release-notes"
-    },
-    {
-      "check": "Official page names a model endofmodel doesn't have",
-      "provider": "xai",
-      "model": "grok-5-beta",
-      "ours": null,
-      "theirs": null,
-      "scope": "https://docs.grok.com/developers/models",
-      "url": "https://docs.grok.com/developers/models"
-    },
-    {
-      "check": "Official page shows a new date",
-      "provider": "fireworks",
-      "model": "accounts/fireworks/routers/kimi-k3p2-flash-flex",
-      "ours": null,
-      "theirs": "2027-01-31",
-      "scope": "https://docs.fireworks.ai/updates/changelog",
-      "url": "https://docs.fireworks.ai/updates/changelog"
-    },
-    {
       "check": "OpenRouter disagrees with a hand-curated file",
       "provider": "anthropic",
       "model": "anthropic/claude-opus-4.1",
