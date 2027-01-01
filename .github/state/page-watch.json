@@ -2346,7 +2346,14 @@
   "provider": "cohere"
  },
  "https://docs.fireworks.ai/updates/changelog": {
-  "date_models": {},
+  "date_models": {
+   "2026-12-31": [
+    "accounts/fireworks/routers/kimi-k3p2-flash-flex"
+   ],
+   "2027-01-31": [
+    "accounts/fireworks/routers/kimi-k3p2-flash-flex"
+   ]
+  },
   "dates": [
    "2025-05-19",
    "2025-05-20",
@@ -2416,7 +2423,9 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-13",
+   "2027-01-31"
   ],
   "ids": [
    "accounts/fireworks/models/deepseek-v4p1-flash-1017",
@@ -2559,6 +2568,7 @@
    "grok-4.5",
    "grok-4.6",
    "grok-4.7",
+   "grok-5-beta",
    "grok-imagine-image-2.0",
    "grok-imagine-video-1.5",
    "grok-imagine-video-1.5-lite",
@@ -2591,10 +2601,10 @@
    "2026-11-19"
   ],
   "ids": [
-   "developers/grok-4-7",
    "developers/migration/imagine-image-quality-nov-2",
    "developers/models/grok-4.5",
    "developers/models/grok-4.6",
+   "developers/models/grok-4.7",
    "grok-2-1212",
    "grok-2-vision-1212",
    "grok-4.7",
