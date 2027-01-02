@@ -1,7 +1,7 @@
 {
  "format": 1,
- "data_version": "2027-01-01.306cfae8",
- "snapshot_date": "2027-01-01",
+ "data_version": "2027-01-02.3358c7b4",
+ "snapshot_date": "2027-01-02",
  "providers": [
   {
    "provider": "ai21",
@@ -6878,7 +6878,7 @@
   },
   {
    "provider": "openrouter",
-   "snapshot_date": "2027-01-01",
+   "snapshot_date": "2027-01-02",
    "source_url": "https://openrouter.ai/models",
    "models": [
     {
@@ -8076,6 +8076,7 @@
     "upstage/solar-decide",
     "upstage/solar-decide-flash",
     "upstage/solar-mini-4-5",
+    "upstage/solar-mini4",
     "upstage/solar-pro-4-contributor",
     "upstage/solar-pro4",
     "writer/palmyra-x5",
